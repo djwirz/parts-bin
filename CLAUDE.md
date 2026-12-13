@@ -5,7 +5,7 @@ A shared design system for Dan's public projects: design tokens, web components,
 ## Status
 Spec written 2026-12-13 (`docs/spec.md`, ADRs in `docs/adr/`); nothing built. It started from `~/projects/build-plan/research/design-system-2026-12-13.md`.
 
-Next: PR #1 from `spec/initial-spec-and-adrs`, then slice 2 (tokens), which needs Dan's npm account. Ask Dan before creating the GitHub repo, pushing or opening the PR.
+Next: once PR #1 is merged, slice 2 (tokens), which needs Dan's npm account.
 
 ## Stripe
 Holdfast's card field may not mount inside shadow DOM. Check it and record the finding. It does not block: Dan has had what they wanted from Stripe, so code around it or change direction if needed.
