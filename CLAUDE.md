@@ -3,9 +3,9 @@
 A shared design system for Dan's public projects: design tokens, web components, a component workshop and a visible path from a component brief to adoption in the apps. Deliberately over-engineered, to show front-end and design-system work. Use they/them for Dan. "parts-bin" is a working name.
 
 ## Status
-Initialized 2026-12-13. Nothing built. The agreed direction is in `~/projects/build-plan/research/design-system-2026-12-13.md`; read it first. It separates what Dan decided from proposed defaults. It is queued after the portfolio go-live check and résumé evidence.
+Spec written 2026-12-13 (`docs/spec.md`, ADRs in `docs/adr/`); nothing built. It started from `~/projects/build-plan/research/design-system-2026-12-13.md`.
 
-Next: PR #1 from this branch (`spec/initial-spec-and-adrs`): the kit's `artifact-spec.md` filled in, a draft `docs/spec.md` with slices and open questions, ADRs from 0001, this file, a README, a PR template, `.gitignore` and gitleaks. Ask Dan before creating the GitHub repo, pushing or opening the PR.
+Next: PR #1 from `spec/initial-spec-and-adrs`, then slice 2 (tokens), which needs Dan's npm account. Ask Dan before creating the GitHub repo, pushing or opening the PR.
 
 ## Stripe
 Holdfast's card field may not mount inside shadow DOM. Check it and record the finding. It does not block: Dan has had what they wanted from Stripe, so code around it or change direction if needed.
