@@ -3,7 +3,7 @@
 A shared design system for Dan's public projects: design tokens, web components, a component workshop and a visible path from a component brief to adoption in the apps. Deliberately over-engineered, to show front-end and design-system work. Use they/them for Dan. "parts-bin" is a working name.
 
 ## Status
-Spec written 2026-12-13 (`docs/spec.md`, ADRs in `docs/adr/`); nothing built. It started from `~/projects/build-plan/research/design-system-2026-12-13.md`.
+Spec written 2026-12-13 (`docs/spec.md`, ADRs in `docs/adr/`); nothing built. Read the spec first.
 
 Next: once PR #1 is merged, slice 2 (tokens), which needs Dan's npm account.
 

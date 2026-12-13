@@ -29,8 +29,6 @@ As seen on 2026-12-13.
 | Public npm, trusted publishing | [ADR 0004](adr/0004-publish-to-public-npm.md) |
 | Storybook workshop, Playwright screenshots | [ADR 0005](adr/0005-storybook-and-playwright-screenshots.md) |
 
-**Queue.** The agreed order put this after the portfolio go-live check and résumé evidence, and before the triage agent. Dan started the spec on 2026-12-13.
-
 ## 4. Non-goals
 
 - A React-only component library.
