@@ -8,7 +8,7 @@ Spec written 2026-12-13 (`docs/spec.md`, ADRs in `docs/adr/`); nothing built. Re
 Next: once PR #1 is merged, slice 2 (tokens), which needs Dan's npm account.
 
 ## Stripe
-Holdfast's card field may not mount inside shadow DOM. Check it and record the finding. It does not block: Dan has had what they wanted from Stripe, so code around it or change direction if needed.
+Holdfast's card field (now in the holdfast-web repo) may not mount inside shadow DOM. Check it and record the finding. It does not block: Dan has had what they wanted from Stripe, so code around it or change direction if needed.
 
 ## How we work
 - Pull requests only; never push to `main`. Merged PRs are the project's record.

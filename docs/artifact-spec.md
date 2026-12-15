@@ -21,7 +21,7 @@ This list is a result of the design, not a target for it. No skills score gates 
   - A deployed workshop with a story for every component state.
   - Gates on every PR: interaction tests, accessibility checks, screenshot diffs, a size budget.
   - Versioned releases, and an update PR in each app that uses them.
-  - Holdfast adopted end to end.
+  - Holdfast's page (the holdfast-web repo) adopted end to end.
 - **Nice to have:**
   - Adoption in every other front end.
   - Automated update PRs.
@@ -34,7 +34,7 @@ This list is a result of the design, not a target for it. No skills score gates 
   - Changing any app's HTTP or SSE contract.
 
 ## Success metric
-- Holdfast's redesigned page is built from released components, and its own end-to-end tests pass.
+- holdfast-web's redesigned page is built from released components, and its own end-to-end tests pass against both Holdfast APIs.
 - A token or component change reaches an adopting app through a release and a reviewed PR, with no hand-copied code.
 - A visitor can open the workshop and see every state of every stable component.
 
