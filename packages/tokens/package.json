@@ -1,6 +1,6 @@
 {
   "name": "@djwirzz/tokens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design tokens for Dan's public projects: a semantic colour layer and one theme per app, as CSS variables.",
   "license": "MIT",
   "type": "module",

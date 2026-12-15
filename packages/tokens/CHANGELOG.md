@@ -1,5 +1,11 @@
 # @djwirzz/tokens
 
+## 0.1.1
+
+### Patch Changes
+
+- 26768fe: Include the LICENSE file in the published package. The 0.1.0 tarball declared MIT but didn't contain the file.
+
 ## 0.1.0
 
 ### Minor Changes
