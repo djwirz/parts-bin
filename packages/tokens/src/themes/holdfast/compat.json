@@ -1,0 +1,13 @@
+{
+  "$description": "Holdfast's own variable names, kept so its stylesheet needs no edit when it adopts the tokens.",
+  "--bg": "color.bg",
+  "--surface": "color.surface",
+  "--text": "color.text",
+  "--muted": "color.muted",
+  "--line": "color.line",
+  "--accent": "color.accent",
+  "--accent-text": "color.accent-text",
+  "--good": "color.ok",
+  "--bad": "color.bad",
+  "--focus": "color.focus"
+}
