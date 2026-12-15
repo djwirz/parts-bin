@@ -32,6 +32,7 @@ All but one already define colour variables with light and dark values, but unde
 | Public npm, trusted publishing | [ADR 0004](adr/0004-publish-to-public-npm.md) |
 | Storybook workshop, Playwright screenshots | [ADR 0005](adr/0005-storybook-and-playwright-screenshots.md) |
 | Holdfast's page is one image, themed at run time (supersedes part of 0003) | [ADR 0006](adr/0006-holdfasts-page-is-one-image-themed-at-run-time.md) |
+| Token naming and the `@djwirzz/tokens` package | [ADR 0007](adr/0007-token-naming-and-the-tokens-package.md) |
 
 ## 4. Non-goals
 
@@ -125,7 +126,6 @@ The fun candidates slot in after the component they build on. Recorded bid-storm
 
 | Question | Settle by |
 |---|---|
-| npm account and package scope (Dan creates the account) | Before slice 2 |
 | Which free static host serves the workshop | Slice 3 |
 | Does Stripe's `CardElement` (in holdfast-web's `src/CardSetup.tsx`) mount inside shadow DOM? If not, keep it in the page's own DOM and slot it, or replace it. Record what was found and chosen | Slice 4 |
 | How is the run-time theme delivered (ADR 0006)? Likely a stylesheet Caddy serves from the environment | Slice 4 |
