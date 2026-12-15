@@ -33,6 +33,7 @@ All but one already define colour variables with light and dark values, but unde
 | Storybook workshop, Playwright screenshots | [ADR 0005](adr/0005-storybook-and-playwright-screenshots.md) |
 | Holdfast's page is one image, themed at run time (supersedes part of 0003) | [ADR 0006](adr/0006-holdfasts-page-is-one-image-themed-at-run-time.md) |
 | Token naming and the `@djwirzz/tokens` package | [ADR 0007](adr/0007-token-naming-and-the-tokens-package.md) |
+| Releases with Changesets and npm trusted publishing | [ADR 0008](adr/0008-releases-with-changesets-and-npm-trusted-publishing.md) |
 
 ## 4. Non-goals
 

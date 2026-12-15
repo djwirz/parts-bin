@@ -21,5 +21,19 @@
     "./*.css": "./dist/*.css",
     "./tokens.json": "./dist/tokens.json"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djwirz/parts-bin.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/djwirz/parts-bin/tree/main/packages/tokens#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "css-variables"
+  ]
 }
