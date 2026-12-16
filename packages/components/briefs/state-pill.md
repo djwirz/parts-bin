@@ -68,4 +68,4 @@ Not chosen:
 - **C, marker:** no container, a tone underline. Fits inside a sentence; weak as a standalone badge.
 - **D, solid tag:** a solid fill with inverse text. Loudest; shouts when most rows are "settled".
 
-Still to settle in the build: the drawn glyph set (the canvas used text characters) and the `warn` colour values, which need the tokens' contrast tests. The vocabulary table above was approved unchanged with this brief.
+Settled in the build: the glyphs are drawn as SVG in `src/state-pill/states.ts` (one shape per state, checked by a test), and `warn` is `#8a5a00` light and `#f0c36a` dark (ADR 0012). The vocabulary table above was approved unchanged with this brief.

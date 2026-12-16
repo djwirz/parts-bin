@@ -27,7 +27,10 @@ for (const { name, entry, external, maxGzipBytes } of entries) {
       write: false,
       minify: true,
       lib: { entry, formats: ['es'], fileName: 'out' },
-      rolldownOptions: { external },
+      rolldownOptions: {
+        // `lit` and its subpaths (lit/directives/...) are the shared base, budgeted once.
+        external: (id: string) => external.some((e) => id === e || id.startsWith(`${e}/`)),
+      },
     },
   });
   const outputs = Array.isArray(result)

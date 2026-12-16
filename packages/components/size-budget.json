@@ -11,7 +11,7 @@
       "name": "state-pill",
       "entry": "src/state-pill/index.ts",
       "external": ["lit"],
-      "maxGzipBytes": 1500
+      "maxGzipBytes": 2500
     }
   ]
 }

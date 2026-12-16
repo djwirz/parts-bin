@@ -1,39 +1,28 @@
 import { LitElement, css, html, svg, type TemplateResult } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import { STATES, isKnown, type PillState } from './states.ts';
+
+export { STATES, type PillState, type Tone } from './states.ts';
 
 /**
- * The states this slice draws. The full vocabulary is in packages/components/briefs/state-pill.md
- * and arrives with the full pill; every state has its own glyph shape and a word, never colour alone.
- */
-export const STATES = {
-  live: { label: 'Live' },
-  'not-known': { label: 'Not known' },
-} as const;
-
-export type PillState = keyof typeof STATES;
-
-const isKnown = (value: unknown): value is PillState =>
-  typeof value === 'string' && Object.hasOwn(STATES, value);
-
-// Glyph shapes differ by state, so the set still reads in greyscale: a filled dot, and an en dash.
-const glyphs: Record<PillState, TemplateResult> = {
-  live: svg`<circle cx="6" cy="6" r="4" fill="currentColor" />`,
-  'not-known': svg`<path d="M2 6h8" stroke="currentColor" stroke-width="2" stroke-linecap="butt" />`,
-};
-
-/**
- * A state shown as a pill: a glyph and a word. A value that is not a known state is drawn as
- * "Not known", never as an invented state. The pill has no numeric property, so it cannot show 0.
+ * A state shown as a pill: a glyph and a word. The vocabulary is closed (see briefs/state-pill.md).
+ * A value that is not a known state is drawn as "Not known", never as an invented state. The pill
+ * has no numeric property, so it cannot show 0. It takes no focus and does nothing when clicked.
  */
 export class PbStatePill extends LitElement {
   static override properties = {
     state: { type: String, reflect: true },
+    label: { type: String },
   };
 
   declare state: string;
+  /** Wording for the `info` state only; every other state keeps its fixed label. */
+  declare label: string;
 
   constructor() {
     super();
     this.state = 'not-known';
+    this.label = '';
   }
 
   static override styles = css`
@@ -43,22 +32,31 @@ export class PbStatePill extends LitElement {
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: var(--pb-space-2);
+      padding: var(--pb-space-2) var(--pb-space-3);
       border: 1.5px solid var(--tone);
-      border-radius: 999px;
+      border-radius: var(--pb-radius-pill);
       background: var(--pb-color-surface);
       color: var(--pb-color-text);
-      font:
-        14px / 1.2 system-ui,
-        sans-serif;
+      font: var(--pb-font-size-md) / 1.2 var(--pb-font-family-sans);
       white-space: nowrap;
     }
-    .pill[data-state='live'] {
+    .pill[data-tone='positive'] {
       --tone: var(--pb-color-ok);
     }
-    .pill[data-state='not-known'] {
+    .pill[data-tone='caution'] {
+      --tone: var(--pb-color-warn);
+    }
+    .pill[data-tone='negative'] {
+      --tone: var(--pb-color-bad);
+    }
+    .pill[data-tone='pending'] {
+      --tone: var(--pb-color-accent);
+    }
+    .pill[data-tone='neutral'] {
       --tone: var(--pb-color-muted);
+    }
+    .pill[data-state='not-known'] {
       border-style: dashed;
     }
     svg {
@@ -66,6 +64,16 @@ export class PbStatePill extends LitElement {
       height: 12px;
       flex: none;
       color: var(--tone);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .pill[data-state='reconnecting'] svg {
+        animation: spin 1.2s linear infinite;
+      }
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
     @media (forced-colors: active) {
       .pill {
@@ -76,9 +84,11 @@ export class PbStatePill extends LitElement {
 
   override render(): TemplateResult {
     const state: PillState = isKnown(this.state) ? this.state : 'not-known';
-    return html`<span class="pill" data-state=${state}
-      ><svg viewBox="0 0 12 12" aria-hidden="true">${glyphs[state]}</svg
-      >${STATES[state].label}</span
+    const def = STATES[state];
+    const label = state === 'info' && this.label.trim() !== '' ? this.label.trim() : def.label;
+    return html`<span class="pill" data-state=${state} data-tone=${def.tone}
+      ><svg viewBox="0 0 12 12" aria-hidden="true">${svg`${unsafeSVG(def.glyph)}`}</svg
+      >${label}</span
     >`;
   }
 }
