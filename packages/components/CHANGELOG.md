@@ -1,5 +1,11 @@
 # @djwirzz/components
 
+## 0.1.2
+
+### Patch Changes
+
+- 31deddb: Fix: pressing Enter in a field now submits its form.
+
 ## 0.1.1
 
 ### Patch Changes
