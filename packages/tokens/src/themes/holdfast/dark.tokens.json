@@ -64,6 +64,13 @@
         "hex": "#ff9c9c"
       }
     },
+    "warn": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9412, 0.7647, 0.4157],
+        "hex": "#f0c36a"
+      }
+    },
     "focus": {
       "$value": {
         "colorSpace": "srgb",
