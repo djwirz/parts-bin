@@ -206,6 +206,7 @@ export class PbField extends LitElement {
           aria-describedby=${ifDefined(describedBy || undefined)}
           @input=${this.#onInput}
           @change=${this.#onChange}
+          @keydown=${this.#onKeydown}
           @blur=${this.#onBlur}
         />
       </div>
@@ -267,6 +268,13 @@ export class PbField extends LitElement {
 
   #onInput(event: Event): void {
     this.value = (event.target as HTMLInputElement).value;
+  }
+
+  // A native input submits its form on Enter, but this one is not the form's own control, so
+  // the browser does not. Do what it would: submit, with validation, unless Enter was handled.
+  #onKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Enter' || event.isComposing || event.defaultPrevented) return;
+    this.#internals.form?.requestSubmit();
   }
 
   // `change` does not cross the shadow boundary, so say it again from the element.
