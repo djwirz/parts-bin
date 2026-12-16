@@ -1,0 +1,43 @@
+---
+component: button
+tag: pb-button
+status: proposed
+---
+
+# Button
+
+## Seen in
+Every app (spec §7).
+
+## Behaviour
+- Form-associated (`ElementInternals`), so `type="submit"` and `type="reset"` work inside a `<form>`, and `name`/`value` submit as a native button's do.
+- `type`: `button` (default), `submit`, `reset`.
+- `variant`: `primary`, `secondary`, `quiet`. Primary uses `accent` and `accent-text`.
+- `disabled`: not focusable, not clickable, drawn dimmed with a pattern that is not colour alone (for example a dashed outline).
+- `loading`: keeps its width, sets `aria-busy="true"`, ignores activation, and keeps the same label (the app announces progress through the announcer).
+- Slots: the label (text), and an optional leading slot for an icon the app supplies.
+
+## States
+Default, hover, focus-visible, active, disabled, loading; for each variant, in light and dark.
+
+## Keyboard
+Tab focuses. Enter and Space activate (Space on key up, as native). A visible focus ring uses `--pb-color-focus`, 3:1 against the page.
+
+## Accessibility
+- Role button, name from its text; a missing name (icon only) warns in development.
+- Target at least 44 by 44 CSS pixels.
+- Text contrast 4.5:1 in every state and variant, checked in tests.
+- Honours forced-colours mode and `prefers-reduced-motion`.
+
+## Won't do
+- Render a link: use an `<a>`.
+- Toggle or menu buttons, button groups, split buttons.
+- Icon-only buttons without an accessible name.
+- Confirm dialogs, async handling or a spinner of its own beyond the `loading` state.
+- Sizes beyond one default (a compact size is a follow-up if an app needs one).
+
+## Stories
+Every variant and state; inside a form (submit, reset); keyboard activation; disabled does not submit; loading keeps width.
+
+## Explored
+_Not yet: options and Dan's choice are recorded here after the explore step._

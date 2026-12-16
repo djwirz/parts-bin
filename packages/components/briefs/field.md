@@ -1,0 +1,43 @@
+---
+component: field
+tag: pb-field
+status: proposed
+---
+
+# Field
+
+A single-line text field with its label, hint and error.
+
+## Seen in
+Every app that has a form (spec §7); moonclock repeats a label, value and slider nine times.
+
+## Behaviour
+- Form-associated (`ElementInternals`): the value submits with its form, `name`, `required`, `disabled`, `readonly` and form reset work as for a native input.
+- Attributes: `label` (required), `hint`, `error`, `type` (`text`, `email`, `number`, `search`, `password`, `tel`, `url`), `inputmode`, `autocomplete`, `value`, `placeholder` (as a hint only, never a label).
+- The error comes from the app (`error`) or from constraint validation, shown after the field is first left or its form submitted, not while typing.
+- Emits native `input` and `change` events.
+
+## States
+Empty, filled, focus, hover, disabled, read-only, required, hint, error; in light and dark.
+
+## Keyboard
+Tab focuses the input; clicking the label focuses it. Typing, selection and the browser's own shortcuts are untouched.
+
+## Accessibility
+- The label is always visible and associated with the input (no floating or placeholder labels).
+- Hint and error are linked with `aria-describedby`; an invalid field sets `aria-invalid="true"`. An error is also text with an icon, not only a red border.
+- The error is not announced by the field itself; the app can pass it to the announcer, and a submit with errors moves focus to the first invalid field.
+- Target at least 44 pixels high; text and border contrast checked against the tokens.
+- Known shadow DOM pitfalls (label click, form submission, autofill, password managers) are covered by interaction tests; browser autofill and password-manager behaviour is checked by hand once, in the PR that builds it, and recorded.
+
+## Won't do
+- Range, select, textarea, checkbox or radio (follow-ups: the range field is in the spec's list).
+- Masks, formatting, currency or validation rules beyond the native ones.
+- Floating labels, prefix and suffix adornments, a clear button.
+- Hold third-party widgets: Stripe's card field is a slice 4 question.
+
+## Stories
+Every state; inside a form (submit includes the value, reset clears it, required blocks submit); label click focuses; error linked to the input.
+
+## Explored
+_Not yet: options and Dan's choice are recorded here after the explore step._
