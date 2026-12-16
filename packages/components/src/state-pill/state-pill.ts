@@ -44,7 +44,7 @@ export class PbStatePill extends LitElement {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 6px 18px;
       border: 1.5px solid var(--tone);
       border-radius: 999px;
       background: var(--pb-color-surface);
