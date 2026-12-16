@@ -1,5 +1,11 @@
 # @djwirzz/tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- 4325989: Add the `warn` colour and shared spacing, radius and font-size scales (ADR 0012).
+
 ## 0.1.1
 
 ### Patch Changes
