@@ -20,6 +20,10 @@
     "./button": {
       "types": "./dist/button/index.d.ts",
       "default": "./dist/button/index.js"
+    },
+    "./field": {
+      "types": "./dist/field/index.d.ts",
+      "default": "./dist/field/index.js"
     }
   },
   "sideEffects": [

@@ -1,0 +1,249 @@
+import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import { html } from 'lit';
+import { expect, fn, userEvent } from 'storybook/test';
+import '../src/field/index.ts';
+
+interface Args {
+  label: string;
+  hint: string;
+  error: string;
+  value: string;
+  required: boolean;
+  disabled: boolean;
+  readonly: boolean;
+}
+
+const meta: Meta<Args> = {
+  title: 'Components/Field',
+  component: 'pb-field',
+  tags: ['status:prototype'],
+  args: {
+    label: 'Bid amount',
+    hint: '',
+    error: '',
+    value: '',
+    required: false,
+    disabled: false,
+    readonly: false,
+  },
+  render: ({ label, hint, error, value, required, disabled, readonly }) =>
+    html`<div style="max-width:320px">
+      <pb-field
+        label=${label}
+        hint=${hint}
+        error=${error}
+        value=${value}
+        ?required=${required}
+        ?disabled=${disabled}
+        ?readonly=${readonly}
+      ></pb-field>
+    </div>`,
+};
+
+export default meta;
+type Story = StoryObj<Args>;
+
+const field = (canvas: HTMLElement): HTMLElementTagNameMap['pb-field'] => {
+  const found = canvas.querySelector('pb-field');
+  if (!found) throw new Error('no pb-field in the story');
+  return found;
+};
+const input = (canvas: HTMLElement): HTMLInputElement => {
+  const found = field(canvas).shadowRoot?.querySelector('input');
+  if (!found) throw new Error('no inner input');
+  return found;
+};
+const text = (canvas: HTMLElement, selector: string): string =>
+  field(canvas).shadowRoot?.querySelector(selector)?.textContent.trim() ?? '';
+
+export const Empty: Story = {};
+export const Filled: Story = { args: { value: '$42' } };
+export const WithHint: Story = {
+  args: { hint: 'Whole dollars' },
+  play: async ({ canvasElement }) => {
+    const described = input(canvasElement).getAttribute('aria-describedby');
+    await expect(described).toBe('hint');
+    await expect(text(canvasElement, '#hint')).toBe('Whole dollars');
+  },
+};
+export const Required: Story = {
+  args: { required: true },
+  play: async ({ canvasElement }) => {
+    await expect(input(canvasElement).required).toBe(true);
+  },
+};
+export const Disabled: Story = { args: { disabled: true, value: '$42', hint: 'Auction closed' } };
+export const ReadOnly: Story = { args: { readonly: true, value: '$42' } };
+
+/** The app's own error shows at once, as text with a glyph and not only a red border. */
+export const WithError: Story = {
+  args: { value: '$4', error: 'Must be at least $5' },
+  play: async ({ canvasElement }) => {
+    await expect(text(canvasElement, '#error')).toContain('Must be at least $5');
+    await expect(input(canvasElement).getAttribute('aria-invalid')).toBe('true');
+    await expect(input(canvasElement).getAttribute('aria-describedby')).toBe('error');
+  },
+};
+
+export const ErrorAndHint: Story = {
+  args: { value: '$4', hint: 'Whole dollars', error: 'Must be at least $5' },
+  play: async ({ canvasElement }) => {
+    await expect(input(canvasElement).getAttribute('aria-describedby')).toBe('hint error');
+  },
+};
+
+/** Every state together, to compare them as a set. */
+export const AllStates: Story = {
+  render: () =>
+    html`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:24px">
+      <pb-field label="Bid amount"></pb-field>
+      <pb-field label="Bid amount" value="$42"></pb-field>
+      <pb-field label="Bid amount" hint="Whole dollars"></pb-field>
+      <pb-field label="Bid amount" required></pb-field>
+      <pb-field label="Bid amount" value="$4" error="Must be at least $5"></pb-field>
+      <pb-field label="Bid amount" value="$42" disabled hint="Auction closed"></pb-field>
+      <pb-field label="Bid amount" value="$42" readonly></pb-field>
+    </div>`,
+};
+
+// Behaviour stories drive the field, so they have no stable picture to compare.
+
+export const LabelNamesTheInput: Story = {
+  tags: ['no-visual'],
+  play: async ({ canvasElement }) => {
+    await expect(input(canvasElement).labels?.[0]?.textContent.trim()).toBe('Bid amount');
+    // Clicking the label focuses the input.
+    const label = field(canvasElement).shadowRoot?.querySelector('label');
+    if (!label) throw new Error('no label');
+    await userEvent.click(label);
+    await expect(field(canvasElement).shadowRoot?.activeElement).toBe(input(canvasElement));
+  },
+};
+
+export const TypingUpdatesTheValue: Story = {
+  tags: ['no-visual'],
+  play: async ({ canvasElement }) => {
+    const heard = fn();
+    const changed = fn();
+    field(canvasElement).addEventListener('input', heard);
+    field(canvasElement).addEventListener('change', changed);
+    await userEvent.type(input(canvasElement), '42');
+    await expect(field(canvasElement).value).toBe('42');
+    await expect(heard).toHaveBeenCalled();
+    // `change` does not cross the shadow boundary by itself: the field says it again from the
+    // element. (The test helper cannot tab out of a shadow root, so the inner event is sent.)
+    input(canvasElement).dispatchEvent(new Event('change', { bubbles: true }));
+    await expect(changed).toHaveBeenCalledTimes(1);
+  },
+};
+
+const formStory = (): Story => ({
+  tags: ['no-visual'],
+  render: () =>
+    html`<form id="form" style="max-width:320px">
+      <pb-field label="Bid amount" name="bid" value="10"></pb-field>
+    </form>`,
+});
+
+export const SubmitsItsValue: Story = {
+  ...formStory(),
+  play: async ({ canvasElement }) => {
+    const form = canvasElement.querySelector('form');
+    if (!form) throw new Error('no form');
+    const seen = fn();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      seen(Object.fromEntries(new FormData(form)));
+    });
+    await userEvent.type(input(canvasElement), '5');
+    form.requestSubmit();
+    await expect(seen).toHaveBeenCalledWith({ bid: '105' });
+  },
+};
+
+export const ResetRestoresTheStartingValue: Story = {
+  ...formStory(),
+  play: async ({ canvasElement }) => {
+    const form = canvasElement.querySelector('form');
+    if (!form) throw new Error('no form');
+    await userEvent.type(input(canvasElement), '99');
+    form.reset();
+    await field(canvasElement).updateComplete;
+    await expect(input(canvasElement).value).toBe('10');
+  },
+};
+
+export const RequiredBlocksSubmitAndSaysWhy: Story = {
+  tags: ['no-visual'],
+  render: () =>
+    html`<form id="form" style="max-width:320px">
+      <pb-field label="Bid amount" name="bid" required></pb-field>
+    </form>`,
+  play: async ({ canvasElement }) => {
+    const form = canvasElement.querySelector('form');
+    if (!form) throw new Error('no form');
+    const seen = fn();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      seen();
+    });
+    // Nothing is said while the field is untouched.
+    await expect(field(canvasElement).shadowRoot?.querySelector('#error')).toBeNull();
+    form.requestSubmit();
+    await expect(seen).not.toHaveBeenCalled();
+    await field(canvasElement).updateComplete;
+    await expect(text(canvasElement, '#error')).not.toBe('');
+    await expect(input(canvasElement).getAttribute('aria-invalid')).toBe('true');
+  },
+};
+
+export const AppErrorBlocksSubmit: Story = {
+  tags: ['no-visual'],
+  render: () =>
+    html`<form id="form">
+      <pb-field label="Bid amount" name="bid" value="1" error="Too low"></pb-field>
+    </form>`,
+  play: async ({ canvasElement }) => {
+    const form = canvasElement.querySelector('form');
+    if (!form) throw new Error('no form');
+    await field(canvasElement).updateComplete;
+    await expect(form.checkValidity()).toBe(false);
+    field(canvasElement).error = '';
+    await field(canvasElement).updateComplete;
+    await expect(form.checkValidity()).toBe(true);
+  },
+};
+
+export const DisabledSendsNothing: Story = {
+  tags: ['no-visual'],
+  render: () =>
+    html`<form id="form">
+      <pb-field label="Bid amount" name="bid" value="1" disabled></pb-field>
+    </form>`,
+  play: async ({ canvasElement }) => {
+    const form = canvasElement.querySelector('form');
+    if (!form) throw new Error('no form');
+    await expect(input(canvasElement).disabled).toBe(true);
+    await expect(Object.fromEntries(new FormData(form))).toEqual({});
+  },
+};
+
+export const TargetIsAtLeast44Pixels: Story = {
+  tags: ['no-visual'],
+  play: async ({ canvasElement }) => {
+    const box = field(canvasElement).shadowRoot?.querySelector('.box')?.getBoundingClientRect();
+    await expect(box?.height).toBeGreaterThanOrEqual(44);
+  },
+};
+
+export const ErrorAppearsAfterLeavingARequiredField: Story = {
+  tags: ['no-visual'],
+  args: { required: true },
+  play: async ({ canvasElement }) => {
+    await expect(field(canvasElement).shadowRoot?.querySelector('#error')).toBeNull();
+    input(canvasElement).focus();
+    input(canvasElement).blur();
+    await field(canvasElement).updateComplete;
+    await expect(text(canvasElement, '#error')).not.toBe('');
+  },
+};

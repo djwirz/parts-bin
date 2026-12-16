@@ -18,6 +18,12 @@
       "entry": "src/button/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 2500
+    },
+    {
+      "name": "field",
+      "entry": "src/field/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3500
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 component: field
 tag: pb-field
-status: proposed
+status: prototype
 ---
 
 # Field
@@ -43,5 +43,7 @@ Every state; inside a form (submit includes the value, reset clears it, required
 Explored 2026-12-16 on a design canvas, in the holdfast light and dark tokens. Dan picked the recommended option.
 
 **Chosen: A, boxed.** The label above a bordered box; hint and error below the box, the error with a glyph; focus ring from the focus token; disabled dashed.
+
+Built as A. The field wraps a native input inside its shadow root, with the label, hint and error in the same root so the `aria-describedby` links resolve.
 
 Not chosen: **B, underlined** (a bottom rule only): lighter on the page, but the edit area is less obvious.
