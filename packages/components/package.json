@@ -19,7 +19,8 @@
     }
   },
   "sideEffects": [
-    "./dist/**/*.js"
+    "./dist/**/*.js",
+    "./src/**/*.ts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

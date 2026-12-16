@@ -22,6 +22,9 @@ for (const story of stories) {
     await expect(page.locator('html')).toHaveAttribute('data-theme', mode);
     const frame = page.locator('#frame');
     await expect(frame).toBeVisible();
+    // A frame with only its padding means the story drew nothing (for example an element that was
+    // never registered), and an empty image would make a useless baseline.
+    await expect.poll(async () => (await frame.boundingBox())?.height ?? 0).toBeGreaterThan(40);
     await page.evaluate(() => document.fonts.ready);
     await expect(frame).toHaveScreenshot(`${story.id}.png`, { animations: 'disabled' });
   });
