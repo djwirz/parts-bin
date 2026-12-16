@@ -39,4 +39,8 @@ None: it takes no focus.
 Workshop controls to send, repeat and force a message with `visible` on; no screenshot gate (no visual surface), interaction tests only.
 
 ## Explored
-_Not yet. Options (for example whether `visible` shows a log or only the last message) are recorded here after the explore step._
+Explored 2026-12-16 on a design canvas, in the holdfast light and dark tokens. Dan picked the recommended option.
+
+**Chosen: A, last message only.** The `visible` attribute shows just the current message, the same text a screen reader gets.
+
+Not chosen: **B, short log** (the last five messages): more useful for debugging, but it is more to build and keep tested for a debugging aid. It can be added later as a separate attribute.

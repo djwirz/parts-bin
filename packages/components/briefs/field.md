@@ -40,4 +40,8 @@ Tab focuses the input; clicking the label focuses it. Typing, selection and the 
 Every state; inside a form (submit includes the value, reset clears it, required blocks submit); label click focuses; error linked to the input.
 
 ## Explored
-_Not yet: options and Dan's choice are recorded here after the explore step._
+Explored 2026-12-16 on a design canvas, in the holdfast light and dark tokens. Dan picked the recommended option.
+
+**Chosen: A, boxed.** The label above a bordered box; hint and error below the box, the error with a glyph; focus ring from the focus token; disabled dashed.
+
+Not chosen: **B, underlined** (a bottom rule only): lighter on the page, but the edit area is less obvious.
