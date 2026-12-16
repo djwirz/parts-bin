@@ -1,7 +1,7 @@
 ---
 component: announcer
 tag: pb-announcer
-status: proposed
+status: prototype
 ---
 
 # Announcer
@@ -42,5 +42,7 @@ Workshop controls to send, repeat and force a message with `visible` on; no scre
 Explored 2026-12-16 on a design canvas, in the holdfast light and dark tokens. Dan picked the recommended option.
 
 **Chosen: A, last message only.** The `visible` attribute shows just the current message, the same text a screen reader gets.
+
+Built as A. The polite and assertive regions are both in the page from the start; the visible copy is `aria-hidden` so nothing is read twice.
 
 Not chosen: **B, short log** (the last five messages): more useful for debugging, but it is more to build and keep tested for a debugging aid. It can be added later as a separate attribute.

@@ -24,6 +24,10 @@
     "./field": {
       "types": "./dist/field/index.d.ts",
       "default": "./dist/field/index.js"
+    },
+    "./announcer": {
+      "types": "./dist/announcer/index.d.ts",
+      "default": "./dist/announcer/index.js"
     }
   },
   "sideEffects": [
