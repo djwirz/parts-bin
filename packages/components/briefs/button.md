@@ -1,7 +1,7 @@
 ---
 component: button
 tag: pb-button
-status: proposed
+status: prototype
 ---
 
 # Button
@@ -43,5 +43,7 @@ Every variant and state; inside a form (submit, reset); keyboard activation; dis
 Explored 2026-12-16 on a design canvas, in the holdfast light and dark tokens. Dan picked the recommended option.
 
 **Chosen: A, soft.** Radius 8, a 2px border; primary filled, secondary outlined, quiet underlined; disabled dashed; loading keeps its width.
+
+Built as A. Spinner sits in the padding so a loading button keeps its width; dimming was dropped because it lowered text contrast (axe caught it).
 
 Not chosen: **B, crisp** (radius 2, a 3px border): more technical, but the thick border makes the focus ring less distinct.
