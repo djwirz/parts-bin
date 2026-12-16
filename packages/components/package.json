@@ -16,6 +16,10 @@
     "./state-pill": {
       "types": "./dist/state-pill/index.d.ts",
       "default": "./dist/state-pill/index.js"
+    },
+    "./button": {
+      "types": "./dist/button/index.d.ts",
+      "default": "./dist/button/index.js"
     }
   },
   "sideEffects": [
