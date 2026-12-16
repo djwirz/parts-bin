@@ -9,6 +9,7 @@ export const REQUIRED = [
   'color.accent-text',
   'color.ok',
   'color.bad',
+  'color.warn',
   'color.focus',
 ] as const;
 
