@@ -161,6 +161,38 @@ export const SubmitsItsValue: Story = {
   },
 };
 
+export const EnterSubmitsTheForm: Story = {
+  ...formStory(),
+  play: async ({ canvasElement }) => {
+    const form = canvasElement.querySelector('form');
+    if (!form) throw new Error('no form');
+    const seen = fn();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      seen(Object.fromEntries(new FormData(form)));
+    });
+    await userEvent.type(input(canvasElement), '5{Enter}');
+    await expect(seen).toHaveBeenCalledWith({ bid: '105' });
+  },
+};
+
+export const EnterOnAnInvalidFieldDoesNotSubmit: Story = {
+  tags: ['no-visual'],
+  render: () =>
+    html`<form id="form" style="max-width:320px">
+      <pb-field label="Bid amount" name="bid" required></pb-field>
+    </form>`,
+  play: async ({ canvasElement }) => {
+    const form = canvasElement.querySelector('form');
+    if (!form) throw new Error('no form');
+    const seen = fn();
+    form.addEventListener('submit', seen);
+    await userEvent.click(input(canvasElement));
+    await userEvent.keyboard('{Enter}');
+    await expect(seen).not.toHaveBeenCalled();
+  },
+};
+
 export const ResetRestoresTheStartingValue: Story = {
   ...formStory(),
   play: async ({ canvasElement }) => {
