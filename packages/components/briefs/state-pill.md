@@ -59,4 +59,13 @@ None: a pill is not interactive and takes no focus.
 One per state, in light and dark; `not-known` beside `info`; a long-label case; reduced motion; forced colours.
 
 ## Explored
-_Not yet: options and Dan's choice are recorded here after the explore step._
+Explored 2026-12-16 on a design canvas, in the holdfast light and dark tokens. Dan picked the recommended option.
+
+**Chosen: A, outlined.** A tone-coloured outline and a glyph on the surface, with the label in ordinary text colour. "Not known" is a dashed outline with an en dash.
+
+Not chosen:
+- **B, tinted:** a soft tone fill. Easier to spot in a list but leans more on colour.
+- **C, marker:** no container, a tone underline. Fits inside a sentence; weak as a standalone badge.
+- **D, solid tag:** a solid fill with inverse text. Loudest; shouts when most rows are "settled".
+
+Still to settle in the build: the drawn glyph set (the canvas used text characters) and the `warn` colour values, which need the tokens' contrast tests. The vocabulary table above was approved unchanged with this brief.

@@ -4,11 +4,11 @@ One file per component, written before anything is built (spec §6, step 1). A b
 
 Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopted` (spec §6). The workshop will show it.
 
-Next step after a brief is approved: **explore** (options on a design canvas, then a choice recorded in the brief under "Explored"). Nothing is built until a brief is approved and a choice made.
+Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". Next: the workshop and gates skeleton, then the builds.
 
 | Component | Tag | Status |
 |---|---|---|
-| [State pill](state-pill.md) | `pb-state-pill` | proposed |
-| [Announcer](announcer.md) | `pb-announcer` | proposed |
-| [Button](button.md) | `pb-button` | proposed |
-| [Field](field.md) | `pb-field` | proposed |
+| [State pill](state-pill.md) | `pb-state-pill` | proposed (option chosen) |
+| [Announcer](announcer.md) | `pb-announcer` | proposed (option chosen) |
+| [Button](button.md) | `pb-button` | proposed (option chosen) |
+| [Field](field.md) | `pb-field` | proposed (option chosen) |

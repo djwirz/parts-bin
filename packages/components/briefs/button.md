@@ -40,4 +40,8 @@ Tab focuses. Enter and Space activate (Space on key up, as native). A visible fo
 Every variant and state; inside a form (submit, reset); keyboard activation; disabled does not submit; loading keeps width.
 
 ## Explored
-_Not yet: options and Dan's choice are recorded here after the explore step._
+Explored 2026-12-16 on a design canvas, in the holdfast light and dark tokens. Dan picked the recommended option.
+
+**Chosen: A, soft.** Radius 8, a 2px border; primary filled, secondary outlined, quiet underlined; disabled dashed; loading keeps its width.
+
+Not chosen: **B, crisp** (radius 2, a 3px border): more technical, but the thick border makes the focus ring less distinct.
