@@ -19,8 +19,16 @@ npm can only set up trusted publishing for a package that already exists, so `0.
 
 ## Things to know on every release
 - **A published version is permanent,** and its tarball can't be edited. `0.1.0` shipped without the LICENSE file (`pnpm pack` and `npm publish` differ); the fix was `0.1.1`. Check with `npm pack --dry-run` in the package folder.
-- **pnpm's release-age policy** rejects a package under about a day old, so a new release reaches an app's CI the next day. The apps keep the policy.
+- **pnpm's release-age policy** rejects a package under about a day old, so a new release reaches an app's CI the next day. The apps keep the policy. See "A dependency is too new" below: waiting is never the plan.
 - **The "Version packages" PR runs no checks,** because the bot opens it with the default token.
+
+## A dependency is too new (release-age policy)
+The policy stays on. When the version you want is under about a day old, keep working; do not stop and wait. In order:
+1. **Pin the newest version that is old enough.** Check publish times (`npm view <package> time --json`) and pin that version. This is the default. The next bump follows when it is old enough.
+2. **If the new version is actually needed** (a fix, a security patch), add a narrow, version-specific entry to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`, like the existing `typescript-eslint` ones, with a comment saying why. Remove it once the version is old enough.
+3. **Never** loosen the age setting itself or exempt a package by name without a version, unless Dan decides to.
+
+The same applies to our own releases: an app picks up a new `@djwirzz/*` version when it is old enough, and work on the next change does not wait for that.
 
 ## If a CI publish fails with ENEEDAUTH
 Check, in order: the workflow file name matches the registration exactly (including `.yml`), the job has `id-token: write`, the runner is GitHub-hosted, npm is 11.5.1 or later, and `repository.url` in `packages/tokens/package.json` matches the repository.
