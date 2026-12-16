@@ -8,7 +8,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 
 | Component | Tag | Status |
 |---|---|---|
-| [State pill](state-pill.md) | `pb-state-pill` | proposed (option chosen) |
+| [State pill](state-pill.md) | `pb-state-pill` | prototype |
 | [Announcer](announcer.md) | `pb-announcer` | proposed (option chosen) |
 | [Button](button.md) | `pb-button` | proposed (option chosen) |
 | [Field](field.md) | `pb-field` | proposed (option chosen) |
