@@ -24,6 +24,12 @@
       "entry": "src/field/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "announcer",
+      "entry": "src/announcer/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 2000
     }
   ]
 }
