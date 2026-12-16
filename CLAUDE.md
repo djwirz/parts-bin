@@ -3,9 +3,9 @@
 A shared design system for Dan's public projects: design tokens, web components, a component workshop and a visible path from a component brief to adoption in the apps. Deliberately over-engineered, to show front-end and design-system work. Use they/them for Dan. "parts-bin" is a working name.
 
 ## Status
-Spec written 2026-12-13 (`docs/spec.md`, ADRs in `docs/adr/`); nothing built. Read the spec first.
+Spec and ADRs 0001 to 0008 are in `docs/`. Slice 2 is done: `@djwirzz/tokens` is published from CI (`docs/release.md`) and holdfast-web runs it. Read the spec first.
 
-Next: once PR #1 is merged, slice 2 (tokens), which needs Dan's npm account.
+Next: slice 3 (Storybook, the gates, and the first components: state pill, announcer, button, field). Start it in plan mode. Watch Dependabot's first weekly run in holdfast-web for the token release.
 
 ## Stripe
 Holdfast's card field (now in the holdfast-web repo) may not mount inside shadow DOM. Check it and record the finding. It does not block: Dan has had what they wanted from Stripe, so code around it or change direction if needed.

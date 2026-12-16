@@ -8,20 +8,19 @@ Decisions: [ADR 0008](adr/0008-releases-with-changesets-and-npm-trusted-publishi
 3. Merging that publishes to npm from CI, with provenance.
 4. Dependabot opens an update PR in each app that uses the package.
 
-## The first publish, once (done by hand)
-npm can only set up trusted publishing for a package that already exists, so the first version goes up from a laptop. This needs the npm account's two-factor code.
+## What the first publish was like (2026-12-15)
+npm can only set up trusted publishing for a package that already exists, so `0.1.0` went up from a laptop, and everything after came from CI.
 
-1. Merge the PR that adds the release workflow and the first changeset. The Release workflow opens a "Version packages" PR that sets the version to `0.1.0`.
-2. From that PR's branch, build and publish once:
+- The package must exist first. The manual `npm publish` opened a browser step for the second factor (a passkey or key); the terminal prints a link to open.
+- npm now stages a first publish. The registry showed only a placeholder, `0.0.0-stage` (still listed), for a few minutes before `0.1.0` appeared. Reviewing it was not needed here.
+- The trusted-publisher registration (user `djwirz`, repository `parts-bin`, workflow `release.yml`, allow `npm publish`) is saved on the package's Settings page. It expired after two days without a successful CI publish, so `0.1.1` was released within minutes of saving it.
+- `0.1.1` was published by CI, with a provenance attestation. `changeset publish` runs through pnpm, and pnpm did use the OIDC credential. The log warns about a missing `NODE_AUTH_TOKEN`; that is expected, because no token is stored.
+- Optional hardening, still open: on the package's Settings page, set publishing access to "Require two-factor authentication and disallow tokens".
 
-   ```bash
-   gh pr checkout <number> && pnpm install --frozen-lockfile && pnpm build && cd packages/tokens && npm publish --access public
-   ```
-
-   npm asks for a one-time code. This first version has no provenance.
-3. On npmjs.com, open the package → Settings → Trusted publishing → GitHub Actions: user `djwirz`, repository `parts-bin`, workflow file `release.yml`, and allow `npm publish`. npm doesn't check these when saved, and **the configuration expires after two days without a successful CI publish**, so do step 4 right away.
-4. Merge the "Version packages" PR, then release a small change the normal way. That CI publish validates the registration.
-5. On the package's settings page, set publishing access to "Require two-factor authentication and disallow tokens".
+## Things to know on every release
+- **A published version is permanent,** and its tarball can't be edited. `0.1.0` shipped without the LICENSE file (`pnpm pack` and `npm publish` differ); the fix was `0.1.1`. Check with `npm pack --dry-run` in the package folder.
+- **pnpm's release-age policy** rejects a package under about a day old, so a new release reaches an app's CI the next day. The apps keep the policy.
+- **The "Version packages" PR runs no checks,** because the bot opens it with the default token.
 
 ## If a CI publish fails with ENEEDAUTH
 Check, in order: the workflow file name matches the registration exactly (including `.yml`), the job has `id-token: write`, the runner is GitHub-hosted, npm is 11.5.1 or later, and `repository.url` in `packages/tokens/package.json` matches the repository.

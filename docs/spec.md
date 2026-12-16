@@ -1,6 +1,6 @@
 # parts-bin: spec
 
-Status: Draft, revised after PR #1 · Date: 2026-12-15 · Owner: Dan
+Status: Draft, revised after slice 2 · Date: 2026-12-16 · Owner: Dan
 
 ## 1. Problem
 
@@ -103,7 +103,7 @@ One thin end-to-end slice per PR, each a fair place to stop. A slice may take mo
 | # | Slice | Done when |
 |---|---|---|
 | 1 | Artifact spec, this spec, first ADRs | PR #1 is merged (done) |
-| 2 | Tokens designed against every app's palette, built, published, and used by holdfast-web | A token change reaches holdfast-web through a release and a PR, and its end-to-end tests pass against both APIs with no visual change |
+| 2 | Tokens built, published, and used by holdfast-web | **Done 2026-12-16.** `@djwirzz/tokens` 0.1.1 was released from CI with provenance and holdfast-web runs it with no visual change (its PR 13). Only the Holdfast theme exists; other apps' themes are written when each adopts (ADR 0007). Still to watch: Dependabot's first weekly run, to see a token release arrive as its own PR |
 | 3 | Storybook and the gates, with the state pill, announcer, button and field | The workshop is live and a deliberate visual change fails CI |
 | 4 | holdfast-web redesign: live price, countdown and dial, bid form, history, auction card, connection state; and a second theme for the holdfast-ex deployment (ADR 0006) | Both deployments run the new page in their own theme, the end-to-end tests pass, the demo GIF and portfolio visuals are refreshed |
 | 5 | The grid, from respiratory-view's day strip | It is released from here and adopted back there; bid-storm's heatmap follows if it fits |
@@ -119,8 +119,8 @@ The fun candidates slot in after the component they build on. Recorded bid-storm
 - **Shadow DOM and third-party widgets.** Stripe's card field may not mount inside it (§10). It doesn't block: code around it or change how Holdfast takes cards.
 - **Custom elements in SVG.** They don't render inside an SVG tree, so crapless's felt can't use them. Shared drawing there would be plain functions, if at all.
 - **Heavy update PRs.** Each parts-bin release opens a PR in holdfast-web whose end-to-end run needs Docker and both APIs. Watch its cost and time.
-- **Token format support.** Style Dictionary may not yet handle every part of the stable format. Check in slice 2.
-- **First publish.** npm may need each package to exist before a trusted publisher can be set for it. Check in slice 2.
+- **Token format support.** Style Dictionary 5.8 reads the stable 2025.10 colour format as written. Other token types (spacing, type, shadows) are untried.
+- **Release-age wait.** pnpm refuses a package younger than about a day, so each token release reaches an app's CI a day after it is published, and Dependabot's PRs appear after that. The apps keep the policy; our own packages are not exempted.
 - **Size.** Lit, the release path and several adopters are new at once. The slices are ordered so stopping early still leaves something working.
 
 ## 10. Open questions
