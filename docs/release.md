@@ -1,4 +1,6 @@
-# Releasing @djwirzz/tokens
+# Releasing the packages
+
+`@djwirzz/tokens` and `@djwirzz/components`.
 
 Decisions: [ADR 0008](adr/0008-releases-with-changesets-and-npm-trusted-publishing.md). No npm token is stored anywhere.
 
@@ -8,7 +10,24 @@ Decisions: [ADR 0008](adr/0008-releases-with-changesets-and-npm-trusted-publishi
 3. Merging that publishes to npm from CI, with provenance.
 4. Dependabot opens an update PR in each app that uses the package.
 
-## What the first publish was like (2026-12-15)
+## A new package's first publish, once (done by hand)
+Used for `@djwirzz/components`. The package must exist on npm before a trusted publisher can be set for it, so its first version goes up from a laptop. This needs the npm account's second factor, which only Dan enters.
+
+1. Merge the PR that removes `private` and adds the first changeset. The Release workflow opens a "Version packages" PR that sets the version (`0.1.0`). Do not merge that PR yet.
+2. From that PR's branch, build and publish once:
+
+   ```bash
+   gh pr checkout <number> && pnpm install --frozen-lockfile && pnpm build && cd packages/<name> && npm publish --access public
+   ```
+
+   npm prints a link for the second factor. This first version has no provenance.
+3. On npmjs.com, open the package > Settings > Trusted publishing > GitHub Actions: user `djwirz`, repository `parts-bin`, workflow file `release.yml`, allow `npm publish`. **The configuration expires after two days without a successful CI publish**, so do step 4 soon after.
+4. Merge the "Version packages" PR (it publishes nothing, because that version exists), then merge a small real change with a patch changeset. The Release workflow opens another "Version packages" PR; merging it publishes from CI with provenance, which proves the registration.
+5. Optional: on the package's Settings page, set publishing access to "Require two-factor authentication and disallow tokens".
+
+Before step 2, check what would ship with `npm pack --dry-run` in the package folder: `dist`, the LICENSE and the README, and nothing else.
+
+## What the first publish was like (tokens, 2026-12-15)
 npm can only set up trusted publishing for a package that already exists, so `0.1.0` went up from a laptop, and everything after came from CI.
 
 - The package must exist first. The manual `npm publish` opened a browser step for the second factor (a passkey or key); the terminal prints a link to open.
