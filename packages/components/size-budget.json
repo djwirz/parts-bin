@@ -1,0 +1,17 @@
+{
+  "note": "gzip bytes of each minified entry. Lit is left out of component entries and budgeted once, as the shared base.",
+  "entries": [
+    {
+      "name": "lit (shared base)",
+      "entry": "scripts/lit-base.ts",
+      "external": [],
+      "maxGzipBytes": 8000
+    },
+    {
+      "name": "state-pill",
+      "entry": "src/state-pill/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 1500
+    }
+  ]
+}

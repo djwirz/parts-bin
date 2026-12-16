@@ -1,7 +1,7 @@
 ---
 component: state-pill
 tag: pb-state-pill
-status: proposed
+status: prototype
 ---
 
 # State pill

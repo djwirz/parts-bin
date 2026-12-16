@@ -34,6 +34,9 @@ All but one already define colour variables with light and dark values, but unde
 | Holdfast's page is one image, themed at run time (supersedes part of 0003) | [ADR 0006](adr/0006-holdfasts-page-is-one-image-themed-at-run-time.md) |
 | Token naming and the `@djwirzz/tokens` package | [ADR 0007](adr/0007-token-naming-and-the-tokens-package.md) |
 | Releases with Changesets and npm trusted publishing | [ADR 0008](adr/0008-releases-with-changesets-and-npm-trusted-publishing.md) |
+| The components package name and `pb-` elements | [ADR 0009](adr/0009-components-package-name-and-element-prefix.md) |
+| The workshop on GitHub Pages | [ADR 0010](adr/0010-workshop-on-github-pages.md) |
+| The gates and screenshot baselines | [ADR 0011](adr/0011-gates-and-screenshot-baselines.md) |
 
 ## 4. Non-goals
 
@@ -127,7 +130,7 @@ The fun candidates slot in after the component they build on. Recorded bid-storm
 
 | Question | Settle by |
 |---|---|
-| Which free static host serves the workshop | Slice 3 |
+| ~~Which free static host serves the workshop~~ GitHub Pages, [ADR 0010](adr/0010-workshop-on-github-pages.md) | Settled |
 | Does Stripe's `CardElement` (in holdfast-web's `src/CardSetup.tsx`) mount inside shadow DOM? If not, keep it in the page's own DOM and slot it, or replace it. Record what was found and chosen | Slice 4 |
 | How is the run-time theme delivered (ADR 0006)? Likely a stylesheet Caddy serves from the environment | Slice 4 |
 | Can Astro server-render these components, and does that fit portfolio's "keep the tooling small" ADR 0007? Otherwise tokens only | Slice 7 |

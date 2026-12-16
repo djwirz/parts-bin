@@ -1,5 +1,7 @@
 packages:
   - packages/*
+allowBuilds:
+  esbuild: false
 minimumReleaseAgeExclude:
   - '@typescript-eslint/eslint-plugin@8.76.0'
   - '@typescript-eslint/parser@8.76.0'

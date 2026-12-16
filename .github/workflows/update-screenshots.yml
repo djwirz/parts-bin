@@ -1,0 +1,86 @@
+# Records the screenshot baselines in CI, in the same Playwright image the check uses, and commits
+# them to the pull request's branch. Add the "update-screenshots" label to a pull request to run it.
+# Baselines are never recorded on a laptop (ADR 0011).
+name: Update screenshots
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-screenshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  record:
+    name: Record baselines
+    # Only for this repository's own branches: a fork's token cannot push, and a fork's code
+    # should not run with write access.
+    if: >-
+      github.event.label.name == 'update-screenshots' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # push the baselines to the pull request's branch
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+    env:
+      BRANCH: ${{ github.head_ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @djwirzz/components storybook:build
+      - name: Record
+        run: pnpm --filter @djwirzz/components test:visual
+        env:
+          PB_RECORD: '1'
+      - name: Commit the baselines
+        id: commit
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add packages/components/screenshots
+          if git diff --cached --quiet; then
+            echo 'Baselines already match.'
+            echo 'pushed=false' >> "$GITHUB_OUTPUT"
+          else
+            git commit -m 'Update screenshot baselines (recorded in CI)'
+            git push origin "HEAD:refs/heads/$BRANCH"
+            echo 'pushed=true' >> "$GITHUB_OUTPUT"
+          fi
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+
+  # The Playwright image has no `gh`, so these steps run on a plain runner.
+  finish:
+    name: Start the checks and remove the label
+    needs: record
+    if: always() && github.event.label.name == 'update-screenshots' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write # remove the label
+      actions: write # start the checks on the new commit
+    env:
+      BRANCH: ${{ github.head_ref }}
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      PUSHED: ${{ needs.record.outputs.pushed }}
+    steps:
+      # A push made with the default token starts no checks, so start them.
+      - if: env.PUSHED == 'true'
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+      - run: gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --remove-label update-screenshots

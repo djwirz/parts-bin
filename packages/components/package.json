@@ -1,0 +1,66 @@
+{
+  "name": "@djwirzz/components",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Web components (Lit) for Dan's public projects, themed by @djwirzz/tokens.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./state-pill": {
+      "types": "./dist/state-pill/index.d.ts",
+      "default": "./dist/state-pill/index.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/**/*.js",
+    "./src/**/*.ts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:interaction": "vitest run --config vitest.storybook.config.ts",
+    "test:visual": "playwright test",
+    "storybook:build": "storybook build --quiet",
+    "size": "node scripts/size.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "3.3.3"
+  },
+  "peerDependencies": {
+    "@djwirzz/tokens": "^0.1.1"
+  },
+  "devDependencies": {
+    "@djwirzz/tokens": "workspace:*",
+    "@playwright/test": "1.66.0",
+    "@storybook/addon-a11y": "11.0.6",
+    "@storybook/addon-vitest": "11.0.6",
+    "@storybook/web-components-vite": "11.0.6",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.0",
+    "storybook": "11.0.6",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djwirz/parts-bin.git",
+    "directory": "packages/components"
+  },
+  "homepage": "https://github.com/djwirz/parts-bin/tree/main/packages/components#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "web-components",
+    "lit",
+    "design-system"
+  ]
+}
