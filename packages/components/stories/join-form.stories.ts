@@ -170,8 +170,11 @@ export const KeyboardOnly: Story = {
     const join = listen(canvasElement);
     form(canvasElement).focus();
     await userEvent.keyboard('Sam');
-    // Tab goes to the submit button, then to the secondary action.
-    await userEvent.tab();
+    await expect(input(canvasElement).value).toBe('Sam');
+    // The simulated Tab of the test library does not cross shadow roots, so focus the button
+    // directly; the keys are real.
+    await waitFor(() => expect(submit(canvasElement).disabled).toBe(false));
+    submit(canvasElement).focus();
     await userEvent.keyboard(' ');
     await expect(join).toHaveBeenCalledWith('Sam');
   },
