@@ -37,6 +37,8 @@ All but one already define colour variables with light and dark values, but unde
 | The components package name and `pb-` elements | [ADR 0009](adr/0009-components-package-name-and-element-prefix.md) |
 | The workshop on GitHub Pages | [ADR 0010](adr/0010-workshop-on-github-pages.md) |
 | The gates and screenshot baselines | [ADR 0011](adr/0011-gates-and-screenshot-baselines.md) |
+| A `warn` colour and shared scales | [ADR 0012](adr/0012-warn-colour-and-shared-scales.md) |
+| The Crapless theme, a seat palette and card tokens | [ADR 0013](adr/0013-crapless-theme-seat-palette-and-card-tokens.md) |
 
 ## 4. Non-goals
 
