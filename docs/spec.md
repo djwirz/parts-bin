@@ -1,6 +1,6 @@
 # parts-bin: spec
 
-Status: Draft, revised after slice 2 · Date: 2026-12-16 · Owner: Dan
+Status: Draft, revised after slice 3 and the game briefs · Date: 2026-12-20 · Owner: Dan
 
 ## 1. Problem
 
@@ -77,7 +77,7 @@ All but one already define colour variables with light and dark values, but unde
 6. **Adopt:** the app's own tests and screenshots pass, Dan merges.
 7. **Track:** an adoption page showing which app runs which version of what.
 
-Every component has a visible status: **proposed** (has a brief), **prototype** (builds, not through every gate), **stable** (released through the gates), **adopted** (running in at least one app). Everything below is proposed.
+Every component has a visible status: **proposed** (has a brief), **prototype** (builds, not through every gate), **stable** (released through the gates), **adopted** (running in at least one app). The state of each is in `packages/components/briefs/README.md`; the candidates below are proposed unless that says otherwise.
 
 ## 7. Component candidates
 
@@ -94,6 +94,7 @@ Chosen where the same need shows up in more than one app. The order is in §8.
 | **Transport and stepper** | moonclock time travel, bid-storm next and previous bid; replay of a finished Holdfast auction | |
 | **Freshness wrapper** | token-keeper's "as of", respiratory-view's provisional days, holdfast-web's reconnecting | Dims content and says how old it is |
 | **Chart pieces** | bid-storm, respiratory-view | Legend, tooltip, linked controls; the charts stay in their apps |
+| **Game pieces** | crapless, chicago-euchre | join form, status banner, seat, score row, invite link, confirm button, sheet, switch, amount stepper, score board, card, hand, trick, seat ring: one brief each in `packages/components/briefs/` |
 
 Fun candidates, worth doing for their own sake and none blocking:
 - A theme toggle drawn as a moon phase (from moonclock's moon); no app has a toggle today.
@@ -109,11 +110,11 @@ One thin end-to-end slice per PR, each a fair place to stop. A slice may take mo
 |---|---|---|
 | 1 | Artifact spec, this spec, first ADRs | PR #1 is merged (done) |
 | 2 | Tokens built, published, and used by holdfast-web | **Done 2026-12-16.** `@djwirzz/tokens` 0.1.1 was released from CI with provenance and holdfast-web runs it with no visual change (its PR 13). Only the Holdfast theme exists; other apps' themes are written when each adopts (ADR 0007). Still to watch: Dependabot's first weekly run, to see a token release arrive as its own PR |
-| 3 | Storybook and the gates, with the state pill, announcer, button and field | The workshop is live and a deliberate visual change fails CI |
+| 3 | Storybook and the gates, with the state pill, announcer, button and field | **Done.** The workshop is live, the gates run on every PR, and the four components are released in `@djwirzz/components` |
 | 4 | holdfast-web redesign: live price, countdown and dial, bid form, history, auction card, connection state; and a second theme for the holdfast-ex deployment (ADR 0006) | Both deployments run the new page in their own theme, the end-to-end tests pass, the demo GIF and portfolio visuals are refreshed |
 | 5 | The grid, from respiratory-view's day strip | It is released from here and adopted back there; bid-storm's heatmap follows if it fits |
 | 6 | token-keeper's status page: tokens, the pill, a stepper and an expiry dial | The first adopter with no framework |
-| 7 | portfolio on tokens and a Tailwind theme; crapless's theme and the parts that aren't in its SVG felt | Both run released tokens |
+| 7 | portfolio on tokens and a Tailwind theme; crapless's theme and the parts that aren't in its SVG felt | Both run released tokens. The Crapless theme itself is written (ADR 0013) and the game pieces have briefs; adoption in Crapless is the open part |
 | 8 | Tokens in bid-storm and moonclock; transport and stepper; automated update PRs; the adoption page | The adoption page matches what each app runs |
 
 The fun candidates slot in after the component they build on. Recorded bid-storm results come from earlier pinned commits and don't change.

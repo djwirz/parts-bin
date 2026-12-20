@@ -6,9 +6,40 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". Next: the workshop and gates skeleton, then the builds.
 
+**Built:** four components, all in `@djwirzz/components`.
+
 | Component | Tag | Status |
 |---|---|---|
 | [State pill](state-pill.md) | `pb-state-pill` | prototype |
 | [Announcer](announcer.md) | `pb-announcer` | proposed (option chosen) |
 | [Button](button.md) | `pb-button` | proposed (option chosen) |
 | [Field](field.md) | `pb-field` | proposed (option chosen) |
+
+## Pieces for the games
+
+Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Chicago euchre (`docs/protocol.md`, `docs/rules.md`). They are all `proposed`: nothing is built and no look has been explored, so each ends with "Explored: options to be drawn". Each says which app consumes it and whether it could work inside Crapless's SVG felt (custom elements do not render inside an SVG tree, spec §9).
+
+| Component | Tag | Consumed by | Status |
+|---|---|---|---|
+| [Join form](join-form.md) | `pb-join-form` | Crapless, euchre | proposed |
+| [Status banner](status-banner.md) | `pb-status-banner` | Crapless, euchre | proposed |
+| [Seat](seat.md) | `pb-seat` | Crapless, euchre | proposed |
+| [Score row](score-row.md) | `pb-score-row` | Crapless, score board | proposed |
+| [Invite link](invite-link.md) | `pb-invite-link` | Crapless, euchre | proposed |
+| [Confirm button](confirm-button.md) | `pb-confirm-button` | Crapless, euchre | proposed |
+| [Sheet](sheet.md) | `pb-sheet` | Crapless, euchre | proposed |
+| [Switch](switch.md) | `pb-switch` | Crapless | proposed |
+| [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | Holdfast, Crapless (uncertain) | proposed |
+| [Score board](score-board.md) | `pb-score-board` | euchre | proposed |
+| [Card](card.md) | `pb-card` | euchre | proposed |
+| [Hand](hand.md) | `pb-hand` | euchre | proposed |
+| [Trick](trick.md) | `pb-trick` | euchre | proposed |
+| [Seat ring](seat-ring.md) | `pb-seat-ring` | euchre | proposed |
+
+Suggested build order, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
+
+### Not briefed, on purpose
+- **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it.
+- **Bid picker:** euchre only. It stays in the game and moves here only if a second bidding game appears.
+- **Toast** (a visible notice that fades), **stage** (a design size scaled to the screen) and the **reveal-gate and pause hooks:** named in the research, not asked for yet.
+- **Table client and runtime:** not components; later steps.

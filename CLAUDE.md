@@ -3,9 +3,9 @@
 A shared design system for Dan's public projects: design tokens, web components, a component workshop and a visible path from a component brief to adoption in the apps. Deliberately over-engineered, to show front-end and design-system work. Use they/them for Dan. "parts-bin" is a working name.
 
 ## Status
-Spec and ADRs 0001 to 0011 are in `docs/`. Slice 2 is done: `@djwirzz/tokens` is published from CI (`docs/release.md`) and holdfast-web runs it. Read the spec first.
+Spec and ADRs 0001 to 0013 are in `docs/`. Slice 2 is done: `@djwirzz/tokens` is published from CI (`docs/release.md`) and holdfast-web runs it. Read the spec first.
 
-Slice 3 is under way (Storybook, the gates, and the first components: state pill, announcer, button, field). Briefs are approved and options chosen (`packages/components/briefs/`). The workshop and gates skeleton is the first PR; then the full pill (with a tokens release for `warn` and a scale), then the rest, then the first release of `@djwirzz/components`. Watch Dependabot's first weekly run in holdfast-web for the token release.
+Slice 3 is done: the workshop and gates are live and `@djwirzz/components` (state pill, announcer, button, field) is released. The `crapless` theme and card tokens are in `@djwirzz/tokens` (ADR 0013), and briefs for the game pieces (join form to seat ring) are in `packages/components/briefs/`; none of those components is built yet. Next: build the small parts that have a real consumer, then the cards. Watch Dependabot's first weekly run in holdfast-web for a token release.
 
 ## Stripe
 Holdfast's card field (now in the holdfast-web repo) may not mount inside shadow DOM. Check it and record the finding. It does not block: Dan has had what they wanted from Stripe, so code around it or change direction if needed.
