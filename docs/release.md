@@ -36,6 +36,12 @@ npm can only set up trusted publishing for a package that already exists, so `0.
 - `0.1.1` was published by CI, with a provenance attestation. `changeset publish` runs through pnpm, and pnpm did use the OIDC credential. The log warns about a missing `NODE_AUTH_TOKEN`; that is expected, because no token is stored.
 - Optional hardening, still open: on the package's Settings page, set publishing access to "Require two-factor authentication and disallow tokens".
 
+## Stacked pull requests: retarget before merging
+A stack (PR 2 based on PR 1's branch) is merged from the bottom, and **each PR must be retargeted to `main` before it is merged**. GitHub does this only when the branch below is deleted on merge; if it is not, the next PR merges into the old branch and never reaches `main`. This happened on 2026-12-20: `pb-switch` and `pb-sheet` (PRs 32 and 33) were merged into the stale branch `slice-c/confirm-button` and had to be landed again. After merging a stacked PR, check that `git log origin/main` has its commits, or merge the stack as one PR. Setting "Automatically delete head branches" on the repository makes GitHub retarget by itself.
+
+## A component package's CI publish must be proven (2026-12-20)
+Every CI publish of `@djwirzz/components` has failed with `ERR_PNPM_FAILED_TO_PUBLISH` (status 404) since `0.1.0`, which went up by hand: the "Version packages" runs for 0.1.1, 0.1.2, 0.1.3 and 0.2.0 all failed the same way, while `@djwirzz/tokens` published from the same workflow in the same runs. So the workflow and its OIDC permission work; the 404 is the package's own trusted-publisher registration on npmjs.com, which is missing or has lapsed (it expires after two days without a successful CI publish). This was not noticed because a failed Release run does not block anything and the "Version packages" PR looks merged. After a "Version packages" merge, check the Release run and `npm view <package> version`.
+
 ## Things to know on every release
 - **A published version is permanent,** and its tarball can't be edited. `0.1.0` shipped without the LICENSE file (`pnpm pack` and `npm publish` differ); the fix was `0.1.1`. Check with `npm pack --dry-run` in the package folder.
 - **pnpm's release-age policy** rejects a package under about a day old, so a new release reaches an app's CI the next day. The apps keep the policy. See "A dependency is too new" below: waiting is never the plan.
