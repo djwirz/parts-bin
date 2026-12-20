@@ -59,6 +59,10 @@
     "./score-row": {
       "types": "./dist/score-row/index.d.ts",
       "default": "./dist/score-row/index.js"
+    },
+    "./amount-stepper": {
+      "types": "./dist/amount-stepper/index.d.ts",
+      "default": "./dist/amount-stepper/index.js"
     }
   },
   "sideEffects": [
