@@ -1,5 +1,16 @@
 # @djwirzz/components
 
+## 0.4.0
+
+### Minor Changes
+
+- 7d08b09: Add `pb-amount-stepper`: an amount that goes up and down in the steps and between the limits a server sends. Exports the pure `raise` and `lower` rules, ported from Crapless with the same tests. A press fires `change` with `{ value, delta }` and the app sets `value`; buttons that would do nothing are `aria-disabled` and stay focusable, so a keyboard user can hear why.
+- a8b4ae3: Add `pb-invite-link`: a button that shares a table's link with the native share sheet, else copies it, and then shows the link in a read-only box that selects on focus. It fires `pb-invite` with the method used and says "Link copied" once through the page's `pb-announcer`.
+- 0df9544: Add `pb-join-form`: a name field and a button to sit down, built on `pb-field` and `pb-button`. It fires `pb-join` with the trimmed name and exports `isValidName` (1 to 12 characters after trimming, no control characters), the rule both game servers share.
+- 50584c2: Add `pb-score-row`: a label, a value and a signed change, with a thin bar when there is a target. An unknown value is an en dash and "Not known", never 0; the sign is a real minus with an arrow; a later change of the numbers is said once through the page's `pb-announcer`.
+- adc4dc5: Add `pb-seat`: one person at a table, as a coloured mark with an initial, a name and a short line of what they are doing, in a `row` or a `compact` layout. The mark takes its colour from `--pb-color-seat-1` to `--pb-color-seat-8` and falls back to the muted colour in a theme without them. A card count that is not known is never drawn as 0. Exports `accessibleName`.
+- 91d9cbd: Add `pb-status-banner`: a bar that says what is wrong with the connection to a table, with a closed set of six statuses (`connecting`, `elsewhere`, `outdated`, `full`, `left`, `missing`) and the one action for each, fired as `pb-action` or set as a link with `href`. A change is said once through the page's `pb-announcer`.
+
 ## 0.3.0
 
 ### Minor Changes
