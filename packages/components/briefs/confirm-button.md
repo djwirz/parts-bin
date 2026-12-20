@@ -1,7 +1,7 @@
 ---
 component: confirm-button
 tag: pb-confirm-button
-status: proposed
+status: prototype
 ---
 
 # Confirm button
@@ -23,7 +23,7 @@ Crapless players sheet, then the Chicago euchre page.
 - Disarming never fires `pb-confirm`.
 - It stays armed across a re-render of the label; the app cannot arm it from outside.
 
-The question to settle at review: a variant of `pb-button` (`confirm` attribute) or its own element. A variant keeps one tag and one form story; its own element keeps `pb-button` free of timers. This brief proposes its own element, built on the button, so the button's "won't do" list (no confirm dialogs, no async handling) still holds.
+Settled at review (2026-12-20): its own element, built on `pb-button`, not a variant. A variant would keep one tag and one form story, but the button's "won't do" list (no confirm dialogs, no async handling) and its freedom from timers would go. The one change to `pb-button` is `part="button"` on its inner button, so the armed outline can be drawn from outside without a second set of variant styles.
 
 ## States
 Idle, armed, disabled, loading; for each variant in light and dark.
@@ -50,4 +50,16 @@ No. It sits in the sheet.
 Arm then confirm; arm then wait; arm then blur; arm then Escape; disabled; loading; keyboard only; announcer text.
 
 ## Explored
-Options to be drawn: label swap (as Crapless), a fill that drains during the time-out, an inline "Sure?" next to the button. Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked the recommended option.
+
+**Chosen: A, label swap (as Crapless).** The label becomes `confirm-label` with a warning triangle, drawn as a double line (the border plus an inner ring) in the warn colour on the surface colour. Both labels share one grid cell, so the button keeps the width of the longer and does not jump; the hidden one is `visibility: hidden`, so it is not in the accessibility tree.
+
+Not chosen: **B, a fill that drains** during the time-out (more motion to keep calm under `prefers-reduced-motion`, and a second thing to read); **C, an inline "Sure?"** beside the button (the layout shifts, and the note can sit far from the thumb).
+
+Built as A. Choices made in the build:
+- Clicks are not passed on: an app listens for `pb-confirm`, so a `click` listener never mistakes the arming press for a confirm.
+- Escape is stopped while armed (it cancels the arming only, so it does not also close a sheet) and goes on when idle.
+- Arming and disarming are said through the page's `pb-announcer` when there is one; with none, through a live region of its own, so the change is never silent and never said twice.
+- Becoming `disabled` or `loading` disarms it (reason `disabled`). A confirm resets it without a `pb-disarm`.
+- The `armed` state is an attribute set by the element and a read-only property; setting the attribute from outside does nothing.
+- Not confirmed: a screen reader's own reading of the swap (the stories test the announcer text and the accessibility tree, not a real screen reader). Safari does not focus a button on click, so there arming ends by time-out or Escape rather than by blur.

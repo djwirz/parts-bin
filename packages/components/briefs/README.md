@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". Next: the workshop and gates skeleton, then the builds.
 
-**Built:** four components, all in `@djwirzz/components`.
+**Built:** five components, all in `@djwirzz/components`.
 
 | Component | Tag | Status |
 |---|---|---|
@@ -14,6 +14,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Announcer](announcer.md) | `pb-announcer` | proposed (option chosen) |
 | [Button](button.md) | `pb-button` | proposed (option chosen) |
 | [Field](field.md) | `pb-field` | proposed (option chosen) |
+| [Confirm button](confirm-button.md) | `pb-confirm-button` | prototype (option chosen) |
 
 ## Pieces for the games
 
@@ -26,7 +27,7 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Seat](seat.md) | `pb-seat` | Crapless, euchre | proposed |
 | [Score row](score-row.md) | `pb-score-row` | Crapless, score board | proposed |
 | [Invite link](invite-link.md) | `pb-invite-link` | Crapless, euchre | proposed |
-| [Confirm button](confirm-button.md) | `pb-confirm-button` | Crapless, euchre | proposed |
+| [Confirm button](confirm-button.md) | `pb-confirm-button` | Crapless, euchre | prototype |
 | [Sheet](sheet.md) | `pb-sheet` | Crapless, euchre | proposed |
 | [Switch](switch.md) | `pb-switch` | Crapless | proposed |
 | [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | Holdfast, Crapless (uncertain) | proposed |
