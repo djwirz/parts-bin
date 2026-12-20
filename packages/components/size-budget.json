@@ -66,6 +66,12 @@
       "entry": "src/status-banner/index.ts",
       "external": ["lit", "../button/index.ts"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "seat",
+      "entry": "src/seat/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3000
     }
   ]
 }

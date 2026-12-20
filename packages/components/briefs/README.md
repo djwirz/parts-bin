@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". Next: the workshop and gates skeleton, then the builds.
 
-**Built:** ten components, all in `@djwirzz/components`.
+**Built:** eleven components, all in `@djwirzz/components`.
 
 | Component | Tag | Status |
 |---|---|---|
@@ -20,6 +20,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Join form](join-form.md) | `pb-join-form` | prototype (option chosen) |
 | [Invite link](invite-link.md) | `pb-invite-link` | prototype (option chosen) |
 | [Status banner](status-banner.md) | `pb-status-banner` | prototype (option chosen) |
+| [Seat](seat.md) | `pb-seat` | prototype (option chosen) |
 
 ## Pieces for the games
 
@@ -29,7 +30,7 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 |---|---|---|---|
 | [Join form](join-form.md) | `pb-join-form` | Crapless, euchre | prototype |
 | [Status banner](status-banner.md) | `pb-status-banner` | Crapless, euchre | prototype |
-| [Seat](seat.md) | `pb-seat` | Crapless, euchre | proposed |
+| [Seat](seat.md) | `pb-seat` | Crapless, euchre | prototype |
 | [Score row](score-row.md) | `pb-score-row` | Crapless, score board | proposed |
 | [Invite link](invite-link.md) | `pb-invite-link` | Crapless, euchre | prototype |
 | [Confirm button](confirm-button.md) | `pb-confirm-button` | Crapless, euchre | prototype |

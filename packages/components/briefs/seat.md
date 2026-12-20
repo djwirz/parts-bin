@@ -1,7 +1,7 @@
 ---
 component: seat
 tag: pb-seat
-status: proposed
+status: prototype
 ---
 
 # Seat
@@ -47,4 +47,17 @@ No. The dots on the felt stay SVG, drawn by Crapless with `--pb-color-seat-n`. O
 Each state alone and in the combinations above; a long name that truncates with the full name in its accessible name; an empty seat; all eight colours; `row` and `compact`; a six-seat set.
 
 ## Explored
-Options to be drawn: swatch circle (as Crapless), initial in a ring, a card-back mini. Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked the recommended option.
+
+**Chosen: A, a swatch circle with the initial** (as Crapless draws its dots), the name beside it and a line of facts under the name. A seat looks the same in the HTML sheet and on the felt.
+
+Not chosen: **B, the initial in a ring** (eight colours are hard to tell apart as a thin line); **C, a card-back mini** (suits euchre, but reads as a card and not a person in Crapless).
+
+Built as A. Choices made in the build:
+- **The seat palette exists only in the crapless theme** (ADR 0013), so in holdfast the mark falls back to the muted colour, with the initial in the surface colour; the initial and name still say who. This is checked at render with the computed style. If holdfast apps will show seats they need the palette, or the palette needs to be in every theme: that would be an ADR, not decided here.
+- The initial is drawn in `--pb-color-card-ink` (`#1c1b19` in every theme), the nearest token to "near-black". A dedicated `color.seat.ink` token is the clean fix and is not made here.
+- Away is a dashed mark with the initial in the text colour, the name in muted text and the word "Away": no opacity, which would drop the text below 4.5:1.
+- Acting is a 2 px accent outline around the seat and the words "Your turn" or "Their turn"; the accessible name says it too (the brief's order list had no turn, so it comes after the dealer).
+- The seat is one `role="group"` with the whole accessible name in `aria-label`; the visible text is `aria-hidden` so nothing is read twice, and a long name is cut short on screen but whole in the label. The name is built by an exported `accessibleName` function with unit tests. The `trailing` slot sits inside the group and is read by itself.
+- The stories read the palette from the crapless CSS (`?raw`), because the workshop loads only the holdfast theme.
+- Not confirmed: colour-blind separation (ADR 0013 does not claim it); a real screen reader's reading of the group; the mark's contrast on the crapless felt in a story (the stories draw on the holdfast page colours).
