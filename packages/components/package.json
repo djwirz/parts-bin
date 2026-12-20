@@ -47,6 +47,10 @@
     "./invite-link": {
       "types": "./dist/invite-link/index.d.ts",
       "default": "./dist/invite-link/index.js"
+    },
+    "./status-banner": {
+      "types": "./dist/status-banner/index.d.ts",
+      "default": "./dist/status-banner/index.js"
     }
   },
   "sideEffects": [
