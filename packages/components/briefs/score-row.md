@@ -60,3 +60,4 @@ Built as B, with the brief's rules kept. Choices made in the build:
 - Rows line up by setting `--pb-score-value-width` and `--pb-score-change-width` on a container (a story checks the right edges match). Rows are separate elements, so they cannot share a grid by themselves.
 - `display` replaces the number's text; the bar is not drawn for a displayed value, because the number behind it may not be the one shown.
 - Not confirmed: the `ok` and `bad` tones on the crapless theme; forced-colours rendering (written, not looked at); a real screen reader.
+- Added with the score board: a `quiet` attribute, so a row inside `pb-score-board` never speaks and the board says one sentence for all rows.

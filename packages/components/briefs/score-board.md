@@ -1,7 +1,7 @@
 ---
 component: score-board
 tag: pb-score-board
-status: proposed
+status: prototype
 ---
 
 # Score board
@@ -47,4 +47,17 @@ No.
 Each state; target of 40; scores below zero; a make, a bump, an alone make (+20) and an alone miss (−20); a throw-in; game over; a column at 360 px.
 
 ## Explored
-Options to be drawn: stacked rows, two big numbers side by side, a track with a marker toward the target. Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked **A, stacked rows**, which was the recommended option.
+
+**Chosen: A.** A small heading ("Scores", with "First to 40" beside it), then one `pb-score-row` per side in the order given, each with the thin bar toward the target, then the `last-hand` text under the rows.
+
+Not chosen: **B, two big numbers side by side** (readable at a glance but wraps badly with three sides) and **C, a track with a marker toward the target** (shows the race, but two markers close together crowd, and exact scores need their own labels).
+
+Built as A. Choices made in the build:
+- `rows` is an array property (`label`, `value`, optional `change` and `target`); anything in it that is not a row is left out, and a number that is missing or not a number is not known, never 0. `target` on the board is the default for every row. `you` and `winner` are row indexes; an index that points at no row means none.
+- `last-hand` is the app's text; the `summary` slot replaces it for anything richer. The element formats nothing about euchre.
+- **One sentence per hand.** A change in the rows or the winner after the first draw is said once, through the page's `pb-announcer` or a live region of its own: "Your team, 30, plus 6. Them, 20, plus 2." plus "Your team won." when the server names a winner. To keep the rows from each speaking too, `pb-score-row` gained a `quiet` attribute (it never speaks); the board sets it on its rows.
+- The winner is shown with a star glyph and the word "Winner" under its row, not colour alone. The person's own row has a bar down its edge and says "Your side" to a screen reader.
+- Rows share one value width, set from the longest value text plus " of 40", so the numbers end at one edge; a story checks it.
+- Rows are a list under a heading, so a screen reader announces "Scores, list, 2 items".
+- Not confirmed: more than three sides; a real screen reader's reading of the list; forced-colours (written, not looked at); the crapless theme (the story set shows holdfast only).

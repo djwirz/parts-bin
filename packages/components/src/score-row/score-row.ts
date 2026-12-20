@@ -34,6 +34,7 @@ export class PbScoreRow extends LitElement {
     change: { converter: optionalNumber },
     target: { converter: optionalNumber },
     display: { type: String },
+    quiet: { type: Boolean, reflect: true },
   };
 
   declare label: string;
@@ -45,6 +46,8 @@ export class PbScoreRow extends LitElement {
   declare target: number | null;
   /** Text to show instead of the number, for a value the app has formatted. */
   declare display: string;
+  /** Never speaks a change: a board that holds many rows says one sentence for all of them. */
+  declare quiet: boolean;
 
   readonly #speaker = new Speaker(this);
   #drawn = false;
@@ -56,6 +59,7 @@ export class PbScoreRow extends LitElement {
     this.change = null;
     this.target = null;
     this.display = '';
+    this.quiet = false;
   }
 
   static override styles = css`
@@ -142,7 +146,11 @@ export class PbScoreRow extends LitElement {
 
   protected override willUpdate(changed: Map<PropertyKey, unknown>): void {
     // The first draw is not news. Later changes of the numbers are said once.
-    if (this.#drawn && (changed.has('value') || changed.has('change') || changed.has('display'))) {
+    if (
+      !this.quiet &&
+      this.#drawn &&
+      (changed.has('value') || changed.has('change') || changed.has('display'))
+    ) {
       this.#speaker.say(spoken(this.label, this.value, this.change, this.display), { force: true });
     }
     this.#drawn = true;

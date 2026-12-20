@@ -1,5 +1,17 @@
 # @djwirzz/components
 
+## 0.6.0
+
+### Minor Changes
+
+- 78b4b9a: Add `pb-score-board`: the scores of two or more sides toward a target, one `pb-score-row` each in the order given, with the server's `winner` marked in words and a glyph and the app's `last-hand` text underneath. A changed board is said once as one sentence for the whole hand. `pb-score-row` gains a `quiet` attribute, so a row never speaks on its own inside a board.
+
+## 0.5.0
+
+### Minor Changes
+
+- 4e0002e: Add `pb-card`: one playing card from the protocol's own `{rank, suit}` (rank 7 to 14), face up or down, in three sizes (`hand`, `trick`, `mini`), with selected, not playable, winner and lead states shown in shape and words. Drawn in one SVG, a large suit mark and a small rank; it knows nothing of trump or what is legal. Exports the pure `cardName`, `rankLabel` and `suitWord`.
+
 ## 0.4.1
 
 ### Patch Changes
