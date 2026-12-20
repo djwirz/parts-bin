@@ -1,5 +1,12 @@
 # @djwirzz/components
 
+## 0.3.0
+
+### Minor Changes
+
+- 606430f: Add `pb-sheet`: a modal panel over the page (a native dialog) with a title, a scrolling body and a footer slot that stays in view; a bottom sheet on a phone and a side panel on a wide screen. Close by button, Escape or backdrop through a cancelable `pb-close`.
+- a2c650c: Add `pb-switch`: an on/off setting with a label and a description, `role="switch"`, form-associated, with a cancelable `change` event and a `pending` state.
+
 ## 0.2.0
 
 ### Minor Changes
