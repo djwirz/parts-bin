@@ -84,6 +84,12 @@
       "entry": "src/amount-stepper/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "card",
+      "entry": "src/card/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3500
     }
   ]
 }

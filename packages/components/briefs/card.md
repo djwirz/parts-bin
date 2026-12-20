@@ -1,7 +1,7 @@
 ---
 component: card
 tag: pb-card
-status: proposed
+status: prototype
 ---
 
 # Card
@@ -50,4 +50,17 @@ Not relevant: Crapless has no cards.
 All 4 suits × all 8 ranks in a grid (the 60-card deck's ranks included), light and dark; face down; each state; `hand`, `trick`, `mini`; a 10 at `mini`; reduced motion; forced colours; accessible names checked in a test; four-colour.
 
 ## Explored
-Options to be drawn: a classic index-corner face, a large-suit minimal face (best at `mini`), and a courts-as-letters face. The size scale in the tokens (hand 56, trick 44, mini 28 px wide) is provisional and checked against `pb-hand`'s layout; Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked **B, the large-suit minimal face**; the recommended option was A (classic index corners, with B's large mark at `mini` only).
+
+**Chosen: B.** One large suit mark in the middle and a small rank in two opposite corners (the second upside down). At `mini` the rank is one larger index over the suit mark, and a 10 uses a smaller font so two characters do not clip.
+
+Not chosen: **A, classic index corners** (a corner suit mark as well as the rank, and a centre mark that shrinks for aces and courts) and **C, courts as letters** (a large J, Q, K or A in the middle of court cards; numbers kept the large suit mark).
+
+Built as B. Choices made in the build:
+- Everything is drawn in one inline SVG on a 50 by 70 board that scales to the card's width, so the shapes and the rank are the same at every size. The suit shapes and layout numbers are plain data in `faces.ts`, with unit tests (the name of every one of the 32 cards, a 10 inside the board at `mini`).
+- The sizes stay as the tokens have them (56, 44 and 28 px wide, 5:7, 6 px radius); the canvas showed a 10 at 28 px reads. No token changes.
+- **Four-colour is not in this version.** There is no `four-colour` property: its colours are not tokens, and adding them means new token names (an ADR, a tokens release). It follows as its own small change if Dan wants it.
+- `rank` is the protocol's number (7 to 14); a rank or suit that is not a card draws an empty face named "Unknown card" rather than guessing. A face-down card never says what it is, whatever its other properties.
+- Selected raises the card (and shows a check mark), not playable lowers it with hatching and a dashed edge, a winner has an outline and the word "Winner", the lead has a dashed outline and the word "Lead". The words sit just under the card, so a parent leaves room. The raise animates only under `prefers-reduced-motion: no-preference`.
+- A card is not focusable and takes no press: `pb-hand` or the app wraps it.
+- Not confirmed: a real screen reader's reading of the card as an image with a name; forced-colours mode (set up in the styles, not seen); the crapless theme on the felt is only in the "On the felt" story.
