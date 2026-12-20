@@ -51,6 +51,10 @@
     "./status-banner": {
       "types": "./dist/status-banner/index.d.ts",
       "default": "./dist/status-banner/index.js"
+    },
+    "./seat": {
+      "types": "./dist/seat/index.d.ts",
+      "default": "./dist/seat/index.js"
     }
   },
   "sideEffects": [
