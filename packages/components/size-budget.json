@@ -48,6 +48,12 @@
       "entry": "src/sheet/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 4000
+    },
+    {
+      "name": "join-form (pb-button and pb-field left out)",
+      "entry": "src/join-form/index.ts",
+      "external": ["lit", "../button/index.ts", "../field/index.ts"],
+      "maxGzipBytes": 3000
     }
   ]
 }

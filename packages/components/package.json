@@ -39,6 +39,10 @@
     "./sheet": {
       "types": "./dist/sheet/index.d.ts",
       "default": "./dist/sheet/index.js"
+    },
+    "./join-form": {
+      "types": "./dist/join-form/index.d.ts",
+      "default": "./dist/join-form/index.js"
     }
   },
   "sideEffects": [
