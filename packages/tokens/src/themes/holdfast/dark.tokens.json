@@ -77,6 +77,50 @@
         "components": [1, 0.7216, 0.4431],
         "hex": "#ffb871"
       }
+    },
+    "card": {
+      "surface": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9529, 0.9176, 0.8235],
+          "hex": "#f3ead2"
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1098, 0.1059, 0.098],
+          "hex": "#1c1b19"
+        }
+      },
+      "suit-red": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6588, 0.1373, 0.1059],
+          "hex": "#a8231b"
+        }
+      },
+      "suit-black": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1098, 0.1059, 0.098],
+          "hex": "#1c1b19"
+        }
+      },
+      "edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6902, 0.6784, 0.6471],
+          "hex": "#b0ada5"
+        }
+      },
+      "back": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.498, 0.6902, 1],
+          "hex": "#7fb0ff"
+        }
+      }
     }
   }
 }

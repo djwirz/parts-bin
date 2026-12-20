@@ -11,3 +11,10 @@ Each theme file defines eleven `--pb-color-*` variables (including `warn`) for l
 Source is in `src/themes/<theme>/`. Decisions: [ADR 0007](../../docs/adr/0007-token-naming-and-the-tokens-package.md).
 
 Spacing, radius and font size steps (`--pb-space-1` to `-6`, `--pb-radius-*`, `--pb-font-size-*`, `--pb-font-family-sans`) are shared by every theme, from `src/shared.tokens.json`: [ADR 0012](../../docs/adr/0012-warn-colour-and-shared-scales.md).
+
+## Themes
+
+- `holdfast`: light and dark.
+- `crapless`: dark only, as the game is. Its own colours are `--pb-color-felt`, `-felt-dark`, `-cream`, `-gold` and `-wood`, and `crapless.compat.css` keeps its `--felt` and the rest. It also has eight seat colours, `--pb-color-seat-1` to `-8`, in the order the game server numbers its seats. They are marks, never text on felt.
+
+Every theme has card colours, `--pb-color-card-surface`, `-ink`, `-suit-red`, `-suit-black`, `-edge` and `-back`, and the sizes `--pb-card-size-hand|trick|mini`, `--pb-card-ratio` and `--pb-card-radius` are shared: [ADR 0013](../../docs/adr/0013-crapless-theme-seat-palette-and-card-tokens.md).

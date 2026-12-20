@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import Color from 'colorjs.io';
 import { describe, expect, it } from 'vitest';
-import { REQUIRED, cssName } from '../scripts/schema.ts';
+import { REQUIRED, REQUIRED_CARD, REQUIRED_SEAT, cssName } from '../scripts/schema.ts';
 
 type Modes = Partial<Record<'light' | 'dark', Record<string, string>>>;
 const dist = new URL('../dist/', import.meta.url);
@@ -43,6 +43,43 @@ describe.each(Object.entries(themes))('theme %s', (name, modes) => {
     it.each(textPairs)('%s on %s meets 4.5:1', (fg, bg) => {
       const ratio = Color.contrast(values[bg] ?? '', values[fg] ?? '', 'WCAG21');
       expect(ratio, `${name} ${mode}`).toBeGreaterThanOrEqual(4.5);
+    });
+    it('defines the whole card group or none of it', () => {
+      const has = REQUIRED_CARD.filter((path) => path in values);
+      expect(has.length === 0 || has.length === REQUIRED_CARD.length).toBe(true);
+    });
+    it('draws a card whose ink and suits meet 4.5:1 on its face', () => {
+      if (!('color.card.surface' in values)) return;
+      for (const ink of [
+        'color.card.ink',
+        'color.card.suit-red',
+        'color.card.suit-black',
+      ] as const) {
+        const ratio = Color.contrast(
+          values['color.card.surface'] ?? '',
+          values[ink] ?? '',
+          'WCAG21',
+        );
+        expect(ratio, `${name} ${mode} ${ink}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+    it('lifts the card edge 3:1 off the page', () => {
+      if (!('color.card.edge' in values)) return;
+      const ratio = Color.contrast(
+        values['color.bg'] ?? '',
+        values['color.card.edge'] ?? '',
+        'WCAG21',
+      );
+      expect(ratio, `${name} ${mode}`).toBeGreaterThanOrEqual(3);
+    });
+    it('keeps red and black suits apart', () => {
+      if (!('color.card.suit-red' in values)) return;
+      const d = Color.deltaE(
+        values['color.card.suit-red'] ?? '',
+        values['color.card.suit-black'] ?? '',
+        '2000',
+      );
+      expect(d).toBeGreaterThanOrEqual(30);
     });
     it('focus ring meets 3:1 on the page', () => {
       const ratio = Color.contrast(values['color.bg'] ?? '', values['color.focus'] ?? '', 'WCAG21');
@@ -96,6 +133,49 @@ describe('shared scales', () => {
   });
 });
 
+describe('crapless seat colours', () => {
+  const dark = themes['crapless']?.dark ?? {};
+  const seats = REQUIRED_SEAT.map((path) => dark[path] ?? '');
+  it('defines all eight', () => {
+    expect(REQUIRED_SEAT.filter((path) => !(path in dark))).toEqual([]);
+  });
+  // A seat colour is a mark on the felt, a swatch, or a dot: 3:1 for graphics (WCAG 1.4.11).
+  it.each(['color.felt', 'color.felt-dark', 'color.bg'])('every seat meets 3:1 on %s', (ground) => {
+    for (const seat of seats) {
+      expect(Color.contrast(dark[ground] ?? '', seat, 'WCAG21')).toBeGreaterThanOrEqual(3);
+    }
+  });
+  // Crapless draws the initial inside the swatch in near-black (#111).
+  it('carries a near-black initial at 4.5:1 on every seat', () => {
+    for (const seat of seats) {
+      expect(Color.contrast(seat, '#111111', 'WCAG21')).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+  it('has no two seats that are near duplicates', () => {
+    for (let i = 0; i < seats.length; i++)
+      for (let j = i + 1; j < seats.length; j++) {
+        const d = Color.deltaE(seats[i] ?? '', seats[j] ?? '', '2000');
+        expect(d, `seat ${String(i + 1)} and ${String(j + 1)}`).toBeGreaterThanOrEqual(10);
+      }
+  });
+});
+
+describe('crapless compat names', () => {
+  const css = readFileSync(new URL('crapless.compat.css', dist), 'utf8');
+  it.each(['felt', 'felt-dark', 'cream', 'gold', 'wood'])('--%s is still defined', (name) => {
+    expect(css).toMatch(new RegExp(`--${name}: var\\(--pb-color-[a-z-]+\\);`));
+  });
+});
+
+describe('card sizes', () => {
+  it('rise from mini to hand and share one ratio', () => {
+    const n = (path: string) => Number.parseInt(shared[path] ?? '', 10);
+    expect(n('card.size.mini')).toBeLessThan(n('card.size.trick'));
+    expect(n('card.size.trick')).toBeLessThan(n('card.size.hand'));
+    expect(shared['card.ratio']).toBeDefined();
+  });
+});
+
 describe('holdfast compat names', () => {
   // Holdfast's stylesheet today (holdfast-web src/styles.css). Adopting the tokens must keep these.
   const legacy = [
@@ -125,6 +205,8 @@ describe('holdfast compat names', () => {
 describe('package contents', () => {
   it('ships only built files', () => {
     expect(readdirSync(dist).sort()).toEqual([
+      'crapless.compat.css',
+      'crapless.css',
       'holdfast.compat.css',
       'holdfast.css',
       'tokens.json',

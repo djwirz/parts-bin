@@ -1,0 +1,8 @@
+{
+  "$description": "Crapless's own variable names (web/src/styles.css), kept so its stylesheet needs no edit when it adopts the tokens.",
+  "--felt": "color.felt",
+  "--felt-dark": "color.felt-dark",
+  "--cream": "color.cream",
+  "--gold": "color.gold",
+  "--wood": "color.wood"
+}
