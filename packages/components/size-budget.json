@@ -78,6 +78,12 @@
       "entry": "src/score-row/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3000
+    },
+    {
+      "name": "amount-stepper",
+      "entry": "src/amount-stepper/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3500
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 component: amount-stepper
 tag: pb-amount-stepper
-status: proposed
+status: prototype
 ---
 
 # Amount stepper
@@ -34,7 +34,7 @@ Arrow Up and Down step by `step`; Page Up and Down by the largest chip; Home and
 - A group labelled by `label` with the value exposed as the text of a `role="spinbutton"` (`aria-valuenow`, `aria-valuemin`, `aria-valuemax`).
 - 44 by 44 px buttons.
 - Each change is announced once with the new total.
-- Disabled buttons stay focusable for their reason? Open question for review: native disabled removes them from the tab order, which hides the reason from a keyboard user.
+- Settled at review (2026-12-20): disabled buttons stay focusable. A button that would do nothing is `aria-disabled="true"`, not `disabled`, and points at its reason with `aria-describedby`; a press on it does nothing. Native `disabled` removes a button from the tab order and hides the reason from a keyboard user, which is the thing the reason is for.
 
 ## Inside Crapless's SVG felt
 No: chips, dice and the puck are drawn inside the felt's SVG, where a custom element does not render (spec §9). This is the HTML control only. A Lit chip for HTML use would be a second drawing, not a move, and is not briefed here.
@@ -49,4 +49,18 @@ No: chips, dice and the puck are drawn inside the felt's SVG, where a custom ele
 `raise` and `lower` from `amounts.test.ts` as unit tests; within limits; at each end; removable and not; with chips; keyboard; refused change; announcer.
 
 ## Explored
-Options to be drawn: minus and plus around a number, a row of chip buttons, a slider with detents. Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked the recommended option.
+
+**Chosen: A, minus and plus around the number.** Large − and + (44 px) step by `step`; when `chips` is set, a second row has the minus chips on the left (largest first, so the smallest sits next to the number's side) and the plus chips on the right. A button that would do nothing is dashed and muted, as a disabled `pb-button` is.
+
+Not chosen: **B, one row of chip buttons** (six buttons and the number in one line wrap badly on a phone and bury the number); **C, a slider with detents** (quick for large jumps, but exact steps need the number beside it, a bet from 6 to 498 in sixes has eighty detents, and a thumb is a small target).
+
+Built as A. Choices made in the build:
+- `raise` and `lower` are exported from `amounts.ts`, ported from Crapless's `raised` and `lowered`, and `amounts.test.ts` is ported with the same cases (the settlement-text tests are Crapless's own and not ported). One addition: a step that is not a positive number answers null instead of dividing by 0.
+- The element never changes its own `value`. A press fires `change` with `{ value, delta }`; the app sets `value` when it accepts, and a refusal leaves the number where it was. The rule for "would do nothing": the answer is null or equals the current value.
+- The number is a `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` (the app's `display`). It takes Arrow Up and Down by `step`, Page Up and Down by the largest chip (or the step), Home and End to `min` and `max`. Keys do nothing while `disabled` or `pending`.
+- The buttons are the element's own, not `pb-button`: `pb-button` is native `disabled` only, and a description cannot reach into its shadow tree (an `aria-describedby` id does not cross a shadow boundary). They match its look. A chip equal to the step is left out of the chip row, since the main buttons already do it.
+- A new total (from the app, whoever caused it) is said once, with the label, through the page's `pb-announcer` or a live region of its own. The first draw is not said.
+- `pending` is the app waiting for the server: every button is blocked with the reason "Waiting for the table", and the group is `aria-busy`.
+- `removable` is read as Crapless reads it: when false, nothing can be lowered at all, not only below the minimum.
+- Not confirmed: Crapless's HTML bet controls (no consumer exists yet; the felt stays SVG); Holdfast's bid form; a real screen reader's reading of the spinbutton inside a group; the crapless theme.
