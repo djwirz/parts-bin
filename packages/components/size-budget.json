@@ -90,6 +90,12 @@
       "entry": "src/card/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "score-board (pb-score-row left out)",
+      "entry": "src/score-board/index.ts",
+      "external": ["lit", "../score-row/index.ts"],
+      "maxGzipBytes": 3500
     }
   ]
 }
