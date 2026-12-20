@@ -72,6 +72,12 @@
       "entry": "src/seat/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3000
+    },
+    {
+      "name": "score-row",
+      "entry": "src/score-row/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3000
     }
   ]
 }

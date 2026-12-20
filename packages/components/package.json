@@ -55,6 +55,10 @@
     "./seat": {
       "types": "./dist/seat/index.d.ts",
       "default": "./dist/seat/index.js"
+    },
+    "./score-row": {
+      "types": "./dist/score-row/index.d.ts",
+      "default": "./dist/score-row/index.js"
     }
   },
   "sideEffects": [
