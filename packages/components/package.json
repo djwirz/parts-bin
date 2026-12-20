@@ -31,6 +31,14 @@
     "./confirm-button": {
       "types": "./dist/confirm-button/index.d.ts",
       "default": "./dist/confirm-button/index.js"
+    },
+    "./switch": {
+      "types": "./dist/switch/index.d.ts",
+      "default": "./dist/switch/index.js"
+    },
+    "./sheet": {
+      "types": "./dist/sheet/index.d.ts",
+      "default": "./dist/sheet/index.js"
     }
   },
   "sideEffects": [

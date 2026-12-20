@@ -49,5 +49,11 @@ The policy stays on. When the version you want is under about a day old, keep wo
 
 The same applies to our own releases: an app picks up a new `@djwirzz/*` version when it is old enough, and work on the next change does not wait for that.
 
+## Stacked pull requests
+When a pull request is based on another branch instead of `main`, merging it lands the work on that branch, not on `main`. This happened with the switch and sheet PRs (2026-12-20): both merged into the stale `slice-c/confirm-button` and never reached `main`. Either retarget the base to `main` before merging the PR below it, or merge from the top down. After merging, check that the files are on `main`.
+
+## If a CI publish fails with a 404
+`ERR_PNPM_FAILED_TO_PUBLISH ... 404 Not Found` on a package that exists means the npm trusted-publisher registration for it has lapsed. Dan re-registers it on the package's Settings page on npmjs.com (same repository, same workflow file name), then re-runs the Release workflow. Don't publish by hand.
+
 ## If a CI publish fails with ENEEDAUTH
 Check, in order: the workflow file name matches the registration exactly (including `.yml`), the job has `id-token: write`, the runner is GitHub-hosted, npm is 11.5.1 or later, and `repository.url` in `packages/tokens/package.json` matches the repository.
