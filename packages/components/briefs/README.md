@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". Next: the workshop and gates skeleton, then the builds.
 
-**Built:** fourteen components, all in `@djwirzz/components`.
+**Built:** fifteen components, all in `@djwirzz/components`.
 
 | Component | Tag | Status |
 |---|---|---|
@@ -24,6 +24,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Score row](score-row.md) | `pb-score-row` | prototype (option chosen) |
 | [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | prototype (option chosen) |
 | [Card](card.md) | `pb-card` | prototype (option chosen) |
+| [Score board](score-board.md) | `pb-score-board` | prototype (option chosen) |
 
 ## Pieces for the games
 
@@ -40,7 +41,7 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Sheet](sheet.md) | `pb-sheet` | Crapless, euchre | prototype |
 | [Switch](switch.md) | `pb-switch` | Crapless | prototype |
 | [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | Holdfast, Crapless (uncertain) | prototype |
-| [Score board](score-board.md) | `pb-score-board` | euchre | proposed |
+| [Score board](score-board.md) | `pb-score-board` | euchre | prototype |
 | [Card](card.md) | `pb-card` | euchre | prototype |
 | [Hand](hand.md) | `pb-hand` | euchre | proposed |
 | [Trick](trick.md) | `pb-trick` | euchre | proposed |

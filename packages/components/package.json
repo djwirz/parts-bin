@@ -67,6 +67,10 @@
     "./card": {
       "types": "./dist/card/index.d.ts",
       "default": "./dist/card/index.js"
+    },
+    "./score-board": {
+      "types": "./dist/score-board/index.d.ts",
+      "default": "./dist/score-board/index.js"
     }
   },
   "sideEffects": [
