@@ -75,6 +75,10 @@
     "./trick": {
       "types": "./dist/trick/index.d.ts",
       "default": "./dist/trick/index.js"
+    },
+    "./seat-ring": {
+      "types": "./dist/seat-ring/index.d.ts",
+      "default": "./dist/seat-ring/index.js"
     }
   },
   "sideEffects": [

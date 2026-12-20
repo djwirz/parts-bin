@@ -32,6 +32,7 @@ export class PbTrick extends LitElement {
     lead: { type: Number },
     winner: { type: Number },
     last: { type: Boolean, reflect: true },
+    hideNames: { type: Boolean, reflect: true, attribute: 'hide-names' },
   };
 
   /** `[{ seat, card: { rank, suit } }]` in the order played. */
@@ -48,6 +49,8 @@ export class PbTrick extends LitElement {
   declare winner: number | null;
   /** The last completed trick: smaller cards and a heading. */
   declare last: boolean;
+  /** Leave the names off the drawn table, as when seat tags round it already carry them. */
+  declare hideNames: boolean;
 
   readonly #speaker = new Speaker(this);
   #seenWinner: number | null | undefined;
@@ -61,6 +64,7 @@ export class PbTrick extends LitElement {
     this.lead = null;
     this.winner = null;
     this.last = false;
+    this.hideNames = false;
   }
 
   static override styles = css`
@@ -83,7 +87,7 @@ export class PbTrick extends LitElement {
     }
     .table {
       position: relative;
-      width: calc(var(--_w) * 5.9);
+      width: calc(var(--_w) * var(--pb-trick-cards, 5.9));
       height: calc(var(--_w) * var(--_h));
     }
     .slot {
@@ -103,6 +107,9 @@ export class PbTrick extends LitElement {
       text-overflow: ellipsis;
       transform: translateX(-50%);
       white-space: nowrap;
+    }
+    :host([hide-names]) .name {
+      display: none;
     }
     .empty {
       box-sizing: border-box;

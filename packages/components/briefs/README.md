@@ -25,6 +25,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | prototype (option chosen) |
 | [Card](card.md) | `pb-card` | prototype (option chosen) |
 | [Trick](trick.md) | `pb-trick` | prototype (option chosen) |
+| [Seat ring](seat-ring.md) | `pb-seat-ring` | prototype (option chosen) |
 | [Score board](score-board.md) | `pb-score-board` | prototype (option chosen) |
 
 ## Pieces for the games
@@ -46,7 +47,7 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Card](card.md) | `pb-card` | euchre | prototype |
 | [Hand](hand.md) | `pb-hand` | euchre | proposed |
 | [Trick](trick.md) | `pb-trick` | euchre | prototype |
-| [Seat ring](seat-ring.md) | `pb-seat-ring` | euchre | proposed |
+| [Seat ring](seat-ring.md) | `pb-seat-ring` | euchre | prototype |
 
 Suggested build order, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 

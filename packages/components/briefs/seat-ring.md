@@ -1,7 +1,7 @@
 ---
 component: seat-ring
 tag: pb-seat-ring
-status: proposed
+status: prototype
 ---
 
 # Seat ring
@@ -50,4 +50,18 @@ Four and six seats; each seat as `you`; empty and partly filled; away; sitting o
 The six-seat arrangement is described, not drawn, and there is no euchre page to say how much height the ring may take.
 
 ## Explored
-Options to be drawn: a ring around the trick, a top band, a list with a seat marker for you. Dan picks.
+Explored 2026-12-20 on a design canvas at 360 px, four seats in holdfast light and on the crapless felt, plus the going-alone swap. Dan picked **A, a ring round the trick**. I leaned to B.
+
+**Chosen: A.** Each seat tag sits on its side of the table, next to where its card lands. The grid is three columns by three rows: the seat across on top, the side seats left and right of the middle, you at the bottom; at six seats two on each side.
+
+Not chosen: **B, a top band** (keeps the middle at full size, but a tag's place only loosely matches its card) and **C, a list with a marker for you** (most room for names, but about 470 px tall).
+
+Built as A. Choices made in the build:
+- Because the ring is not a band, the brief's "becomes a top band at 360 px" is dropped: the ring is the same shape at every width, and the middle is made narrower so the side tags fit. The ring sets `--pb-trick-cards` on a slotted `pb-trick` (3.8 card widths at four seats, 4.4 at six, against 5.9 alone; `test/trick.test.ts` checks the cards still do not collide at those widths).
+- The `pb-trick` in the middle takes a new `hide-names` attribute, since the tags carry the names. Its list for a screen reader still names everyone.
+- Partner is derived once, here: a seat an even number of places from you, never you. Across at four, alternating at six.
+- Seats are an ordered list starting at you, then clockwise, so a screen reader does not depend on position. Each seat's own name is `pb-seat`'s.
+- `players` is the protocol's array (`name`, `away`, `cards`, `sitting_out`, `dealer`); null or a missing entry is an empty seat; `sitting_out` is shown as sitting out, never empty. `acting` is a list of seats (two during the swap). `dealer` is also taken as a seat number if the players do not say.
+- The seat colour is the seat number plus one, so a seat keeps its colour wherever you sit.
+- Turn changes are not said by the ring.
+- Not confirmed: at 360 px the side tags are about 95 px (four seats) or 80 px (six), so a status line wraps to several lines and a long name is cut short with an ellipsis. It is legible but plain; a six-seat page may want the band after all. There is no euchre page to say how much height the ring may take, and the six-seat arrangement was only checked in a story.
