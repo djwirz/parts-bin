@@ -40,7 +40,7 @@ No. It sits over the felt, and the felt is made inert while it is open.
 ## Proved here
 Crapless's own sheet was read as markup, not tried, so what it does is still unknown. This sheet's focus and Escape behaviour is proved in stories and in `visual/sheet.spec.ts` (real key presses in Chromium):
 - On open, focus goes to the first control in the body, or to the title when there is none; on close it returns to the element that had it.
-- Tab never reaches the page behind. At the last control it leaves the page for the browser's own controls and comes back to the first control: that is how a native modal dialog wraps, so "Tab wraps inside" is true of the page, not of the dialog alone. Not tried in Safari or Firefox.
+- Tab never reaches the page behind and wraps inside the sheet: from the last control to the first, and Shift+Tab the other way. A native modal dialog alone would send focus out to the browser's own controls at the ends (seen in the first build); the sheet keeps it in with a key handler that finds the first and last control through slots and shadow roots. Not tried in Safari or Firefox.
 - Escape sends `cancel` to the dialog. The sheet always stops that and asks the app through `pb-close`, so a refused close stays open even on repeated Escape (Chromium would otherwise close a dialog on a second Escape).
 - The page behind does not scroll: `overflow: hidden` on the root while open, `overscroll-behavior: contain` on the body.
 

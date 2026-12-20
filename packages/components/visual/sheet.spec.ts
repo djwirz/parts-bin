@@ -60,7 +60,7 @@ test('Escape can be refused, twice in a row, and the sheet stays open', async ({
   await expect(page.locator('pb-sheet dialog')).toBeVisible();
 });
 
-test('Tab stays inside the sheet and goes round', async ({ page }) => {
+test('Tab stays inside the sheet and wraps, both ways', async ({ page }) => {
   await open(page, 'components-sheet--with-controls');
   const seen = new Set<string>();
   for (let i = 0; i < 12; i += 1) {
@@ -69,19 +69,19 @@ test('Tab stays inside the sheet and goes round', async ({ page }) => {
     seen.add(where);
     // Never the page behind.
     expect(where).not.toMatch(/^pb-button#(opener|behind)/);
+    // And never out to the browser's own controls (the document body, in a headless browser).
+    expect(where).not.toMatch(/^body/);
     expect(await page.evaluate(() => document.activeElement?.id)).not.toMatch(/^(opener|behind)$/);
   }
-  // It reaches the close button, the field, the switch and the footer button, so it goes round.
-  // Past the last control, focus leaves the page for the browser's own controls (here `body`) and
-  // comes back to the first: it is never on the page behind.
-  expect(seen.size).toBeGreaterThanOrEqual(4);
+  // It reaches the close button, the field and the buttons, and goes round without a gap.
+  // It goes round: the last control is followed by the first.
+  expect(seen.size).toBeGreaterThanOrEqual(3);
   const shift = [];
   for (let i = 0; i < 6; i += 1) {
     await page.keyboard.press('Shift+Tab');
-    shift.push(await page.evaluate(() => document.activeElement?.id ?? ''));
+    shift.push(await focused(page));
   }
-  expect(shift).not.toContain('opener');
-  expect(shift).not.toContain('behind');
+  expect(shift.join(' ')).not.toMatch(/opener|behind|body/);
 });
 
 test('under reduced motion the slide stops', async ({ page }) => {

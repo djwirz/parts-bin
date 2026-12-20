@@ -30,6 +30,45 @@ const firstFocusable = (root: Element): HTMLElement | null => {
   return null;
 };
 
+/**
+ * Every control a Tab can reach inside `root`, in order, looking through slots and into shadow
+ * roots. Enough for the sheet's own wrap; it ignores positive `tabindex` values.
+ */
+const tabbables = (root: ParentNode): HTMLElement[] => {
+  const found: HTMLElement[] = [];
+  const visit = (node: Node): void => {
+    if (!(node instanceof HTMLElement)) return;
+    if (node.hidden || node.hasAttribute('inert') || node.hasAttribute('disabled')) return;
+    if (node instanceof HTMLSlotElement) {
+      const assigned = node.assignedNodes({ flatten: true });
+      for (const child of assigned.length > 0 ? assigned : [...node.children]) visit(child);
+      return;
+    }
+    if (
+      getComputedStyle(node).visibility === 'hidden' ||
+      getComputedStyle(node).display === 'none'
+    ) {
+      return;
+    }
+    const delegates = node.shadowRoot?.delegatesFocus === true;
+    if (
+      !delegates &&
+      node.matches(focusable) &&
+      node.getAttribute('tabindex') !== '-1' &&
+      !node.matches(':disabled')
+    ) {
+      found.push(node);
+    }
+    if (node.shadowRoot) {
+      for (const child of node.shadowRoot.children) visit(child);
+    } else {
+      for (const child of node.children) visit(child);
+    }
+  };
+  for (const child of root.children) visit(child);
+  return found;
+};
+
 let locks = 0;
 let savedOverflow = '';
 
@@ -251,6 +290,7 @@ export class PbSheet extends LitElement {
     return html`<dialog
       aria-labelledby="title"
       aria-modal="true"
+      @keydown=${this.#onKeyDown}
       @cancel=${this.#onCancel}
       @close=${this.#onNativeClose}
       @pointerdown=${this.#onPointerDown}
@@ -355,6 +395,31 @@ export class PbSheet extends LitElement {
     if (!accepted) return;
     this.#announcedClose = true;
     this.open = false;
+  }
+
+  /**
+   * A native modal dialog sends Tab on to the browser's own controls after its last control. Keep
+   * it inside instead: from the last control to the first, and Shift+Tab the other way.
+   */
+  #onKeyDown(event: KeyboardEvent): void {
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const dialog = this.#dialog;
+    if (!dialog) return;
+    const all = tabbables(dialog);
+    const first = all[0];
+    const last = all[all.length - 1];
+    if (!first || !last) return;
+    const active = deepActive();
+    // A host that delegates focus is reached through the control inside it, so compare containment.
+    const at = (el: HTMLElement): boolean =>
+      active !== null && (el === active || el.shadowRoot?.contains(active) === true);
+    if (event.shiftKey && (at(first) || active === this.renderRoot.querySelector('.title'))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && at(last)) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   #onCancel(event: Event): void {
