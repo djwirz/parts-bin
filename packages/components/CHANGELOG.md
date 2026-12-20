@@ -1,5 +1,11 @@
 # @djwirzz/components
 
+## 0.4.1
+
+### Patch Changes
+
+- 5b8f69c: `pb-confirm-button`: Escape on an armed button now only disarms it. Inside a `pb-sheet` it also closed the sheet, because the browser's own `cancel` for a modal dialog still fired.
+
 ## 0.4.0
 
 ### Minor Changes
