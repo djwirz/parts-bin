@@ -5,7 +5,7 @@ A shared design system for Dan's public projects: design tokens, web components,
 ## Status
 Spec and ADRs 0001 to 0013 are in `docs/`. Slice 2 is done: `@djwirzz/tokens` is published from CI (`docs/release.md`) and holdfast-web runs it. Read the spec first.
 
-Slice 3 is done: the workshop and gates are live and `@djwirzz/components` (state pill, announcer, button, field) is released. The `crapless` theme and card tokens are in `@djwirzz/tokens` (ADR 0013), and briefs for the game pieces (join form to seat ring) are in `packages/components/briefs/`; none of those components is built yet. Next: build the small parts that have a real consumer, then the cards. Watch Dependabot's first weekly run in holdfast-web for a token release.
+Slice 3 is done and the component work after it has landed: `@djwirzz/components` (version in `packages/components/package.json`) has the state pill, announcer, button, field, confirm button, switch, sheet, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper). The `crapless` theme and card tokens are in `@djwirzz/tokens` (ADR 0013). Briefs for card, hand, trick, seat ring and score board are written and not built. Crapless adopts the components; its first adoption found the gaps fixed in the React note in the components README. Releases go through the Version packages PR (`docs/release.md`).
 
 ## Stripe
 Holdfast's card field (now in the holdfast-web repo) may not mount inside shadow DOM. Check it and record the finding. It does not block: Dan has had what they wanted from Stripe, so code around it or change direction if needed.

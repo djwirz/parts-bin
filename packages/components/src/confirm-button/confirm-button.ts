@@ -171,8 +171,11 @@ export class PbConfirmButton extends LitElement {
 
   #onKeyDown(event: KeyboardEvent): void {
     if (event.key === 'Escape' && this.#armed) {
-      // Escape cancels the arming only; it must not also close a sheet the button sits in.
+      // Escape cancels the arming only; it must not also close a sheet the button sits in. Stopping
+      // propagation is not enough: a modal dialog's own `cancel` is the browser's default action
+      // for this key press, so that is prevented too.
       event.stopPropagation();
+      event.preventDefault();
       this.#disarm('escape');
     }
   }

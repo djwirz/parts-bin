@@ -5,6 +5,7 @@ import '../src/sheet/index.ts';
 import '../src/button/index.ts';
 import '../src/field/index.ts';
 import '../src/switch/index.ts';
+import '../src/confirm-button/index.ts';
 
 interface Args {
   placement: string;
@@ -164,6 +165,19 @@ export const WithControls: Story = {
           ></pb-switch
         >
       </div>`,
+    ),
+};
+
+// A confirm button in the sheet: Escape on the armed button only disarms it (visual/sheet.spec.ts
+// presses the real keys). No stable picture, so no visual baseline.
+export const WithConfirmButton: Story = {
+  tags: ['no-visual'],
+  render: (args) =>
+    page(
+      args,
+      html`<pb-confirm-button id="leave" variant="secondary" confirm-label="Tap again to leave"
+        >Leave table</pb-confirm-button
+      >`,
     ),
 };
 
