@@ -1,7 +1,7 @@
 ---
 component: score-row
 tag: pb-score-row
-status: proposed
+status: prototype
 ---
 
 # Score row
@@ -46,4 +46,17 @@ No: the felt shows no scores. Only the panel's HTML.
 Each state above; announce on change; a column of rows lines up; negative scores; `target`; unknown.
 
 ## Explored
-Options to be drawn: plain text columns, with a small bar, with the change as a chip. Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked **B, with a small bar**, not the recommended option (A, plain columns).
+
+**Chosen: B.** Label, value and signed change on one line, as in the plain columns, with a thin decorative bar under any row that has a `target`. The bar is the share of the way to the target, held between 0 and 100 per cent; a row with no target, or an unknown value, has no bar and keeps its height.
+
+Not chosen: **A, plain columns** (the recommended one: smallest, and every row the same height); **C, the change as a chip** (heavier, and rows line up less cleanly).
+
+Built as B, with the brief's rules kept. Choices made in the build:
+- The text rules are plain functions in `format.ts` with unit tests: a real minus (U+2212), "±0", an en dash and "Not known" for an unknown value, and the spoken line "Team 1, 24, plus 6". The change has an arrow and a sign, so colour (`ok`, `bad`, muted for zero) is never the only sign.
+- A screen reader gets words ("plus 6", "minus 4", "24 of 40"); the drawn glyphs and the bar are `aria-hidden`.
+- An empty or missing `value`, `change` or `target` attribute means none, not 0.
+- A later change of `value`, `change` or `display` is said once, through the page's `pb-announcer` or a live region of its own (`src/speaker.ts`). The first draw is not said. A board of many rows that all change at once will say each one; whether to batch them is for `pb-score-board`.
+- Rows line up by setting `--pb-score-value-width` and `--pb-score-change-width` on a container (a story checks the right edges match). Rows are separate elements, so they cannot share a grid by themselves.
+- `display` replaces the number's text; the bar is not drawn for a displayed value, because the number behind it may not be the one shown.
+- Not confirmed: the `ok` and `bad` tones on the crapless theme; forced-colours rendering (written, not looked at); a real screen reader.
