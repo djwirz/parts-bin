@@ -54,6 +54,12 @@
       "entry": "src/join-form/index.ts",
       "external": ["lit", "../button/index.ts", "../field/index.ts"],
       "maxGzipBytes": 3000
+    },
+    {
+      "name": "invite-link (pb-button left out)",
+      "entry": "src/invite-link/index.ts",
+      "external": ["lit", "../button/index.ts"],
+      "maxGzipBytes": 2500
     }
   ]
 }

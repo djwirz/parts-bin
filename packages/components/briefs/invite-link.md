@@ -1,7 +1,7 @@
 ---
 component: invite-link
 tag: pb-invite-link
-status: proposed
+status: prototype
 ---
 
 # Invite link
@@ -44,4 +44,15 @@ No. It sits in the sheet, which is HTML.
 Share available, clipboard only, neither; cancelled share; copy denied; the link selects on focus; copied status is announced once.
 
 ## Explored
-Options to be drawn: a button with the link below, a field with an attached copy button. Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked the recommended option.
+
+**Chosen: A, a button with the link below.** An "Invite" button; after a press, a labelled read-only box with the link under it. The label above the box is the status line: "Invite link", or a check mark and "Link copied" after copying.
+
+Not chosen: **B, a field with an attached copy button** (the link is on screen all the time, which is noise before anyone wants it, and a joined button and field is a second control shape); **C, a button only, link hidden until needed** (nothing for a person to read out when sharing and copying both fail until after they fail).
+
+Built as A. Choices made in the build:
+- `pb-invite` fires once per press with `method`: `share` (the share sheet took it), `copy` (the clipboard took it), or `manual` (nothing was sent: neither exists, the clipboard refused, or the share sheet was closed).
+- A closed share sheet (`AbortError`) is not an error and does not copy behind the person's back: it shows the link and reports `manual`. Any other share failure tries the clipboard.
+- "Link copied" is said through the page's `pb-announcer`, else through a live region of its own (`src/speaker.ts`). When the link is only shown, it says "Invite link shown" so a screen reader user is not left with nothing after a press. The link itself is never spoken.
+- `url` is a property of the app's own; the element does not write it anywhere but the box's value. With no `url` the button is disabled. A second press while one is running is ignored.
+- Not confirmed: the native share sheet and clipboard themselves (the stories replace them), Safari's rules for when a press may copy, and a real screen reader.
