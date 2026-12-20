@@ -30,6 +30,12 @@
       "entry": "src/announcer/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 2000
+    },
+    {
+      "name": "confirm-button (pb-button left out)",
+      "entry": "src/confirm-button/index.ts",
+      "external": ["lit", "../button/index.ts"],
+      "maxGzipBytes": 2500
     }
   ]
 }

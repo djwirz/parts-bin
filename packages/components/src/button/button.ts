@@ -129,6 +129,7 @@ export class PbButton extends LitElement {
 
   override render(): TemplateResult {
     return html`<button
+      part="button"
       type="button"
       ?disabled=${this.disabled || this.#formDisabled}
       aria-busy=${this.loading ? 'true' : 'false'}

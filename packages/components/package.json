@@ -27,6 +27,10 @@
     "./announcer": {
       "types": "./dist/announcer/index.d.ts",
       "default": "./dist/announcer/index.js"
+    },
+    "./confirm-button": {
+      "types": "./dist/confirm-button/index.d.ts",
+      "default": "./dist/confirm-button/index.js"
     }
   },
   "sideEffects": [
