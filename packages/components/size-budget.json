@@ -36,6 +36,18 @@
       "entry": "src/confirm-button/index.ts",
       "external": ["lit", "../button/index.ts"],
       "maxGzipBytes": 2500
+    },
+    {
+      "name": "switch",
+      "entry": "src/switch/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3000
+    },
+    {
+      "name": "sheet",
+      "entry": "src/sheet/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 4000
     }
   ]
 }
