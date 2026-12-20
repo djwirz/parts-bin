@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". Next: the workshop and gates skeleton, then the builds.
 
-**Built:** fifteen components, all in `@djwirzz/components`.
+**Built:** sixteen components, all in `@djwirzz/components`.
 
 | Component | Tag | Status |
 |---|---|---|
@@ -24,6 +24,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Score row](score-row.md) | `pb-score-row` | prototype (option chosen) |
 | [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | prototype (option chosen) |
 | [Card](card.md) | `pb-card` | prototype (option chosen) |
+| [Trick](trick.md) | `pb-trick` | prototype (option chosen) |
 | [Score board](score-board.md) | `pb-score-board` | prototype (option chosen) |
 
 ## Pieces for the games
@@ -44,7 +45,7 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Score board](score-board.md) | `pb-score-board` | euchre | prototype |
 | [Card](card.md) | `pb-card` | euchre | prototype |
 | [Hand](hand.md) | `pb-hand` | euchre | proposed |
-| [Trick](trick.md) | `pb-trick` | euchre | proposed |
+| [Trick](trick.md) | `pb-trick` | euchre | prototype |
 | [Seat ring](seat-ring.md) | `pb-seat-ring` | euchre | proposed |
 
 Suggested build order, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.

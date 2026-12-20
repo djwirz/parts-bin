@@ -96,6 +96,12 @@
       "entry": "src/score-board/index.ts",
       "external": ["lit", "../score-row/index.ts"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "trick (pb-card left out)",
+      "entry": "src/trick/index.ts",
+      "external": ["lit", "../card/index.ts"],
+      "maxGzipBytes": 3500
     }
   ]
 }

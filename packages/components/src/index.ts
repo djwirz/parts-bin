@@ -13,3 +13,4 @@ export * from './score-row/index.ts';
 export * from './amount-stepper/index.ts';
 export * from './card/index.ts';
 export * from './score-board/index.ts';
+export * from './trick/index.ts';
