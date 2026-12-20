@@ -60,6 +60,12 @@
       "entry": "src/invite-link/index.ts",
       "external": ["lit", "../button/index.ts"],
       "maxGzipBytes": 2500
+    },
+    {
+      "name": "status-banner (pb-button left out)",
+      "entry": "src/status-banner/index.ts",
+      "external": ["lit", "../button/index.ts"],
+      "maxGzipBytes": 3500
     }
   ]
 }
