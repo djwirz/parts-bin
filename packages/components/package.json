@@ -67,6 +67,10 @@
     "./card": {
       "types": "./dist/card/index.d.ts",
       "default": "./dist/card/index.js"
+    },
+    "./hand": {
+      "types": "./dist/hand/index.d.ts",
+      "default": "./dist/hand/index.js"
     }
   },
   "sideEffects": [

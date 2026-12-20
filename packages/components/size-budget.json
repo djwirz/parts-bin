@@ -90,6 +90,12 @@
       "entry": "src/card/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "hand (pb-card left out)",
+      "entry": "src/hand/index.ts",
+      "external": ["lit", "../card/index.ts"],
+      "maxGzipBytes": 4000
     }
   ]
 }
