@@ -1,7 +1,7 @@
 ---
 component: join-form
 tag: pb-join-form
-status: proposed
+status: prototype
 ---
 
 # Join form
@@ -48,4 +48,15 @@ Not relevant: the join screen is plain HTML, outside the felt.
 Empty, filled, at the limit; a 13th typed character is not accepted; surrounding spaces trimmed on submit; Enter submits; disabled submit does not fire; pre-filled; error; loading; inside a `<form>`.
 
 ## Explored
-Options to be drawn on a design canvas in the crapless and holdfast tokens (spec §6 step 2). Dan picks.
+Explored 2026-12-20 on a design canvas, in the holdfast light, holdfast dark and crapless tokens. Dan picked the recommended option.
+
+**Chosen: A, stacked.** A heading, one line of text, the field, a full-width "Sit down" button and the app's secondary action centred under it, in one column up to 340 px wide. It is the closest to Crapless's screen today and the easiest on a phone.
+
+Not chosen: **B, inline** (field and button on one row: tight on a narrow phone, and the 44 px targets crowd); **C, framed panel** (a second border and a heading bar that a game page does not need).
+
+Built as A. Choices made in the build:
+- `isValidName` is exported from the package with `NAME_MAX` (12). It trims, counts code points (so an emoji is one) and rejects C0, DEL and C1 control characters. The field's `maxlength` counts UTF-16 units, so it is stricter for emoji. Not confirmed: that both servers count code points the same way.
+- The form is in the element's shadow tree, so it never submits a form the element sits in. Enter in the field submits it (the field does that), and a submit that is not valid or is `loading` does nothing and keeps focus.
+- Slots: `heading`, the default slot for the line of text, `secondary`. Properties: `value`, `label`, `submit-label`, `loading`, `error`. `input` events from the field pass through, so an app can clear `error` when the name changes.
+- The hint under the field is the description of the disabled button: "Enter a name to sit down" while empty, "Up to 12 characters" otherwise.
+- An `error` is shown by the field and spoken once through the page's `pb-announcer`, else through a live region of its own (`src/speaker.ts`, shared with the next parts).
