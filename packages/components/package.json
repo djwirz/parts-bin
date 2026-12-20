@@ -71,6 +71,10 @@
     "./score-board": {
       "types": "./dist/score-board/index.d.ts",
       "default": "./dist/score-board/index.js"
+    },
+    "./trick": {
+      "types": "./dist/trick/index.d.ts",
+      "default": "./dist/trick/index.js"
     }
   },
   "sideEffects": [

@@ -22,7 +22,8 @@ const MARKS: readonly Mark[] = ['none', 'winner', 'lead'];
  * focusable: a `pb-hand` or the app puts a button around it when it can be pressed.
  *
  * `selected`, `disabled`, `state` ("winner" or "lead") and `face="down"` show in shape and words as
- * well as colour. Its width is a token (`--pb-card-size-hand|trick|mini`) and its height keeps the
+ * well as colour. The face is `::part(card)`, so a parent can mute a card without muting its
+ * "Winner" or "Lead" words. Its width is a token (`--pb-card-size-hand|trick|mini`) and its height keeps the
  * ratio (`--pb-card-ratio`). Four-colour suits are not part of this version.
  */
 export class PbCard extends LitElement {
@@ -197,7 +198,7 @@ export class PbCard extends LitElement {
       mark,
     });
     const known = isRank(this.rank) && isSuit(this.suit);
-    return html`<div class="card" role="img" aria-label=${label}>
+    return html`<div class="card" part="card" role="img" aria-label=${label}>
         <svg viewBox="0 0 ${BOARD.width} ${BOARD.height}" aria-hidden="true">
           ${down ? this.#back() : known ? this.#face(this.rank as number, this.suit as Suit) : nothing}
           ${this.disabled && !down ? this.#hatch() : nothing}
