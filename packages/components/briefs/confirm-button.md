@@ -58,7 +58,7 @@ Not chosen: **B, a fill that drains** during the time-out (more motion to keep c
 
 Built as A. Choices made in the build:
 - Clicks are not passed on: an app listens for `pb-confirm`, so a `click` listener never mistakes the arming press for a confirm.
-- Escape is stopped while armed (it cancels the arming only, so it does not also close a sheet) and goes on when idle.
+- Escape is stopped and its default prevented while armed (it cancels the arming only, so it does not also close a sheet; the browser's own `cancel` for a modal dialog needs the default prevented) and goes on when idle.
 - Arming and disarming are said through the page's `pb-announcer` when there is one; with none, through a live region of its own, so the change is never silent and never said twice.
 - Becoming `disabled` or `loading` disarms it (reason `disabled`). A confirm resets it without a `pb-disarm`.
 - The `armed` state is an attribute set by the element and a read-only property; setting the attribute from outside does nothing.

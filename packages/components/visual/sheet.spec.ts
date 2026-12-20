@@ -60,6 +60,39 @@ test('Escape can be refused, twice in a row, and the sheet stays open', async ({
   await expect(page.locator('pb-sheet dialog')).toBeVisible();
 });
 
+test('Escape on an armed confirm button disarms it and leaves the sheet open', async ({ page }) => {
+  await open(page, 'components-sheet--with-confirm-button');
+  await page.evaluate(() => {
+    const w = window as unknown as { seen: string[] };
+    w.seen = [];
+    const sheet = document.querySelector('pb-sheet');
+    sheet?.addEventListener('pb-close', (e) => {
+      w.seen.push(`close:${(e as CustomEvent<{ reason: string }>).detail.reason}`);
+    });
+    document.querySelector('#leave')?.addEventListener('pb-disarm', (e) => {
+      w.seen.push(`disarm:${(e as CustomEvent<{ reason: string }>).detail.reason}`);
+    });
+    // Focus the real button inside pb-button, as a Tab would, then arm it with a real key.
+    document.querySelector<HTMLElement>('#leave')?.focus();
+  });
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#leave')).toHaveAttribute('armed', '');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#leave')).not.toHaveAttribute('armed', '');
+  await expect(page.locator('pb-sheet')).toHaveAttribute('open', '');
+  await expect(page.locator('pb-sheet dialog')).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual([
+    'disarm:escape',
+  ]);
+  // Idle again, so the next Escape closes the sheet as it always did.
+  await page.keyboard.press('Escape');
+  await expect(page.locator('pb-sheet')).not.toHaveAttribute('open', '');
+  expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual([
+    'disarm:escape',
+    'close:escape',
+  ]);
+});
+
 test('Tab stays inside the sheet and goes round', async ({ page }) => {
   await open(page, 'components-sheet--with-controls');
   const seen = new Set<string>();
