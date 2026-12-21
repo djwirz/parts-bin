@@ -53,7 +53,15 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 
 The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page built one: a brief written from a real use, status `proposed`, not built here.
 
-Suggested build order, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
+## Pieces for the apps
+
+| Component           | Tag       | Consumed by      | Status   |
+| ------------------- | --------- | ---------------- | -------- |
+| [Grid](grid.md)     | `pb-grid` | respiratory-view | proposed |
+
+The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view's day strip. It is not explored or built yet. bid-storm's heatmap is drawn as SVG and does not fit.
+
+Suggested build order for the game pieces, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 
 ### Not briefed, on purpose
 
