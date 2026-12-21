@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** seventeen components, all in `@djwirzz/components`.
+**Built:** eighteen components, all in `@djwirzz/components`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -26,6 +26,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Card](card.md)                     | `pb-card`           | prototype (option chosen) |
 | [Hand](hand.md)                     | `pb-hand`           | prototype (option chosen) |
 | [Trick](trick.md)                   | `pb-trick`          | prototype (option chosen) |
+| [Seat ring](seat-ring.md)           | `pb-seat-ring`      | prototype (option chosen) |
 | [Score board](score-board.md)       | `pb-score-board`    | prototype (option chosen) |
 
 ## Pieces for the games
@@ -47,7 +48,7 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Card](card.md)                     | `pb-card`           | euchre                         | prototype |
 | [Hand](hand.md)                     | `pb-hand`           | euchre                         | prototype |
 | [Trick](trick.md)                   | `pb-trick`          | euchre                         | prototype |
-| [Seat ring](seat-ring.md)           | `pb-seat-ring`      | euchre                         | proposed  |
+| [Seat ring](seat-ring.md)           | `pb-seat-ring`      | euchre                         | prototype |
 
 Suggested build order, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 

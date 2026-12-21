@@ -39,8 +39,13 @@ describe('where a seat sits', () => {
   it('keeps cards, names and marks apart at four and six seats', () => {
     // Widths in card widths. A card is 1 wide and 1.4 tall, and its name above and "Winner" or
     // "Lead" below need about 0.7 more, so stacked slots need 2.1 between centres.
-    for (const seats of [4, 6]) {
-      const w = 5.9;
+    // 3.8 and 4.4 are the narrower tables pb-seat-ring asks for at four and six seats.
+    for (const [seats, w] of [
+      [4, 5.9],
+      [6, 5.9],
+      [4, 3.8],
+      [6, 4.4],
+    ] as const) {
       const h = tableHeight(seats);
       const spots = Array.from({ length: seats }, (_, r) => slotPosition(r, seats));
       for (let a = 0; a < seats; a += 1) {
