@@ -1,5 +1,12 @@
 # @djwirzz/components
 
+## 0.9.0
+
+### Minor Changes
+
+- 45b6c1e: Add `pb-dial`: one ring that shows where we are in a cycle (a day, an auction, the time since the last sync). A thin ring with an arc, a hand and marks told apart by shape (triangle, square, diamond). Not known is a dashed ring with no hand; under a minute is heavier and dashed in the warning tone. `summary` is its accessible name, and it is drawn as SVG inside its own shadow root. Exports the pure `angleOf`, `dialGeometry` and related rules, ported from moonclock with the same cases.
+- d77358f: Add `pb-live-price`: the current price of something that changes under the reader. The formatted price is the app's own light-DOM text in the default slot, so tests and no-script pages read it as it is. "No bids yet" is the app's words, never `$0.00`; a missing price is "Not known"; a price that may be out of date goes muted and says "Last known, reconnecting". A change shows a brief highlight (a static outline under reduced motion) and is silent unless `announce` is set, when it is said once through `pb-announcer`, at most once a second.
+
 ## 0.8.0
 
 ### Minor Changes
