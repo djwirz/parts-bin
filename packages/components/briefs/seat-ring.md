@@ -65,3 +65,5 @@ Built as A. Choices made in the build:
 - The seat colour is the seat number plus one, so a seat keeps its colour wherever you sit.
 - Turn changes are not said by the ring.
 - Not confirmed: at 360 px the side tags are about 95 px (four seats) or 80 px (six), so a status line wraps to several lines and a long name is cut short with an ellipsis. It is legible but plain; a six-seat page may want the band after all. There is no euchre page to say how much height the ring may take, and the six-seat arrangement was only checked in a story.
+
+First real use, the euchre phone page at 360 px with four seats and no trick (2026-12-21): the ring is about 160 px tall, and the left and right seats cut names to one letter and an ellipsis (for example "B..."). That is too short to tell who is who by name. The phone top band, left unbuilt on purpose until a real page asked, is now needed. Not yet tried: six seats, or a trick in the middle, on the real page.
