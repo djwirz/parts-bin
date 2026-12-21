@@ -55,7 +55,7 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Seat ring](seat-ring.md)           | `pb-seat-ring`      | euchre                         | prototype |
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | euchre                         | proposed  |
 
-The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page built one: a brief written from a real use, status `proposed`, not built here.
+The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page built one: a brief written from a real use, status `proposed`, not built here. Reread against the page and the engine, and three looks drawn on a design canvas, on 2026-12-21; Dan's pick is pending.
 
 ## Pieces for the apps
 
