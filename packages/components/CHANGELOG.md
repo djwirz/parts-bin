@@ -1,5 +1,16 @@
 # @djwirzz/components
 
+## 0.10.0
+
+### Minor Changes
+
+- ff8efe4: Widen the `@djwirzz/tokens` peer range to `^0.4.0`, for the `respiratory` theme.
+
+### Patch Changes
+
+- Updated dependencies [ff8efe4]
+  - @djwirzz/tokens@0.4.0
+
 ## 0.9.0
 
 ### Minor Changes

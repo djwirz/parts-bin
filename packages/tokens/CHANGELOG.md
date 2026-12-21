@@ -1,5 +1,11 @@
 # @djwirzz/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- ff8efe4: Add the `respiratory` theme (light and dark), with `respiratory.compat.css` and the extra colours `--pb-color-controller` and `--pb-color-rescue`.
+
 ## 0.3.0
 
 ### Minor Changes

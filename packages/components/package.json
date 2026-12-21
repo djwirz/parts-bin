@@ -1,6 +1,6 @@
 {
   "name": "@djwirzz/components",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Web components (Lit) for Dan's public projects, themed by @djwirzz/tokens.",
   "license": "MIT",
   "type": "module",
