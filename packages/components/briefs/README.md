@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** twenty-three components, all in `@djwirzz/components`.
+**Built:** twenty-four components, all in `@djwirzz/components`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -33,36 +33,37 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Live price](live-price.md)         | `pb-live-price`     | prototype (option chosen) |
 | [Dial](dial.md)                     | `pb-dial`           | prototype (option chosen) |
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | prototype (option chosen) |
+| [Freshness](freshness.md)           | `pb-freshness`      | prototype (option chosen) |
 
 ## Pieces for the games
 
 Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Chicago euchre (`docs/protocol.md`, `docs/rules.md`). All but the seat ring are built as prototypes, each with its explored look recorded under "Explored". Each says which app consumes it and whether it could work inside Crapless's SVG felt (custom elements do not render inside an SVG tree, spec §9).
 
-| Component                           | Tag                 | Consumed by                    | Status    |
-| ----------------------------------- | ------------------- | ------------------------------ | --------- |
-| [Join form](join-form.md)           | `pb-join-form`      | Crapless, euchre               | prototype |
-| [Status banner](status-banner.md)   | `pb-status-banner`  | Crapless, euchre               | prototype |
-| [Seat](seat.md)                     | `pb-seat`           | Crapless, euchre               | prototype |
-| [Score row](score-row.md)           | `pb-score-row`      | Crapless, score board          | prototype |
-| [Invite link](invite-link.md)       | `pb-invite-link`    | Crapless, euchre               | prototype |
-| [Confirm button](confirm-button.md) | `pb-confirm-button` | Crapless, euchre               | prototype |
-| [Sheet](sheet.md)                   | `pb-sheet`          | Crapless, euchre               | prototype |
-| [Switch](switch.md)                 | `pb-switch`         | Crapless                       | prototype |
-| [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | Holdfast, Crapless (uncertain) | prototype |
-| [Score board](score-board.md)       | `pb-score-board`    | euchre                         | prototype |
-| [Card](card.md)                     | `pb-card`           | euchre                         | prototype |
-| [Hand](hand.md)                     | `pb-hand`           | euchre                         | prototype |
-| [Trick](trick.md)                   | `pb-trick`          | euchre                         | prototype |
-| [Seat ring](seat-ring.md)           | `pb-seat-ring`      | euchre                         | prototype |
+| Component                           | Tag                 | Consumed by                    | Status                    |
+| ----------------------------------- | ------------------- | ------------------------------ | ------------------------- |
+| [Join form](join-form.md)           | `pb-join-form`      | Crapless, euchre               | prototype                 |
+| [Status banner](status-banner.md)   | `pb-status-banner`  | Crapless, euchre               | prototype                 |
+| [Seat](seat.md)                     | `pb-seat`           | Crapless, euchre               | prototype                 |
+| [Score row](score-row.md)           | `pb-score-row`      | Crapless, score board          | prototype                 |
+| [Invite link](invite-link.md)       | `pb-invite-link`    | Crapless, euchre               | prototype                 |
+| [Confirm button](confirm-button.md) | `pb-confirm-button` | Crapless, euchre               | prototype                 |
+| [Sheet](sheet.md)                   | `pb-sheet`          | Crapless, euchre               | prototype                 |
+| [Switch](switch.md)                 | `pb-switch`         | Crapless                       | prototype                 |
+| [Amount stepper](amount-stepper.md) | `pb-amount-stepper` | Holdfast, Crapless (uncertain) | prototype                 |
+| [Score board](score-board.md)       | `pb-score-board`    | euchre                         | prototype                 |
+| [Card](card.md)                     | `pb-card`           | euchre                         | prototype                 |
+| [Hand](hand.md)                     | `pb-hand`           | euchre                         | prototype                 |
+| [Trick](trick.md)                   | `pb-trick`          | euchre                         | prototype                 |
+| [Seat ring](seat-ring.md)           | `pb-seat-ring`      | euchre                         | prototype                 |
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | euchre                         | prototype (option chosen) |
 
 The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page built one: a brief written from a real use, reread against the page and the engine, explored on a design canvas (Dan picked B, a stepper over the legal numbers) and built as a prototype the same day. The page's adoption of it is a separate pull request in that repo.
 
 ## Pieces for the apps
 
-| Component           | Tag       | Consumed by      | Status   |
-| ------------------- | --------- | ---------------- | -------- |
-| [Grid](grid.md)     | `pb-grid` | respiratory-view | prototype (option chosen) |
+| Component       | Tag       | Consumed by      | Status                    |
+| --------------- | --------- | ---------------- | ------------------------- |
+| [Grid](grid.md) | `pb-grid` | respiratory-view | prototype (option chosen) |
 
 The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view's day strip, explored the same day (Dan picked B, the calendar) and built as a prototype. bid-storm's heatmap is drawn as SVG and does not fit.
 
@@ -72,23 +73,23 @@ Suggested build order for the game pieces, the small parts with a real consumer 
 
 Three briefs written on 2026-12-21 for spec §7's "Live price, countdown, dial" row (slice 4), from a read of holdfast-web's auction page, token-keeper's status page and moonclock's dial. The countdown (look C), the live price (look A with a brief highlight) and the dial (look A, empty centre) are built, all picked 2026-12-21. Each is its own component; price and countdown share only the connection vocabulary of the state pill.
 
-| Component                     | Tag               | Consumed by                                              | Status   |
-| ----------------------------- | ----------------- | -------------------------------------------------------- | -------- |
-| [Countdown](countdown.md)     | `pb-countdown`    | holdfast-web                                             | prototype (option chosen) |
-| [Live price](live-price.md)   | `pb-live-price`   | holdfast-web                                             | prototype (option chosen) |
-| [Dial](dial.md)               | `pb-dial`         | holdfast-web (optional), token-keeper; moonclock: rules  | prototype (option chosen) |
+| Component                   | Tag             | Consumed by                                             | Status                    |
+| --------------------------- | --------------- | ------------------------------------------------------- | ------------------------- |
+| [Countdown](countdown.md)   | `pb-countdown`  | holdfast-web                                            | prototype (option chosen) |
+| [Live price](live-price.md) | `pb-live-price` | holdfast-web                                            | prototype (option chosen) |
+| [Dial](dial.md)             | `pb-dial`       | holdfast-web (optional), token-keeper; moonclock: rules | prototype (option chosen) |
 
 Build order: countdown, then live price, then dial. Each is one pull request.
 
 ## More pieces for the apps
 
-Three briefs written on 2026-12-21 for spec §7's card, bid history and freshness rows, from a read of holdfast-web (auction list, auction page, bid reducer), portfolio's project card, token-keeper's status page and respiratory-view's last-sync lines. All `proposed`: explore and build follow, one component per pull request. They are separate components; they compose (a panel can hold a freshness region, and the history can sit inside one).
+Three briefs written on 2026-12-21 for spec §7's card, bid history and freshness rows, from a read of holdfast-web (auction list, auction page, bid reducer), portfolio's project card, token-keeper's status page and respiratory-view's last-sync lines. Freshness is built (look B, picked 2026-12-21); the other two are `proposed`: explore and build follow, one component per pull request. They are separate components; they compose (a panel can hold a freshness region, and the history can sit inside one).
 
-| Component                         | Tag               | Consumed by                                                   | Status   |
-| --------------------------------- | ----------------- | ------------------------------------------------------------- | -------- |
-| [Freshness](freshness.md)         | `pb-freshness`    | respiratory-view, holdfast-web, token-keeper (archived)       | proposed |
-| [Bid history](bid-history.md)     | `pb-bid-history`  | holdfast-web                                                  | proposed |
-| [Panel](panel.md)                 | `pb-panel`        | holdfast-web, portfolio, token-keeper (archived)              | proposed |
+| Component                     | Tag              | Consumed by                                             | Status                    |
+| ----------------------------- | ---------------- | ------------------------------------------------------- | ------------------------- |
+| [Freshness](freshness.md)     | `pb-freshness`   | respiratory-view, holdfast-web, token-keeper (archived) | prototype (option chosen) |
+| [Bid history](bid-history.md) | `pb-bid-history` | holdfast-web                                            | proposed                  |
+| [Panel](panel.md)             | `pb-panel`       | holdfast-web, portfolio, token-keeper (archived)        | proposed                  |
 
 Build order: freshness, then bid history, then panel. Freshness first because three apps need it, the other two stories use it, and it settles how to show "old" without failing text contrast. The panel is the thinnest and may be cut after the first two. `pb-card` is the playing card, so the status-slot card is `pb-panel`.
 

@@ -1,6 +1,6 @@
 # @djwirzz/components
 
-Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-one components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the grid, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
+Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-four components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the freshness wrapper, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
 
 ## Use
 
@@ -25,7 +25,7 @@ import '@djwirzz/components/field';
 import '@djwirzz/components/confirm-button';
 import '@djwirzz/components/switch';
 import '@djwirzz/components/sheet';
-// also: join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial
+// also: join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness
 ```
 
 Light and dark follow the system setting; set `data-theme="light"` or `"dark"` on the root element to choose.
@@ -103,8 +103,8 @@ declare module 'react' {
 
 **Events.** Both ways below were tried with React 19.3.1 in Chromium and work:
 
-- *Props.* For events with a hyphen, the prop is `on` plus the exact event name: `<pb-sheet onpb-close={(e: CustomEvent<{ reason: string }>) => …}>`, `onpb-confirm`, `onpb-arm`, `onpb-disarm`. TypeScript accepts any hyphenated attribute, so these need no typings. For `change` (the switch) use `onChange`: React passes its own synthetic event, so the value is on `event.nativeEvent`: `(e.nativeEvent as CustomEvent<{ checked: boolean }>).detail.checked`. `e.detail` is `undefined`.
-- *A ref and `addEventListener`* (what Crapless does, in a small `useEvent` hook) gets the raw `CustomEvent` for every event, `change` included, so it is the more uniform choice.
+- _Props._ For events with a hyphen, the prop is `on` plus the exact event name: `<pb-sheet onpb-close={(e: CustomEvent<{ reason: string }>) => …}>`, `onpb-confirm`, `onpb-arm`, `onpb-disarm`. TypeScript accepts any hyphenated attribute, so these need no typings. For `change` (the switch) use `onChange`: React passes its own synthetic event, so the value is on `event.nativeEvent`: `(e.nativeEvent as CustomEvent<{ checked: boolean }>).detail.checked`. `e.detail` is `undefined`.
+- _A ref and `addEventListener`_ (what Crapless does, in a small `useEvent` hook) gets the raw `CustomEvent` for every event, `change` included, so it is the more uniform choice.
 
 Not tried: `preventDefault()` on `pb-close` through a React prop (the sheet's refuse-the-close contract), server rendering, and React versions before 19.
 

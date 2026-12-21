@@ -134,6 +134,12 @@
       "maxGzipBytes": 4000
     },
     {
+      "name": "freshness",
+      "entry": "src/freshness/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3000
+    },
+    {
       "name": "dial",
       "entry": "src/dial/index.ts",
       "external": ["lit"],
