@@ -66,3 +66,6 @@ Nothing chosen; a number chosen; complete; with alone legal and not legal; a `le
 - **Not your turn:** hidden is what the page does. A read-only picker (so a player can see what is on offer) is only a thought.
 - A real finger on a real phone; a screen reader's reading of the pressed buttons; forced colours.
 - Whether this belongs in parts-bin at all: one consumer.
+
+## Explored
+Not explored. No looks were tried on a design canvas, and none is chosen. What exists is the euchre page's own picker: ten number buttons in two rows of five, five trump buttons, an alone button, Bid and Pass, all `pb-button`s, with the chosen ones in the primary look. Whether to build this, and in what shape (see "Not confirmed"), is for Dan to decide before it moves past `proposed`.
