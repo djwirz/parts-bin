@@ -1,7 +1,7 @@
 ---
 component: button
 tag: pb-button
-status: prototype
+status: adopted
 ---
 
 # Button

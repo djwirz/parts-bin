@@ -1,7 +1,7 @@
 ---
 component: field
 tag: pb-field
-status: prototype
+status: adopted
 ---
 
 # Field
