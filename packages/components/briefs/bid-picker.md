@@ -76,10 +76,10 @@ Nothing chosen; a number chosen; complete; alone legal and not legal; **alone is
 - Whether this belongs in parts-bin at all: one consumer.
 
 ## Explored
-Looks drawn on a design canvas on 2026-12-21; **Dan's pick is pending**, and no look is chosen. The canvas draws each look at 360 px in the holdfast light, holdfast dark and crapless themes, in four situations: the opening with every bid legal; after a bid of 6 hearts; after a plain 10, where only alone bids are legal; and pass only or not your turn.
+Explored 2026-12-21 on a design canvas at 360 px, in the holdfast light, holdfast dark and crapless themes, in five situations: the opening with every bid legal; after 6 hearts; after a plain 10, where only alone bids are legal; pass only; and not your turn or not known. Dan picked **B, legal numbers only, as a stepper**. I leaned to A with the alone problem fixed, for being what a player has already used; Dan chose the shorter one.
 
-- **A. The grid, as the page has it.** Ten numbers in two rows of five, a row of trumps, alone, the summary, Bid and Pass. An illegal number is dashed and muted, not removed. About 230 px as drawn (280 px when the alone row shows). Known and used; shows ten options when few are legal.
-- **B. Legal numbers only, as a stepper.** A stepper that moves over the legal numbers only, with the trump row under it. About 190 px as drawn, the shortest. Fewer targets, but stepping is slower than one tap when many numbers are legal, and the player cannot see what is not on offer.
-- **C. A list of the legal bids.** Rows grouped by number, each with its trumps as chips, alone as a group at 10; tap to choose, then Bid; Pass at the end. Shows only what is legal, so it is about 120 to 140 px after a high bid and the tallest at the opening (up to about fifty entries: about 310 px with the list capped at 230 px and scrolling inside).
+**Chosen: B.** A stepper that moves over the legal numbers only (after a 6 it goes 7, 8, 9, 10), a trump row under it, the alone control where it applies, a line that says what Bid will send, then Pass and Bid. About 190 px as drawn.
 
-Recommended: **A with the alone problem fixed**, as the least risky (it is what a player has already used; the height is the screen's problem as much as the picker's), with a lean to **B** if phone height is the aim. The choice is Dan's.
+Not chosen: **A, the grid as the page has it** (ten numbers in two rows of five; about 230 px, 280 px with the alone row; known and used, but it draws ten targets when often few are legal) and **C, a list of the legal bids** (rows of a number and its legal trumps; most explicit about "legal only" and about 120 to 140 px after a high bid, but about 310 px at the opening, with a scrolling list inside).
+
+The cost of B, accepted: a number far from the start takes several presses, and the player cannot see which numbers are not on offer. The line under the number says what is open ("Open: 7 to 10") to make up for that.
