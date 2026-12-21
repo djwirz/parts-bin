@@ -88,7 +88,7 @@ Chosen where the same need shows up in more than one app. The order is in §8.
 | **State pill** | holdfast-web (open, settled; live, reconnecting), respiratory-view (confirmed, provisional, unknown), token-keeper (healthy, needs re-auth), bid-storm (passed, failed), portfolio (status) | One shared vocabulary. State is never carried by colour alone, and "not known" is never drawn as zero |
 | **Announcer** | holdfast-web, respiratory-view, bid-storm, crapless | One polite live region that speaks each change once |
 | **Button, field, range field** | every app; moonclock repeats a label, value and slider nine times | Form-associated, with a keyboard story |
-| **Live price, countdown, dial** | holdfast-web price and countdown; token-keeper key lifetime; moonclock's 24-hour dial | The dial is shared by all three |
+| **Live price, countdown, dial** | holdfast-web price and countdown; token-keeper's time since the last sync (it is never sent a key expiry); moonclock's 24-hour dial | Three components, briefs written 2026-12-21. The dial serves holdfast-web and token-keeper; moonclock is canvas with no build step, so it is the source of the angle rules and not a consumer |
 | **Card with a status slot** | holdfast-web auction tile, portfolio project card, token-keeper account card | |
 | **Grid (the day strip, generalised)** | respiratory-view day strip, bid-storm heatmap | Roving focus, arrow keys; three day states |
 | **Transport and stepper** | moonclock time travel, bid-storm next and previous bid; replay of a finished Holdfast auction | |
@@ -113,7 +113,7 @@ One thin end-to-end slice per PR, each a fair place to stop. A slice may take mo
 | 3 | Storybook and the gates, with the state pill, announcer, button and field | **Done.** The workshop is live, the gates run on every PR, and the four components are released in `@djwirzz/components` |
 | 4 | holdfast-web redesign: live price, countdown and dial, bid form, history, auction card, connection state; and a second theme for the holdfast-ex deployment (ADR 0006) | Both deployments run the new page in their own theme, the end-to-end tests pass, the demo GIF and portfolio visuals are refreshed |
 | 5 | The grid, from respiratory-view's day strip | It is released from here and adopted back there; bid-storm's heatmap follows if it fits |
-| 6 | token-keeper's status page: tokens, the pill, a stepper and an expiry dial | The first adopter with no framework |
+| 6 | token-keeper's status page: tokens, the pill, a stepper and a dial for the age of the last sync | The first adopter with no framework |
 | 7 | portfolio on tokens and a Tailwind theme; crapless's theme and the parts that aren't in its SVG felt | Both run released tokens. The Crapless theme itself is written (ADR 0013) and the game pieces have briefs; adoption in Crapless is the open part |
 | 8 | Tokens in bid-storm and moonclock; transport and stepper; automated update PRs; the adoption page | The adoption page matches what each app runs |
 
