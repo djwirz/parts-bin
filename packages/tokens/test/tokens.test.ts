@@ -209,7 +209,37 @@ describe('package contents', () => {
       'crapless.css',
       'holdfast.compat.css',
       'holdfast.css',
+      'respiratory.compat.css',
+      'respiratory.css',
       'tokens.json',
     ]);
+  });
+});
+
+describe('respiratory theme', () => {
+  const modes = themes['respiratory'] ?? {};
+  it('has both modes and the two extras in each', () => {
+    for (const mode of ['light', 'dark'] as const) {
+      expect(modes[mode]).toBeDefined();
+      expect(modes[mode]?.['color.controller']).toBeDefined();
+      expect(modes[mode]?.['color.rescue']).toBeDefined();
+    }
+  });
+  it.each(['light', 'dark'] as const)(
+    '%s: controller and rescue meet 4.5:1 on the page',
+    (mode) => {
+      const v = modes[mode] ?? {};
+      for (const k of ['color.controller', 'color.rescue'])
+        expect(Color.contrast(v['color.bg'] ?? '', v[k] ?? '', 'WCAG21'), k).toBeGreaterThanOrEqual(
+          4.5,
+        );
+    },
+  );
+  const css = readFileSync(new URL('respiratory.compat.css', dist), 'utf8');
+  it.each(['bg', 'fg', 'muted', 'line'])('--%s is still defined', (name) => {
+    expect(css).toMatch(new RegExp(`--${name}: var\\(--pb-color-[a-z-]+\\);`));
+  });
+  it("leaves the app's RGB triplets alone", () => {
+    expect(css).not.toMatch(/--(controller|rescue):/);
   });
 });
