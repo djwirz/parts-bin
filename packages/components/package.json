@@ -84,6 +84,10 @@
       "types": "./dist/trick/index.d.ts",
       "default": "./dist/trick/index.js"
     },
+    "./grid": {
+      "types": "./dist/grid/index.d.ts",
+      "default": "./dist/grid/index.js"
+    },
     "./seat-ring": {
       "types": "./dist/seat-ring/index.d.ts",
       "default": "./dist/seat-ring/index.js"
