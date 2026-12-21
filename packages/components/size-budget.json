@@ -114,6 +114,12 @@
       "entry": "src/seat-ring/index.ts",
       "external": ["lit", "../seat/index.ts"],
       "maxGzipBytes": 2500
+    },
+    {
+      "name": "countdown",
+      "entry": "src/countdown/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 4000
     }
   ]
 }
