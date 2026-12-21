@@ -1,7 +1,7 @@
 ---
 component: announcer
 tag: pb-announcer
-status: prototype
+status: adopted
 ---
 
 # Announcer
