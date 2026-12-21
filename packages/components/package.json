@@ -68,6 +68,10 @@
       "types": "./dist/dial/index.d.ts",
       "default": "./dist/dial/index.js"
     },
+    "./live-price": {
+      "types": "./dist/live-price/index.d.ts",
+      "default": "./dist/live-price/index.js"
+    },
     "./countdown": {
       "types": "./dist/countdown/index.d.ts",
       "default": "./dist/countdown/index.js"

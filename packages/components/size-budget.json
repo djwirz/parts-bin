@@ -132,6 +132,12 @@
       "entry": "src/dial/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 4000
+    },
+    {
+      "name": "live-price",
+      "entry": "src/live-price/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3500
     }
   ]
 }
