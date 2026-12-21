@@ -96,6 +96,10 @@
       "types": "./dist/trick/index.d.ts",
       "default": "./dist/trick/index.js"
     },
+    "./freshness": {
+      "types": "./dist/freshness/index.d.ts",
+      "default": "./dist/freshness/index.js"
+    },
     "./grid": {
       "types": "./dist/grid/index.d.ts",
       "default": "./dist/grid/index.js"
