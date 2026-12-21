@@ -63,6 +63,18 @@ The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view
 
 Suggested build order for the game pieces, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 
+## Live pieces for holdfast-web
+
+Three briefs written on 2026-12-21 for spec §7's "Live price, countdown, dial" row (slice 4), from a read of holdfast-web's auction page, token-keeper's status page and moonclock's dial. All `proposed`: the looks are not yet explored and nothing is built. Each is its own component; price and countdown share only the connection vocabulary of the state pill.
+
+| Component                     | Tag               | Consumed by                                              | Status   |
+| ----------------------------- | ----------------- | -------------------------------------------------------- | -------- |
+| [Countdown](countdown.md)     | `pb-countdown`    | holdfast-web                                             | proposed |
+| [Live price](live-price.md)   | `pb-live-price`   | holdfast-web                                             | proposed |
+| [Dial](dial.md)               | `pb-dial`         | holdfast-web (optional), token-keeper; moonclock: rules  | proposed |
+
+Build order: countdown, then live price, then dial. Each is one pull request.
+
 ### Not briefed, on purpose
 
 - **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it.
