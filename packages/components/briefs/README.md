@@ -79,6 +79,18 @@ Three briefs written on 2026-12-21 for spec §7's "Live price, countdown, dial" 
 
 Build order: countdown, then live price, then dial. Each is one pull request.
 
+## More pieces for the apps
+
+Three briefs written on 2026-12-21 for spec §7's card, bid history and freshness rows, from a read of holdfast-web (auction list, auction page, bid reducer), portfolio's project card, token-keeper's status page and respiratory-view's last-sync lines. All `proposed`: explore and build follow, one component per pull request. They are separate components; they compose (a panel can hold a freshness region, and the history can sit inside one).
+
+| Component                         | Tag               | Consumed by                                                   | Status   |
+| --------------------------------- | ----------------- | ------------------------------------------------------------- | -------- |
+| [Freshness](freshness.md)         | `pb-freshness`    | respiratory-view, holdfast-web, token-keeper (archived)       | proposed |
+| [Bid history](bid-history.md)     | `pb-bid-history`  | holdfast-web                                                  | proposed |
+| [Panel](panel.md)                 | `pb-panel`        | holdfast-web, portfolio, token-keeper (archived)              | proposed |
+
+Build order: freshness, then bid history, then panel. Freshness first because three apps need it, the other two stories use it, and it settles how to show "old" without failing text contrast. The panel is the thinnest and may be cut after the first two. `pb-card` is the playing card, so the status-slot card is `pb-panel`.
+
 ### Not briefed, on purpose
 
 - **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it.

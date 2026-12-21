@@ -89,10 +89,11 @@ Chosen where the same need shows up in more than one app. The order is in §8.
 | **Announcer** | holdfast-web, respiratory-view, bid-storm, crapless | One polite live region that speaks each change once |
 | **Button, field, range field** | every app; moonclock repeats a label, value and slider nine times | Form-associated, with a keyboard story |
 | **Live price, countdown, dial** | holdfast-web price and countdown; token-keeper's time since the last sync (it is never sent a key expiry); moonclock's 24-hour dial | Three components, briefs written 2026-12-21. The dial serves holdfast-web and token-keeper; moonclock is canvas with no build step, so it is the source of the angle rules and not a consumer |
-| **Card with a status slot** | holdfast-web auction tile, portfolio project card, token-keeper account card | |
+| **Card with a status slot** | holdfast-web auction list row (a row today), portfolio project card, token-keeper account card | Briefed 2026-12-21 as `pb-panel`: `pb-card` is the playing card. Thin; may be cut |
+| **Bid history** | holdfast-web's recent bids (the last 20) | Briefed 2026-12-21: one component, the list with an optional mini price staircase (bid order, not time) |
 | **Grid (the day strip, generalised)** | respiratory-view day strip, bid-storm heatmap | Roving focus, arrow keys; three day states |
 | **Transport and stepper** | moonclock time travel, bid-storm next and previous bid; replay of a finished Holdfast auction | |
-| **Freshness wrapper** | token-keeper's "as of", respiratory-view's provisional days, holdfast-web's reconnecting | Dims content and says how old it is |
+| **Freshness wrapper** | token-keeper's "as of", respiratory-view's last-sync line, holdfast-web's reconnecting | Says how old what is inside it is, and marks it old without failing contrast. Respiratory-view's provisional days are cells of `pb-grid`, not this. Briefed 2026-12-21 |
 | **Chart pieces** | bid-storm, respiratory-view | Legend, tooltip, linked controls; the charts stay in their apps |
 | **Game pieces** | crapless, chicago-euchre | join form, status banner, seat, score row, invite link, confirm button, sheet, switch, amount stepper, score board, card, hand, trick, seat ring: one brief each in `packages/components/briefs/` |
 
@@ -100,7 +101,7 @@ Fun candidates, worth doing for their own sake and none blocking:
 - A theme toggle drawn as a moon phase (from moonclock's moon); no app has a toggle today.
 - A price odometer (from crapless's tumbling dice), also for crapless's bankroll.
 - Bid-increment chips for Holdfast, using crapless's chip values.
-- A mini price staircase for holdfast-web's bid history.
+- A mini price staircase for holdfast-web's bid history (now part of the bid history brief).
 
 ## 8. Slices
 
