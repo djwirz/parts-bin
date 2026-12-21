@@ -36,6 +36,16 @@ npm can only set up trusted publishing for a package that already exists, so `0.
 - `0.1.1` was published by CI, with a provenance attestation. `changeset publish` runs through pnpm, and pnpm did use the OIDC credential. The log warns about a missing `NODE_AUTH_TOKEN`; that is expected, because no token is stored.
 - Optional hardening, still open: on the package's Settings page, set publishing access to "Require two-factor authentication and disallow tokens".
 
+## Our own packages
+Dan's decision, 2026-12-21: `@djwirzz/*` is exempt from the release-age policy in every repo that installs it. Blocking Dan for a day from using their own release protects nothing: the packages are published from this repo's CI with provenance, and nobody else can publish to the scope.
+
+In each consuming repo:
+- `pnpm-workspace.yaml` has `minimumReleaseAgeExclude: ['@djwirzz/*']`. The pattern covers transitive installs too (`@djwirzz/components` brings `@djwirzz/tokens`). Checked with pnpm 12.23 by forcing `minimumReleaseAge: 1440`: without the entry the install fails, with it the install passes.
+- A Dockerfile that runs `pnpm install` copies `pnpm-workspace.yaml` next to `package.json` and the lockfile, or the image build ignores the exemption and fails where CI passed.
+- The age policy for everything else stays on.
+
+Nothing here is a reason to stop, wait, or pin an older release of our own packages, and a session should not raise it.
+
 ## Stacked pull requests: retarget before merging
 A stack (PR 2 based on PR 1's branch) is merged from the bottom, and **each PR must be retargeted to `main` before it is merged**. GitHub does this only when the branch below is deleted on merge; if it is not, the next PR merges into the old branch and never reaches `main`. This happened on 2026-12-20: `pb-switch` and `pb-sheet` (PRs 32 and 33) were merged into the stale branch `slice-c/confirm-button` and had to be landed again. After merging a stacked PR, check that `git log origin/main` has its commits, or merge the stack as one PR. Setting "Automatically delete head branches" on the repository makes GitHub retarget by itself.
 
@@ -44,7 +54,7 @@ Every CI publish of `@djwirzz/components` has failed with `ERR_PNPM_FAILED_TO_PU
 
 ## Things to know on every release
 - **A published version is permanent,** and its tarball can't be edited. `0.1.0` shipped without the LICENSE file (`pnpm pack` and `npm publish` differ); the fix was `0.1.1`. Check with `npm pack --dry-run` in the package folder.
-- **pnpm's release-age policy** rejects a package under about a day old, so a new release reaches an app's CI the next day. The apps keep the policy. See "A dependency is too new" below: waiting is never the plan.
+- **pnpm's release-age policy does not apply to our own packages.** Every repo that installs `@djwirzz/*` exempts them (see "Our own packages" below), so a release is usable the minute it is published.
 - **The "Version packages" PR runs no checks,** because the bot opens it with the default token.
 
 ## A dependency is too new (release-age policy)
@@ -53,7 +63,7 @@ The policy stays on. When the version you want is under about a day old, keep wo
 2. **If the new version is actually needed** (a fix, a security patch), add a narrow, version-specific entry to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`, like the existing `typescript-eslint` ones, with a comment saying why. Remove it once the version is old enough.
 3. **Never** loosen the age setting itself or exempt a package by name without a version, unless Dan decides to.
 
-The same applies to our own releases: an app picks up a new `@djwirzz/*` version when it is old enough, and work on the next change does not wait for that.
+Our own packages are the exception: see the next section.
 
 ## Stacked pull requests
 When a pull request is based on another branch instead of `main`, merging it lands the work on that branch, not on `main`. This happened with the switch and sheet PRs (2026-12-20): both merged into the stale `slice-c/confirm-button` and never reached `main`. Either retarget the base to `main` before merging the PR below it, or merge from the top down. After merging, check that the files are on `main`.
