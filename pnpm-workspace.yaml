@@ -3,6 +3,8 @@ packages:
 allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
+  # Our own packages are never held back by the release-age policy (docs/release.md).
+  - '@djwirzz/*'
   - '@typescript-eslint/eslint-plugin@8.76.0'
   - '@typescript-eslint/parser@8.76.0'
   - '@typescript-eslint/project-service@8.76.0'

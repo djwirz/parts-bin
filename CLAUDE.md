@@ -15,6 +15,7 @@ Holdfast's card field (now in the holdfast-web repo) may not mount inside shadow
 - Spec first, then one thin end-to-end slice per PR. Start each slice in plan mode.
 - Every decision that would be expensive to reverse gets an ADR in `docs/adr/`. ADRs are `Accepted` in the PR that adds them; supersede, never rewrite.
 - When the spec and the code disagree, stop and ask.
+- Our own `@djwirzz/*` packages are exempt from pnpm's release-age policy in every repo that installs them (`docs/release.md`, "Our own packages"): never wait on, pin around or raise it.
 - A dependency too new for pnpm's release-age policy is never a reason to stop: pin the newest old-enough version, or add a version-specific exclusion (`docs/release.md`). Don't propose schedules or waiting.
 - Built with Claude Code in the open; the case study says how AI was used and where it was wrong.
 
