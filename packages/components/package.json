@@ -68,6 +68,10 @@
       "types": "./dist/card/index.d.ts",
       "default": "./dist/card/index.js"
     },
+    "./hand": {
+      "types": "./dist/hand/index.d.ts",
+      "default": "./dist/hand/index.js"
+    },
     "./score-board": {
       "types": "./dist/score-board/index.d.ts",
       "default": "./dist/score-board/index.js"
