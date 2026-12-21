@@ -64,6 +64,10 @@
       "types": "./dist/amount-stepper/index.d.ts",
       "default": "./dist/amount-stepper/index.js"
     },
+    "./bid-picker": {
+      "types": "./dist/bid-picker/index.d.ts",
+      "default": "./dist/bid-picker/index.js"
+    },
     "./dial": {
       "types": "./dist/dial/index.d.ts",
       "default": "./dist/dial/index.js"

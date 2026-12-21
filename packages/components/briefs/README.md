@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** twenty-two components, all in `@djwirzz/components`.
+**Built:** twenty-three components, all in `@djwirzz/components`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -32,6 +32,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Countdown](countdown.md)           | `pb-countdown`      | prototype (option chosen) |
 | [Live price](live-price.md)         | `pb-live-price`     | prototype (option chosen) |
 | [Dial](dial.md)                     | `pb-dial`           | prototype (option chosen) |
+| [Bid picker](bid-picker.md)         | `pb-bid-picker`     | prototype (option chosen) |
 
 ## Pieces for the games
 
@@ -53,9 +54,9 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Hand](hand.md)                     | `pb-hand`           | euchre                         | prototype |
 | [Trick](trick.md)                   | `pb-trick`          | euchre                         | prototype |
 | [Seat ring](seat-ring.md)           | `pb-seat-ring`      | euchre                         | prototype |
-| [Bid picker](bid-picker.md)         | `pb-bid-picker`     | euchre                         | proposed  |
+| [Bid picker](bid-picker.md)         | `pb-bid-picker`     | euchre                         | prototype (option chosen) |
 
-The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page built one: a brief written from a real use, status `proposed`, not built here. Reread against the page and the engine, and three looks drawn on a design canvas, on 2026-12-21; Dan's pick is pending.
+The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page built one: a brief written from a real use, reread against the page and the engine, explored on a design canvas (Dan picked B, a stepper over the legal numbers) and built as a prototype the same day. The page's adoption of it is a separate pull request in that repo.
 
 ## Pieces for the apps
 
