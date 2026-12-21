@@ -1,0 +1,96 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0706, 0.0863, 0.1098],
+        "hex": "#12161c"
+      }
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0706, 0.0863, 0.1098],
+        "hex": "#12161c"
+      }
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.902, 0.9176, 0.9412],
+        "hex": "#e6eaf0"
+      }
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6275, 0.6706, 0.7294],
+        "hex": "#a0abba"
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4353, 0.4824, 0.549],
+        "hex": "#6f7b8c"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4235, 0.651, 0.9608],
+        "hex": "#6ca6f5"
+      }
+    },
+    "accent-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0706, 0.0863, 0.1098],
+        "hex": "#12161c"
+      }
+    },
+    "ok": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.498, 0.8196, 0.6078],
+        "hex": "#7fd19b"
+      }
+    },
+    "bad": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.6118, 0.6118],
+        "hex": "#ff9c9c"
+      }
+    },
+    "warn": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9412, 0.7647, 0.4157],
+        "hex": "#f0c36a"
+      }
+    },
+    "focus": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.902, 0.9176, 0.9412],
+        "hex": "#e6eaf0"
+      }
+    },
+    "controller": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4235, 0.651, 0.9608],
+        "hex": "#6ca6f5"
+      }
+    },
+    "rescue": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9412, 0.5882, 0.3529],
+        "hex": "#f0965a"
+      }
+    }
+  }
+}
