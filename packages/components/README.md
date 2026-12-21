@@ -45,7 +45,7 @@ Light and dark follow the system setting; set `data-theme="light"` or `"dark"` o
 </form>
 ```
 
-- **State pill:** thirteen states (`live`, `reconnecting`, `offline`, `open`, `settled`, `closed`, `confirmed`, `provisional`, `not-known`, `healthy`, `attention`, `failed`, `info`), each with its own glyph and its word. State is never carried by colour alone, and `not-known` is never drawn as zero. An unknown value is drawn as "Not known". Only `info` takes a `label`.
+- **State pill:** fifteen states (`connecting`, `live`, `reconnecting`, `offline`, `scheduled`, `open`, `settled`, `closed`, `confirmed`, `provisional`, `not-known`, `healthy`, `attention`, `failed`, `info`), each with its own glyph and its word. State is never carried by colour alone, and `not-known` is never drawn as zero. An unknown value is drawn as "Not known". Only `info` takes a `label`.
 - **Announcer:** one polite live region, plus an assertive one for urgent messages: `announce(text, { force, assertive })`. The same text twice in a row is said once unless forced.
 - **Button:** `type` (`button`, `submit`, `reset`), `variant` (`primary`, `secondary`, `quiet`), `disabled`, `loading`, and a `leading` slot. Works inside a form like a native button.
 - **Field:** a single-line text field with a label, hint and error, form-associated, with native constraint validation (`required`, `pattern`, length and range) and an `error` the app can set.
