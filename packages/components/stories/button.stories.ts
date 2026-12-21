@@ -47,6 +47,22 @@ export const Disabled: Story = {
   },
 };
 
+export const EnablesAgain: Story = {
+  play: async ({ canvasElement }) => {
+    const el = button(canvasElement);
+    // A second look is allowed: the first update may end by asking for another (Lit resolves false).
+    const settled = async (): Promise<void> => {
+      while (!(await el.updateComplete)) continue;
+    };
+    el.disabled = true;
+    await settled();
+    await expect(inner(canvasElement).disabled).toBe(true);
+    el.disabled = false;
+    await settled();
+    await expect(inner(canvasElement).disabled).toBe(false);
+  },
+};
+
 export const Loading: Story = {
   args: { loading: true, label: 'Placing bid' },
   play: async ({ canvasElement }) => {

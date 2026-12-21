@@ -10,10 +10,10 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
-| [State pill](state-pill.md)         | `pb-state-pill`     | prototype                 |
-| [Announcer](announcer.md)           | `pb-announcer`      | prototype (option chosen) |
-| [Button](button.md)                 | `pb-button`         | prototype (option chosen) |
-| [Field](field.md)                   | `pb-field`          | prototype (option chosen) |
+| [State pill](state-pill.md)         | `pb-state-pill`     | adopted                  |
+| [Announcer](announcer.md)           | `pb-announcer`      | adopted                  |
+| [Button](button.md)                 | `pb-button`         | adopted                  |
+| [Field](field.md)                   | `pb-field`          | adopted                  |
 | [Confirm button](confirm-button.md) | `pb-confirm-button` | prototype (option chosen) |
 | [Switch](switch.md)                 | `pb-switch`         | prototype (option chosen) |
 | [Sheet](sheet.md)                   | `pb-sheet`          | prototype (option chosen) |
