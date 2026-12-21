@@ -188,6 +188,8 @@ const themes: [string, string][] = [
   ['holdfast', 'light'],
   ['holdfast', 'dark'],
   ['crapless', 'dark'],
+  ['respiratory', 'light'],
+  ['respiratory', 'dark'],
 ];
 describe.each(themes)('%s %s', (theme, mode) => {
   const tokens = JSON.parse(

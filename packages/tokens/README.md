@@ -15,6 +15,7 @@ Spacing, radius and font size steps (`--pb-space-1` to `-6`, `--pb-radius-*`, `-
 ## Themes
 
 - `holdfast`: light and dark.
+- `respiratory`: light and dark, for respiratory-view. Its extras are `--pb-color-controller` and `-rescue`; `respiratory.compat.css` keeps `--bg`, `--fg`, `--muted` and `--line`. [ADR 0014](../../docs/adr/0014-respiratory-theme.md).
 - `crapless`: dark only, as the game is. Its own colours are `--pb-color-felt`, `-felt-dark`, `-cream`, `-gold` and `-wood`, and `crapless.compat.css` keeps its `--felt` and the rest. It also has eight seat colours, `--pb-color-seat-1` to `-8`, in the order the game server numbers its seats. They are marks, never text on felt.
 
-Every theme has card colours, `--pb-color-card-surface`, `-ink`, `-suit-red`, `-suit-black`, `-edge` and `-back`, and the sizes `--pb-card-size-hand|trick|mini`, `--pb-card-ratio` and `--pb-card-radius` are shared: [ADR 0013](../../docs/adr/0013-crapless-theme-seat-palette-and-card-tokens.md).
+Holdfast and Crapless have card colours, `--pb-color-card-surface`, `-ink`, `-suit-red`, `-suit-black`, `-edge` and `-back`, and the sizes `--pb-card-size-hand|trick|mini`, `--pb-card-ratio` and `--pb-card-radius` are shared: [ADR 0013](../../docs/adr/0013-crapless-theme-seat-palette-and-card-tokens.md).

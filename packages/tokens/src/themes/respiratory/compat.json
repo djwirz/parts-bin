@@ -1,0 +1,7 @@
+{
+  "$description": "Respiratory-view's own variable names, kept so its stylesheet needs no edit when it adopts the tokens. Its --controller and --rescue are RGB triplets and stay in the app.",
+  "--bg": "color.bg",
+  "--fg": "color.text",
+  "--muted": "color.muted",
+  "--line": "color.line"
+}
