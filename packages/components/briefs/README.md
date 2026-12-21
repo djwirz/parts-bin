@@ -6,14 +6,14 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** eighteen components, all in `@djwirzz/components`.
+**Built:** nineteen components, all in `@djwirzz/components`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
-| [State pill](state-pill.md)         | `pb-state-pill`     | adopted                  |
-| [Announcer](announcer.md)           | `pb-announcer`      | adopted                  |
-| [Button](button.md)                 | `pb-button`         | adopted                  |
-| [Field](field.md)                   | `pb-field`          | adopted                  |
+| [State pill](state-pill.md)         | `pb-state-pill`     | prototype                 |
+| [Announcer](announcer.md)           | `pb-announcer`      | prototype (option chosen) |
+| [Button](button.md)                 | `pb-button`         | prototype (option chosen) |
+| [Field](field.md)                   | `pb-field`          | prototype (option chosen) |
 | [Confirm button](confirm-button.md) | `pb-confirm-button` | prototype (option chosen) |
 | [Switch](switch.md)                 | `pb-switch`         | prototype (option chosen) |
 | [Sheet](sheet.md)                   | `pb-sheet`          | prototype (option chosen) |
@@ -28,6 +28,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Trick](trick.md)                   | `pb-trick`          | prototype (option chosen) |
 | [Seat ring](seat-ring.md)           | `pb-seat-ring`      | prototype (option chosen) |
 | [Score board](score-board.md)       | `pb-score-board`    | prototype (option chosen) |
+| [Grid](grid.md)                     | `pb-grid`           | prototype (option chosen) |
 
 ## Pieces for the games
 
@@ -57,9 +58,9 @@ The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page b
 
 | Component           | Tag       | Consumed by      | Status   |
 | ------------------- | --------- | ---------------- | -------- |
-| [Grid](grid.md)     | `pb-grid` | respiratory-view | proposed |
+| [Grid](grid.md)     | `pb-grid` | respiratory-view | prototype (option chosen) |
 
-The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view's day strip. It is not explored or built yet. bid-storm's heatmap is drawn as SVG and does not fit.
+The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view's day strip, explored the same day (Dan picked B, the calendar) and built as a prototype. bid-storm's heatmap is drawn as SVG and does not fit.
 
 Suggested build order for the game pieces, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 

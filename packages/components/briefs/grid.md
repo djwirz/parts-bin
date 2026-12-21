@@ -1,7 +1,7 @@
 ---
 component: grid
 tag: pb-grid
-status: proposed
+status: prototype
 ---
 
 # Grid
@@ -19,15 +19,15 @@ respiratory-view (two strips). One consumer, with a real page and tests to adopt
 
 ## Behaviour
 
-- Properties: `cells`, `rows`, `columns`, `selected`, `wrap`, and a `key` text for the legend.
+- Properties: `cells`, `rows`, `columns`, `selected`, `wrap`, `label` (the grid's accessible name), `layout` (`auto`, `across` or `down`), `hide-key` and `keyWords` (the words in the key).
   - `cells`: an array of `{ key, row, column, state, mark?, level?, label, amended?, updated? }`. `row` and `column` are zero-based places in the grid as the app means it (weekday, week). `key` is the app's own id (a date); `label` is the whole accessible description of the cell, written by the app.
   - `rows` and `columns`: optional axis labels (weekday names, week starts). Shown, not interactive.
   - `selected`: a `key`, or none.
 - It knows nothing about dates, inhalers or doses. The app builds keys, labels, marks and levels; respiratory-view's `grid.ts`, `describe` and `level` keep doing that.
-- Draws the layout with weeks across when the container is wide and **weeks down when it is narrow** (a container query), so it never scrolls sideways at 360 px. Arrow keys follow what is drawn.
+- Draws the layout with weeks across when the container is wide and **weeks down when it is narrow** (measured, not a media query: the grid is `across` when every column fits at 40 px with a 40 px label, else `down`), so it never scrolls sideways at 360 px. The rows in the document are the rows drawn, so a screen reader's table keys match the picture. Arrow keys follow what is drawn.
 - Event: `pb-select` with `{ key }`, when the person presses Enter or Space on a cell, or clicks it. Focus alone does not select (see Keyboard).
 - A built-in key (legend) draws the three states with the real cell look, with overridable words, because an app cannot reproduce a shadow-DOM drawing.
-- Colour: `--pb-grid-tone` sets the shade colour and defaults to `--pb-color-accent`, so an app with two series (controller, rescue) sets it per grid.
+- Colour: `--pb-grid-tone` sets the shade colour and defaults to `--pb-color-accent`; `--pb-grid-tone-text` is the mark's colour on the darkest shade (default `--pb-color-accent-text`). An app with two series (controller, rescue) sets both per grid.
 
 ## States
 
@@ -47,7 +47,7 @@ Also: amended (double border), updated (corner dot), selected, focused, an absen
 
 - **Not known is never zero.** A `not-known` cell draws "?" and ignores `mark` and `level`. The grid has no numeric property. A date inside the record with no data is the app's to pass as `not-known`; the grid fills no gaps. A confirmed cell may show "0".
 - **State is never carried by colour alone.** Border style, pattern and mark each differ per state, and the state word is in the cell's accessible name. Shade is extra and applies only to `confirmed`. Forced-colours mode keeps border styles and marks.
-- The mark text reaches 4.5:1 on every shade level in every theme, checked in a test like the tokens'. If the darkest level fails, shade is limited; no new token.
+- The mark text reaches 4.5:1 on every shade level in every theme, and the state border (`muted`) 3:1 on the cell and the page, checked in `test/grid.test.ts` for Holdfast light and dark and Crapless. The state border is drawn in `muted`, not `line`: Holdfast's `line` is about 1.3:1 on the page. The darkest shade first failed in Holdfast light at 80% (4.0:1), so it is 90%.
 
 ## Keyboard
 
@@ -89,14 +89,23 @@ Each state; amended and updated; selected and focused; a week all not known; a z
 
 ## Not confirmed
 
-A real screen reader's reading of the grid (VoiceOver, NVDA). The narrow layout's arrow keys. Forced colours (written, not looked at). Contrast of the darkest shade.
+A real screen reader's reading of the grid (VoiceOver, NVDA). Forced colours (written, not looked at). Use in a real page.
 
 ## Explored
+Explored 2026-12-21 on a design canvas at 360 px, in holdfast light, holdfast dark and crapless, on the shape of respiratory-view's fixture (91 days: 55 confirmed, 1 provisional, 35 not known). Dan picked **B, the calendar**, which was the recommended option.
 
-Not yet explored. To go on a design canvas at 360 px and 900 px, in holdfast light, holdfast dark and crapless, on the shape of respiratory-view's fixture (91 days; 55 confirmed, 1 provisional, 35 not known), with Dan picking one look:
+**Chosen: B.** Bordered tiles that become a calendar when narrow: weeks across when every column fits, weeks down (seven columns) at 360 px, with no sideways scroll.
 
-- **A, bordered tiles, weeks across:** respiratory-view's look made generic. Scrolls sideways at 360 px.
-- **B, bordered tiles that become a calendar when narrow:** weeks across when wide, weeks down at 360 px, with no scroll (about 470 px tall). The brief assumes this one.
-- **C, dense squares:** pattern fill only, with the mark shown for the selected cell and in the app's detail line. Fits 13 weeks across at 360 px, but a number is not readable at a glance.
+Not chosen:
+- **A, tiles with weeks across:** respiratory-view's look made generic. At 360 px the oldest weeks sit behind a sideways scroll.
+- **C, dense squares:** all 13 weeks fit across, but at 22 px they are under the usual touch size and no number can be read without selecting.
 
-Dan also calls: Home and End as row ends (this brief) or first and last day as today; select on Enter (this brief) or on arrow; the legend inside the component (this brief) or the app's.
+Dan's other three calls were not asked separately; they are the leans, built as written unless Dan overrides them: Home and End as row ends with Ctrl for the corners, Enter or Space selects (arrows only move focus) with `wrap` off, and the key inside the component.
+
+Built as B. Choices made in the build:
+- `layout` is `auto` by default: the grid measures its own width (a `ResizeObserver`, and once before the first draw) and goes `across` only when every column fits. It is not a media query, because the document must hold the rows that are drawn. Focus stays on its cell when the layout turns.
+- `cells` is cleaned: an unknown state becomes `not-known`, never `confirmed`; a not-known cell says "?" whatever `mark` and `level` say; `level` is clamped to 0 to 4 and ignored unless confirmed; the first cell at a place wins.
+- The accessible name is the app's `label`, with the state said ("not known", "provisional") if the app left it out.
+- `selected` is set by the grid when a cell is chosen, as well as announced with `pb-select`, so an app that ignores the event still has a working selection.
+- State borders are `muted`, not `line`. Shade levels are 0, 10, 20, 32 and 90 percent of the tone mixed into the surface; the darkest takes the tone's text colour.
+- The key is three rows drawn with the real cell look. Not confirmed: reading in a real screen reader (VoiceOver, NVDA); forced colours (written, not looked at); the crapless theme beyond the contrast test (the stories show holdfast only); a real use in respiratory-view.

@@ -110,6 +110,12 @@
       "maxGzipBytes": 3500
     },
     {
+      "name": "grid",
+      "entry": "src/grid/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 5000
+    },
+    {
       "name": "seat-ring (pb-seat left out)",
       "entry": "src/seat-ring/index.ts",
       "external": ["lit", "../seat/index.ts"],

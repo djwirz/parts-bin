@@ -16,3 +16,4 @@ export * from './hand/index.ts';
 export * from './score-board/index.ts';
 export * from './trick/index.ts';
 export * from './seat-ring/index.ts';
+export * from './grid/index.ts';
