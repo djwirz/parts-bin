@@ -29,6 +29,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Seat ring](seat-ring.md)           | `pb-seat-ring`      | prototype (option chosen) |
 | [Score board](score-board.md)       | `pb-score-board`    | prototype (option chosen) |
 | [Grid](grid.md)                     | `pb-grid`           | prototype (option chosen) |
+| [Countdown](countdown.md)           | `pb-countdown`      | prototype (option chosen) |
 
 ## Pieces for the games
 
@@ -66,11 +67,11 @@ Suggested build order for the game pieces, the small parts with a real consumer 
 
 ## Live pieces for holdfast-web
 
-Three briefs written on 2026-12-21 for spec §7's "Live price, countdown, dial" row (slice 4), from a read of holdfast-web's auction page, token-keeper's status page and moonclock's dial. All `proposed`: the looks are not yet explored and nothing is built. Each is its own component; price and countdown share only the connection vocabulary of the state pill.
+Three briefs written on 2026-12-21 for spec §7's "Live price, countdown, dial" row (slice 4), from a read of holdfast-web's auction page, token-keeper's status page and moonclock's dial. The countdown is built (look C, picked 2026-12-21); the live price and the dial are `proposed`: their looks are not yet explored and nothing is built. Each is its own component; price and countdown share only the connection vocabulary of the state pill.
 
 | Component                     | Tag               | Consumed by                                              | Status   |
 | ----------------------------- | ----------------- | -------------------------------------------------------- | -------- |
-| [Countdown](countdown.md)     | `pb-countdown`    | holdfast-web                                             | proposed |
+| [Countdown](countdown.md)     | `pb-countdown`    | holdfast-web                                             | prototype (option chosen) |
 | [Live price](live-price.md)   | `pb-live-price`   | holdfast-web                                             | proposed |
 | [Dial](dial.md)               | `pb-dial`         | holdfast-web (optional), token-keeper; moonclock: rules  | proposed |
 

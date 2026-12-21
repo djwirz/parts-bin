@@ -64,6 +64,10 @@
       "types": "./dist/amount-stepper/index.d.ts",
       "default": "./dist/amount-stepper/index.js"
     },
+    "./countdown": {
+      "types": "./dist/countdown/index.d.ts",
+      "default": "./dist/countdown/index.js"
+    },
     "./card": {
       "types": "./dist/card/index.d.ts",
       "default": "./dist/card/index.js"
