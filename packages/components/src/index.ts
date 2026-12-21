@@ -19,3 +19,4 @@ export * from './seat-ring/index.ts';
 export * from './grid/index.ts';
 export * from './countdown/index.ts';
 export * from './live-price/index.ts';
+export * from './dial/index.ts';

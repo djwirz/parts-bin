@@ -64,6 +64,10 @@
       "types": "./dist/amount-stepper/index.d.ts",
       "default": "./dist/amount-stepper/index.js"
     },
+    "./dial": {
+      "types": "./dist/dial/index.d.ts",
+      "default": "./dist/dial/index.js"
+    },
     "./live-price": {
       "types": "./dist/live-price/index.d.ts",
       "default": "./dist/live-price/index.js"

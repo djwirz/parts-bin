@@ -25,7 +25,7 @@ import '@djwirzz/components/field';
 import '@djwirzz/components/confirm-button';
 import '@djwirzz/components/switch';
 import '@djwirzz/components/sheet';
-// also: join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid
+// also: join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial
 ```
 
 Light and dark follow the system setting; set `data-theme="light"` or `"dark"` on the root element to choose.
