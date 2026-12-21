@@ -64,6 +64,10 @@
       "types": "./dist/amount-stepper/index.d.ts",
       "default": "./dist/amount-stepper/index.js"
     },
+    "./dial": {
+      "types": "./dist/dial/index.d.ts",
+      "default": "./dist/dial/index.js"
+    },
     "./countdown": {
       "types": "./dist/countdown/index.d.ts",
       "default": "./dist/countdown/index.js"

@@ -1,7 +1,7 @@
 ---
 component: dial
 tag: pb-dial
-status: proposed
+status: prototype
 ---
 
 # Dial
@@ -35,7 +35,7 @@ None. It is not interactive and takes no focus.
 - Marks and arc reach 3:1 against the surface.
 
 ## Reduced motion
-The hand and arc move in steps, with no transition and no easing.
+The hand and arc move in steps, with no transition and no easing, always. There is nothing animated, so nothing for `prefers-reduced-motion` to switch off.
 
 ## Inside Crapless's SVG felt
 It cannot go inside anyone else's SVG tree, since a custom element does not render there (spec §9), and it cannot draw on a canvas. A future price staircase would be its own drawing, not an assembly of `pb-` elements.
@@ -51,4 +51,21 @@ It cannot go inside anyone else's SVG tree, since a custom element does not rend
 A 24-hour face with sunrise and sunset; polar day and night; an auction's remaining arc; a sync-age arc with a due mark; not known; caution; stale; sizes; reduced motion; light, dark and crapless.
 
 ## Explored
-Pending. Looks to draw, in the holdfast light, holdfast dark and crapless themes, each as a 24-hour face, an auction's remaining arc and a sync-age arc: **A** a thin ring with an arc and a hand, like moonclock's face (recommended; reads at 64 px); **B** an open 270-degree gauge; **C** a filled wedge, like a kitchen timer. Whether the countdown embeds a dial or the app puts one beside it is also asked (recommended: beside it). Dan picks; this section then records the pick.
+Explored 2026-12-21 on a design canvas, in the holdfast light, holdfast dark and crapless themes, each as a 24-hour face, an auction's remaining arc, under a minute, the time since the last sync, and not known. Dan picked look **A** with an **empty centre**; both were the recommended options.
+
+**Chosen: A, a thin ring with an arc and a hand.** moonclock's face, so its angle rules port as they are. It draws every case (a full day, a span, a cycle) and reads at 64 px. The middle stays open.
+
+Not chosen:
+- **B, an open 270-degree gauge:** reads as a quantity, not a cycle. A day cannot start and end at the same point, so midnight falls in the gap at the foot and noon is not opposite midnight; it cannot take moonclock's rules unchanged.
+- **C, a filled wedge:** the strongest read of a share of a span, but a hand has nothing to point at, a day is only a daylight wedge, and marks hide on a filled face.
+
+**Centre empty, not short text.** The text already sits beside the dial, in the app, and a second copy inside would be one more thing to keep in step with it.
+
+Built as A. Choices made in the build:
+- Marks differ by shape and not only colour: a triangle (sunrise), a square (sunset) and a diamond (next due), each outlined against the face, with a tone from the semantic set.
+- Under a minute (`tone="caution"`) the arc is heavier and dashed in the warning tone. Stale is muted, not faded; the app's `summary` says so in words.
+- Not known (`value` null) is a dashed ring with a dash in the middle: no hand, arc or marks, since any of them would suggest a position.
+- `angleOf`, `valueOfAngle`, `spanOf`, `arcPath` and `dialGeometry` are exported and tested in `test/dial.test.ts`, with moonclock's orientation, marks, shift-together, polar and tick cases re-cast for any cycle (a 24-hour face is `cycle` 86400 and `origin` 0.5). moonclock itself is not touched.
+- Numerals (`labels`, given by the app) are drawn only from 96 px up. Ticks and numerals are the app's to place; the dial knows no time zones.
+- A dial with no `summary` logs a warning once and falls back to the label "Dial" (or "Not known"); the story for it checks the fallback.
+- Not confirmed: a real screen reader's reading of the image label; token-keeper's status page (slice 6) and holdfast-web, neither of which has adopted it; the crapless theme beyond the canvas.
