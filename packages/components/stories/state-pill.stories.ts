@@ -27,6 +27,8 @@ const inState = (state: string, text: string): Story => ({
   },
 });
 
+export const Connecting: Story = inState('connecting', 'Connecting');
+export const Scheduled: Story = inState('scheduled', 'Scheduled');
 export const Live: Story = inState('live', 'Live');
 export const Reconnecting: Story = inState('reconnecting', 'Reconnecting');
 export const Offline: Story = inState('offline', 'Offline');

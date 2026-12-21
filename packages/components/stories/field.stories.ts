@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { expect, fn, userEvent } from 'storybook/test';
 import '../src/field/index.ts';
+import '../src/button/index.ts';
 
 interface Args {
   label: string;
@@ -277,5 +278,75 @@ export const ErrorAppearsAfterLeavingARequiredField: Story = {
     input(canvasElement).blur();
     await field(canvasElement).updateComplete;
     await expect(text(canvasElement, '#error')).not.toBe('');
+  },
+};
+
+/**
+ * A field beside a button, as in an "amount, then Place bid" row. In a plain flex row the button
+ * lines up with the bottom of the whole field, hint and all, so with a hint it sits below the box
+ * (measured: 26 px low). Putting the button in the `action` slot keeps it level with the box.
+ */
+const box = (c: HTMLElement): DOMRect | undefined =>
+  c.querySelector('pb-field')?.shadowRoot?.querySelector('.box')?.getBoundingClientRect();
+const button = (c: HTMLElement): DOMRect | undefined =>
+  c.querySelector('pb-button')?.shadowRoot?.querySelector('button')?.getBoundingClientRect();
+const level = (c: HTMLElement): number =>
+  Math.abs((box(c)?.bottom ?? 0) - (button(c)?.bottom ?? 999));
+
+export const ButtonInTheActionSlot: Story = {
+  render: () =>
+    html`<div style="max-width:360px">
+      <pb-field label="Bid amount" hint="Whole chips only" value="12"
+        ><pb-button slot="action">Place bid</pb-button></pb-field
+      >
+    </div>`,
+  play: async ({ canvasElement }) => {
+    await expect(level(canvasElement)).toBeLessThan(1);
+  },
+};
+export const ButtonInTheActionSlotWithAnError: Story = {
+  render: () =>
+    html`<div style="max-width:360px">
+      <pb-field label="Bid amount" hint="Whole chips only" error="Over your stack" value="120"
+        ><pb-button slot="action">Place bid</pb-button></pb-field
+      >
+    </div>`,
+  play: async ({ canvasElement }) => {
+    await expect(level(canvasElement)).toBeLessThan(1);
+  },
+};
+export const ButtonBesideInAPlainRowSitsLow: Story = {
+  tags: ['no-visual'],
+  render: () =>
+    html`<div style="display:flex;gap:12px;align-items:flex-end;max-width:360px">
+      <pb-field style="flex:1" label="Bid amount" hint="Whole chips only" value="12"></pb-field
+      ><pb-button>Place bid</pb-button>
+    </div>`,
+  play: async ({ canvasElement }) => {
+    // Records why the slot exists: this arrangement is not level.
+    await expect(
+      (button(canvasElement)?.bottom ?? 0) - (box(canvasElement)?.bottom ?? 0),
+    ).toBeGreaterThan(4);
+  },
+};
+
+export const DescriptionInASlot: Story = {
+  render: () =>
+    html`<div style="max-width:320px">
+      <pb-field label="Invite code" value="">
+        <span slot="description">Six letters. Ask whoever sent you the link.</span>
+      </pb-field>
+    </div>`,
+  play: async ({ canvasElement }) => {
+    const input = canvasElement.querySelector('pb-field')?.shadowRoot?.querySelector('input');
+    await expect(input?.getAttribute('aria-describedby')).toBe('hint');
+    await expect(input?.getAttribute('aria-describedby')).not.toBeNull();
+  },
+};
+export const NoDescriptionNoLink: Story = {
+  render: () => html`<div style="max-width:320px"><pb-field label="Name"></pb-field></div>`,
+  play: async ({ canvasElement }) => {
+    const input = canvasElement.querySelector('pb-field')?.shadowRoot?.querySelector('input');
+    await expect(input?.getAttribute('aria-describedby')).toBeNull();
   },
 };

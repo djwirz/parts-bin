@@ -16,10 +16,12 @@ A closed set, grouped by what the state means rather than by colour. Each has a 
 
 | Group | State | Label | Tone |
 |---|---|---|---|
-| Connection | `live` | Live | positive |
+| Connection | `connecting` | Connecting | pending |
+| | `live` | Live | positive |
 | | `reconnecting` | Reconnecting | pending |
 | | `offline` | Offline | negative |
-| Lifecycle | `open` | Open | positive |
+| Lifecycle | `scheduled` | Scheduled | pending |
+| | `open` | Open | positive |
 | | `settled` | Settled | neutral |
 | | `closed` | Closed | neutral |
 | Confidence | `confirmed` | Confirmed | positive |
@@ -30,7 +32,7 @@ A closed set, grouped by what the state means rather than by colour. Each has a 
 | | `failed` | Failed | negative |
 | Neutral | `info` | (set by the app) | neutral |
 
-For Dan to decide at review: is each of `offline`, `closed` and `failed` needed now, and is anything missing?
+`connecting` and `scheduled` were added after the first build, when an app had a state that was neither live nor reconnecting (a first connection) and one that was not yet open (a game or round that starts later). Both are `pending`. `connecting` is a dashed ring that turns slowly, so it differs from `reconnecting` (an open arc turning fast) without colour; it stops under reduced motion and the word still says it. `scheduled` is a ring with clock hands. Neither carries a time: when it starts is the app's text beside the pill.
 
 ## Rules
 - **State is never carried by colour alone.** Every state has its own glyph shape and a text label. No two states share a glyph, so the set still reads in greyscale.
@@ -44,7 +46,7 @@ None: a pill is not interactive and takes no focus.
 ## Accessibility
 - Text contrast of 4.5:1 against the pill's own background in light and dark, checked in tests like the tokens'.
 - Exposed as plain text (`role="status"` is not used: announcing is the announcer's job). The glyph is `aria-hidden`; the label is the accessible text.
-- `reconnecting` animates its glyph, which stops under `prefers-reduced-motion`.
+- `connecting` and `reconnecting` animate their glyph, which stops under `prefers-reduced-motion`.
 - Forced-colours mode keeps the outline and glyph.
 
 ## Won't do

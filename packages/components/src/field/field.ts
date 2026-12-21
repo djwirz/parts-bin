@@ -9,6 +9,10 @@ const types: readonly string[] = ['text', 'email', 'number', 'search', 'password
  * blocks a submit like a native input's. The label is always visible and tied to the input, and
  * the hint and error are linked with `aria-describedby`. The error shows after the field is first
  * left or its form is submitted, not while typing, unless the app sets `error` itself.
+ *
+ * Two slots, because an id on the page cannot point into a shadow root (briefs/field.md):
+ * `description` holds more words for the hint, linked to the input like the `hint` text;
+ * `action` puts a control on the same row as the box, level with it however tall the notes below.
  */
 export class PbField extends LitElement {
   static formAssociated = true;
@@ -59,6 +63,7 @@ export class PbField extends LitElement {
 
   readonly #internals = this.attachInternals();
   #touched = false;
+  #described = false;
   #formDisabled = false;
 
   constructor() {
@@ -102,6 +107,15 @@ export class PbField extends LitElement {
     label {
       font-weight: 600;
       font-size: var(--pb-font-size-md);
+    }
+    .line {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--pb-space-3);
+    }
+    .line .box {
+      flex: 1;
+      min-width: 0;
     }
     .box {
       display: flex;
@@ -148,6 +162,9 @@ export class PbField extends LitElement {
     .hint {
       color: var(--pb-color-muted);
     }
+    .hint[hidden] {
+      display: none;
+    }
     .error {
       display: flex;
       gap: var(--pb-space-2);
@@ -174,43 +191,48 @@ export class PbField extends LitElement {
   override render(): TemplateResult {
     const message = this.error !== '' ? this.error : this.#touched ? this.#nativeMessage() : '';
     const invalid = message !== '';
-    const describedBy = [this.hint !== '' ? 'hint' : '', invalid ? 'error' : '']
+    const describedBy = [this.hint !== '' || this.#described ? 'hint' : '', invalid ? 'error' : '']
       .filter(Boolean)
       .join(' ');
     return html`<div class="field">
       <label for="input"
         >${this.label}${this.required ? html`<span aria-hidden="true"> *</span>` : nothing}</label
       >
-      <div
-        class="box"
-        ?data-invalid=${invalid}
-        ?data-disabled=${this.disabled || this.#formDisabled}
-      >
-        <input
-          id="input"
-          type=${types.includes(this.type) ? this.type : 'text'}
-          .value=${this.value}
-          placeholder=${ifDefined(this.placeholder || undefined)}
-          ?required=${this.required}
-          ?disabled=${this.disabled || this.#formDisabled}
-          ?readonly=${this.readonly}
-          inputmode=${ifDefined(this.inputmode || undefined)}
-          autocomplete=${ifDefined(this.autocomplete || undefined)}
-          pattern=${ifDefined(this.pattern || undefined)}
-          minlength=${ifDefined(this.minlength || undefined)}
-          maxlength=${ifDefined(this.maxlength || undefined)}
-          min=${ifDefined(this.min || undefined)}
-          max=${ifDefined(this.max || undefined)}
-          step=${ifDefined(this.step || undefined)}
-          aria-invalid=${invalid ? 'true' : 'false'}
-          aria-describedby=${ifDefined(describedBy || undefined)}
-          @input=${this.#onInput}
-          @change=${this.#onChange}
-          @keydown=${this.#onKeydown}
-          @blur=${this.#onBlur}
-        />
+      <div class="line">
+        <div
+          class="box"
+          ?data-invalid=${invalid}
+          ?data-disabled=${this.disabled || this.#formDisabled}
+        >
+          <input
+            id="input"
+            type=${types.includes(this.type) ? this.type : 'text'}
+            .value=${this.value}
+            placeholder=${ifDefined(this.placeholder || undefined)}
+            ?required=${this.required}
+            ?disabled=${this.disabled || this.#formDisabled}
+            ?readonly=${this.readonly}
+            inputmode=${ifDefined(this.inputmode || undefined)}
+            autocomplete=${ifDefined(this.autocomplete || undefined)}
+            pattern=${ifDefined(this.pattern || undefined)}
+            minlength=${ifDefined(this.minlength || undefined)}
+            maxlength=${ifDefined(this.maxlength || undefined)}
+            min=${ifDefined(this.min || undefined)}
+            max=${ifDefined(this.max || undefined)}
+            step=${ifDefined(this.step || undefined)}
+            aria-invalid=${invalid ? 'true' : 'false'}
+            aria-describedby=${ifDefined(describedBy || undefined)}
+            @input=${this.#onInput}
+            @change=${this.#onChange}
+            @keydown=${this.#onKeydown}
+            @blur=${this.#onBlur}
+          />
+        </div>
+        <slot name="action"></slot>
       </div>
-      ${this.hint !== '' ? html`<div id="hint" class="note hint">${this.hint}</div>` : nothing}
+      <div id="hint" class="note hint" ?hidden=${this.hint === '' && !this.#described}>
+        ${this.hint}<slot name="description" @slotchange=${this.#onDescription}></slot>
+      </div>
       ${
         invalid
           ? html`<div id="error" class="note error">
@@ -230,6 +252,14 @@ export class PbField extends LitElement {
           : nothing
       }
     </div>`;
+  }
+
+  #onDescription(event: Event): void {
+    const has = (event.target as HTMLSlotElement).assignedNodes().length > 0;
+    if (has !== this.#described) {
+      this.#described = has;
+      this.requestUpdate();
+    }
   }
 
   #nativeMessage(): string {

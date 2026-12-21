@@ -69,6 +69,9 @@ export class PbStatePill extends LitElement {
       .pill[data-state='reconnecting'] svg {
         animation: spin 1.2s linear infinite;
       }
+      .pill[data-state='connecting'] svg {
+        animation: spin 2.4s linear infinite;
+      }
     }
     @keyframes spin {
       to {

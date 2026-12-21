@@ -19,6 +19,12 @@ const stroke = (d: string): string =>
 
 export const STATES = {
   // Connection
+  connecting: {
+    label: 'Connecting',
+    tone: 'pending',
+    glyph:
+      '<circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2.2" />',
+  },
   live: {
     label: 'Live',
     tone: 'positive',
@@ -31,6 +37,11 @@ export const STATES = {
   },
   offline: { label: 'Offline', tone: 'negative', glyph: `${ring}${stroke('M3 9 9 3')}` },
   // Lifecycle
+  scheduled: {
+    label: 'Scheduled',
+    tone: 'pending',
+    glyph: `${ring}${stroke('M6 3.75V6l1.5 1')}`,
+  },
   open: { label: 'Open', tone: 'positive', glyph: ring },
   settled: {
     label: 'Settled',

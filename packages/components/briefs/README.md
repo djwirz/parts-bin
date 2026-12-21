@@ -4,16 +4,16 @@ One file per component, written before anything is built (spec §6, step 1). A b
 
 Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopted` (spec §6). The workshop will show it.
 
-Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". Next: the workshop and gates skeleton, then the builds.
+Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
 **Built:** seventeen components, all in `@djwirzz/components`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
 | [State pill](state-pill.md)         | `pb-state-pill`     | prototype                 |
-| [Announcer](announcer.md)           | `pb-announcer`      | proposed (option chosen)  |
-| [Button](button.md)                 | `pb-button`         | proposed (option chosen)  |
-| [Field](field.md)                   | `pb-field`          | proposed (option chosen)  |
+| [Announcer](announcer.md)           | `pb-announcer`      | prototype (option chosen) |
+| [Button](button.md)                 | `pb-button`         | prototype (option chosen) |
+| [Field](field.md)                   | `pb-field`          | prototype (option chosen) |
 | [Confirm button](confirm-button.md) | `pb-confirm-button` | prototype (option chosen) |
 | [Switch](switch.md)                 | `pb-switch`         | prototype (option chosen) |
 | [Sheet](sheet.md)                   | `pb-sheet`          | prototype (option chosen) |
@@ -30,7 +30,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 
 ## Pieces for the games
 
-Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Chicago euchre (`docs/protocol.md`, `docs/rules.md`). They are all `proposed`: nothing is built and no look has been explored, so each ends with "Explored: options to be drawn". Each says which app consumes it and whether it could work inside Crapless's SVG felt (custom elements do not render inside an SVG tree, spec §9).
+Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Chicago euchre (`docs/protocol.md`, `docs/rules.md`). All but the seat ring are built as prototypes, each with its explored look recorded under "Explored". Each says which app consumes it and whether it could work inside Crapless's SVG felt (custom elements do not render inside an SVG tree, spec §9).
 
 | Component                           | Tag                 | Consumed by                    | Status    |
 | ----------------------------------- | ------------------- | ------------------------------ | --------- |
