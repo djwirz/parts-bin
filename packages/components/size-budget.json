@@ -128,6 +128,12 @@
       "maxGzipBytes": 4000
     },
     {
+      "name": "bid-picker",
+      "entry": "src/bid-picker/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 4000
+    },
+    {
       "name": "dial",
       "entry": "src/dial/index.ts",
       "external": ["lit"],

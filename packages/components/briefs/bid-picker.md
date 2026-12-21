@@ -1,7 +1,7 @@
 ---
 component: bid-picker
 tag: pb-bid-picker
-status: proposed
+status: prototype
 ---
 
 # Bid picker
@@ -76,10 +76,20 @@ Nothing chosen; a number chosen; complete; alone legal and not legal; **alone is
 - Whether this belongs in parts-bin at all: one consumer.
 
 ## Explored
-Looks drawn on a design canvas on 2026-12-21; **Dan's pick is pending**, and no look is chosen. The canvas draws each look at 360 px in the holdfast light, holdfast dark and crapless themes, in four situations: the opening with every bid legal; after a bid of 6 hearts; after a plain 10, where only alone bids are legal; and pass only or not your turn.
+Explored 2026-12-21 on a design canvas at 360 px, in the holdfast light, holdfast dark and crapless themes, in five situations: the opening with every bid legal; after 6 hearts; after a plain 10, where only alone bids are legal; pass only; and not your turn or not known. Dan picked **B, legal numbers only, as a stepper**. I leaned to A with the alone problem fixed, for being what a player has already used; Dan chose the shorter one.
 
-- **A. The grid, as the page has it.** Ten numbers in two rows of five, a row of trumps, alone, the summary, Bid and Pass. An illegal number is dashed and muted, not removed. About 230 px as drawn (280 px when the alone row shows). Known and used; shows ten options when few are legal.
-- **B. Legal numbers only, as a stepper.** A stepper that moves over the legal numbers only, with the trump row under it. About 190 px as drawn, the shortest. Fewer targets, but stepping is slower than one tap when many numbers are legal, and the player cannot see what is not on offer.
-- **C. A list of the legal bids.** Rows grouped by number, each with its trumps as chips, alone as a group at 10; tap to choose, then Bid; Pass at the end. Shows only what is legal, so it is about 120 to 140 px after a high bid and the tallest at the opening (up to about fifty entries: about 310 px with the list capped at 230 px and scrolling inside).
+**Chosen: B.** A stepper that moves over the legal numbers only (after a 6 it goes 7, 8, 9, 10), a trump row under it, the alone control where it applies, a line that says what Bid will send, then Pass and Bid. About 190 px as drawn.
 
-Recommended: **A with the alone problem fixed**, as the least risky (it is what a player has already used; the height is the screen's problem as much as the picker's), with a lean to **B** if phone height is the aim. The choice is Dan's.
+Not chosen: **A, the grid as the page has it** (ten numbers in two rows of five; about 230 px, 280 px with the alone row; known and used, but it draws ten targets when often few are legal) and **C, a list of the legal bids** (rows of a number and its legal trumps; most explicit about "legal only" and about 120 to 140 px after a high bid, but about 310 px at the opening, with a scrolling list inside).
+
+The cost of B, accepted: a number far from the start takes several presses, and the player cannot see which numbers are not on offer. The line under the number says what is open ("Open: 7 to 10") to make up for that.
+
+Built as B. Choices made in the build:
+- The number starts at the lowest open one and counts as chosen, since a stepper always shows a number; a trump is still needed before Bid is enabled. This replaces "nothing chosen: only legal numbers enabled" from the grid-shaped behaviour above. On a new `legal` the number moves to the lowest open one at or above it, and a trump or alone setting that is no longer listed is cleared. `reset()` goes back to the lowest number with nothing else chosen.
+- The choice is (number, alone, trump), from `bids.ts` (`bidOptions`, `openNumbers`, `aloneAt`, `trumpsAt`, `findBid`), ported from the page's `bidding.ts` and tested, including the plain-10 case, where the trump row has all five trumps although no plain bid is listed. Alone is optional (a toggle, off by default), the only kind (shown on, locked and said in words: "Alone: on, the only kind at 10") or not shown.
+- The number is a `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` ("7 tricks"). Arrow Up, Right, Down and Left step over the open numbers; Home and End go to the ends. The minus and plus buttons are `aria-disabled` at the ends with a reason ("This is the lowest bid open").
+- Every blocked control is `aria-disabled`, stays in the tab order and points at its reason in words: a trump ("No clubs bid at 7"), Bid ("Choose a trump first"), Pass ("Pass is not offered"), and for the whole picker "Waiting for the table" (not known or busy) or "Not available now" (`disabled`). A press on one does nothing. The reasons are one per control, not one for the group (the question left open in "Keyboard").
+- `legal: null` shows "Waiting for the table"; `[]` shows no text, since it is not your turn; a `legal` with only pass shows "No bid is open to you."
+- `pb-bid` carries a copy of the listed bid, `pb-pass` has no detail. The picker keeps the choice after sending, so a refusal leaves it in place. It has no announcer of its own: the number's value text is read by the spinbutton, and turn changes stay the announcer's.
+- The suit glyphs are told apart by shape; hearts and diamonds also take the `bad` colour, which is not the only difference. A chosen button is filled with the accent and marked `aria-pressed`, and a locked one has a ring too. Forced colours use `Highlight`.
+- Not confirmed: the crapless theme in the workshop (the stories run in light and dark; the canvas drew crapless); a real phone at 360 px; a screen reader's reading of `aria-disabled` buttons with reasons and of the spinbutton; the page's own use (adoption is a separate pull request in the euchre repo).
