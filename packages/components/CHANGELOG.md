@@ -1,5 +1,20 @@
 # @djwirzz/components
 
+## 0.7.0
+
+### Minor Changes
+
+- 5d51d48: Add `pb-hand`: a player's own cards in one overlapped row, built from `pb-card`. In `play` mode a press on a card the server's `legal` allows fires `pb-play` with `{ card }`; in `choose` mode presses select up to N cards and fire `pb-select`. One tab stop with arrow, Home, End and Escape keys; where the overlap leaves under 44 px to press, a finger lifts the card first and plays on the second press. Never decides what is legal and never sends anything.
+- 411500d: `pb-state-pill` gains two states, `connecting` (a dashed ring that turns slowly) and `scheduled` (a ring with clock hands), both `pending`.
+  
+  `pb-field` gains a `description` slot, linked to the input like the hint, since an id on the page cannot point into a shadow root, and an `action` slot that puts a control level with the box (a button beside a field with a hint no longer sits low).
+- f97eee3: Add `pb-seat-ring`: four or six `pb-seat` tags round a table, you at the bottom and the rest clockwise, with the middle left to the app (a `pb-trick`). It works out partners from the seat numbers, marks the acting seats (more than one during the swap) and the dealer, and shows a seat that is sitting out as sitting out. The seats are an ordered list starting at you.
+  
+  `pb-trick` gains a `hide-names` attribute and a `--pb-trick-cards` property for the table's width, which the ring uses to fit the side tags.
+- 605c381: Add `pb-trick`: the cards played so far in one trick, each at its seat's place round the middle (a cross at four seats, spread round the same table at six), you at the bottom. A seat that has not played shows a dashed slot; the server's `winner` and `lead` are marked in words and a glyph. A list in the order played is there for a screen reader, and a completed trick is said once.
+  
+  `pb-card` exposes its face as `::part(card)`, so a parent can mute a card without muting its "Winner" or "Lead" words.
+
 ## 0.6.0
 
 ### Minor Changes
