@@ -1,5 +1,12 @@
 # @djwirzz/components
 
+## 0.8.0
+
+### Minor Changes
+
+- 49e5713: Add `pb-grid` (prototype): a grid of confirmed, provisional and not-known cells with roving focus, arrow keys and one selected cell, drawn as weeks across or, when narrow, weeks down. From respiratory-view's day strip.
+- 9136fd1: Add `pb-countdown`: time left until something ends or starts, as text with a bar for the share of the span still to run. It ticks once a second without being read out (`role="timer"`, a coarse accessible name), says 5 minute, 1 minute and 10 second milestones once each through `pb-announcer`, and shows a missing or invalid target as "Not known", never `0s`. Exports the pure `formatRemaining`, `milestoneCrossed` and related rules, ported from holdfast-web.
+
 ## 0.7.1
 
 ### Patch Changes
