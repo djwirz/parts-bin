@@ -36,6 +36,13 @@ export class PbButton extends LitElement {
   readonly #internals = this.attachInternals();
   #warned = false;
   #formDisabled = false;
+  /**
+   * What the last render showed. Reflecting `disabled` back to false removes the host attribute
+   * inside Lit's update, so the browser calls `formDisabledCallback(false)` while the update is
+   * still pending and the `requestUpdate()` there is dropped. `updated()` compares and renders
+   * again, so the inner control never keeps a stale state.
+   */
+  #renderedDisabled = false;
 
   constructor() {
     super();
@@ -128,6 +135,7 @@ export class PbButton extends LitElement {
   `;
 
   override render(): TemplateResult {
+    this.#renderedDisabled = this.disabled || this.#formDisabled;
     return html`<button
       part="button"
       type="button"
@@ -151,6 +159,10 @@ export class PbButton extends LitElement {
       <slot name="leading"></slot>
       <slot @slotchange=${this.#checkName}></slot>
     </button>`;
+  }
+
+  override updated(): void {
+    if (this.#renderedDisabled !== (this.disabled || this.#formDisabled)) this.requestUpdate();
   }
 
   #onClick(event: Event): void {

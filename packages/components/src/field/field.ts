@@ -65,6 +65,13 @@ export class PbField extends LitElement {
   #touched = false;
   #described = false;
   #formDisabled = false;
+  /**
+   * What the last render showed. Reflecting `disabled` back to false removes the host attribute
+   * inside Lit's update, so the browser calls `formDisabledCallback(false)` while the update is
+   * still pending and the `requestUpdate()` there is dropped. `updated()` compares and renders
+   * again, so the inner control never keeps a stale state.
+   */
+  #renderedDisabled = false;
 
   constructor() {
     super();
@@ -189,6 +196,7 @@ export class PbField extends LitElement {
   }
 
   override render(): TemplateResult {
+    this.#renderedDisabled = this.disabled || this.#formDisabled;
     const message = this.error !== '' ? this.error : this.#touched ? this.#nativeMessage() : '';
     const invalid = message !== '';
     const describedBy = [this.hint !== '' || this.#described ? 'hint' : '', invalid ? 'error' : '']
@@ -268,6 +276,7 @@ export class PbField extends LitElement {
   }
 
   override updated(): void {
+    if (this.#renderedDisabled !== (this.disabled || this.#formDisabled)) this.requestUpdate();
     const input = this.#input;
     if (!input) return;
     // The app's error is a custom validity, so it blocks the form like any other.
