@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** twenty components, all in `@djwirzz/components`.
+**Built:** twenty-one components, all in `@djwirzz/components`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -30,6 +30,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Score board](score-board.md)       | `pb-score-board`    | prototype (option chosen) |
 | [Grid](grid.md)                     | `pb-grid`           | prototype (option chosen) |
 | [Countdown](countdown.md)           | `pb-countdown`      | prototype (option chosen) |
+| [Live price](live-price.md)         | `pb-live-price`     | prototype (option chosen) |
 
 ## Pieces for the games
 
@@ -67,12 +68,12 @@ Suggested build order for the game pieces, the small parts with a real consumer 
 
 ## Live pieces for holdfast-web
 
-Three briefs written on 2026-12-21 for spec §7's "Live price, countdown, dial" row (slice 4), from a read of holdfast-web's auction page, token-keeper's status page and moonclock's dial. The countdown is built (look C, picked 2026-12-21); the live price and the dial are `proposed`: their looks are not yet explored and nothing is built. Each is its own component; price and countdown share only the connection vocabulary of the state pill.
+Three briefs written on 2026-12-21 for spec §7's "Live price, countdown, dial" row (slice 4), from a read of holdfast-web's auction page, token-keeper's status page and moonclock's dial. The countdown (look C) and the live price (look A with a brief highlight) are built, both picked 2026-12-21; the dial is `proposed`: its look is not yet explored and nothing is built. Each is its own component; price and countdown share only the connection vocabulary of the state pill.
 
 | Component                     | Tag               | Consumed by                                              | Status   |
 | ----------------------------- | ----------------- | -------------------------------------------------------- | -------- |
 | [Countdown](countdown.md)     | `pb-countdown`    | holdfast-web                                             | prototype (option chosen) |
-| [Live price](live-price.md)   | `pb-live-price`   | holdfast-web                                             | proposed |
+| [Live price](live-price.md)   | `pb-live-price`   | holdfast-web                                             | prototype (option chosen) |
 | [Dial](dial.md)               | `pb-dial`         | holdfast-web (optional), token-keeper; moonclock: rules  | proposed |
 
 Build order: countdown, then live price, then dial. Each is one pull request.
