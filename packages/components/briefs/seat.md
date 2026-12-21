@@ -60,4 +60,5 @@ Built as A. Choices made in the build:
 - Acting is a 2 px accent outline around the seat and the words "Your turn" or "Their turn"; the accessible name says it too (the brief's order list had no turn, so it comes after the dealer).
 - The seat is one `role="group"` with the whole accessible name in `aria-label`; the visible text is `aria-hidden` so nothing is read twice, and a long name is cut short on screen but whole in the label. The name is built by an exported `accessibleName` function with unit tests. The `trailing` slot sits inside the group and is read by itself.
 - The stories read the palette from the crapless CSS (`?raw`), because the workshop loads only the holdfast theme.
+- An unset `cards` hides the count, as the "not known is never zero" rule says. The euchre page passes none before the deal; before it did, it passed 0 and the seat showed "0 cards" (seen 2026-12-21). The count is shown only for a number.
 - Not confirmed: colour-blind separation (ADR 0013 does not claim it); a real screen reader's reading of the group; the mark's contrast on the crapless felt in a story (the stories draw on the holdfast page colours).

@@ -49,12 +49,14 @@ Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Ch
 | [Hand](hand.md)                     | `pb-hand`           | euchre                         | prototype |
 | [Trick](trick.md)                   | `pb-trick`          | euchre                         | prototype |
 | [Seat ring](seat-ring.md)           | `pb-seat-ring`      | euchre                         | prototype |
+| [Bid picker](bid-picker.md)         | `pb-bid-picker`     | euchre                         | proposed  |
+
+The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page built one: a brief written from a real use, status `proposed`, not built here.
 
 Suggested build order, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 
 ### Not briefed, on purpose
 
 - **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it.
-- **Bid picker:** euchre only. It stays in the game and moves here only if a second bidding game appears.
 - **Toast** (a visible notice that fades), **stage** (a design size scaled to the screen) and the **reveal-gate and pause hooks:** named in the research, not asked for yet.
 - **Table client and runtime:** not components; later steps.

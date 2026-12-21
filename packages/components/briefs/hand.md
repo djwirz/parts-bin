@@ -84,6 +84,12 @@ Not relevant: Crapless has no hand.
 
 No euchre page exists to say what space the hand really gets, so the 170 px figure and the size scale are estimates. A six-seat hand is 10 cards like four seats, but the six-seat discard of 4 is only from `docs/rules.md`, not from the protocol (which says `count`).
 
+Seen on the euchre phone page at 360 px (2026-12-21), bidding, 10 cards:
+
+- `layout=auto` gave one overlapped row about 80 px tall, not two rows. (There is no `layout` property as built, see "Explored"; the page's `auto` is the one overlapped row.)
+- The two-press touch step is still unverified: the page has no play slice yet, so no card has been pressed on a phone.
+- With an empty `legal` (not your turn) every card is drawn hatched like an illegal card. Bidding and sitting out both have `legal` empty, so a view-only look (cards shown plainly, none pressable) is wanted, and is not built.
+
 ## Explored
 
 Explored 2026-12-20 on a design canvas, at 360 px on the crapless felt with ten- and fourteen-card hands. Dan picked **A, one overlapped row**, not the recommended option (B, two rows).
