@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** nineteen components, all in `@djwirzz/components`.
+**Built:** twenty components, all in `@djwirzz/components`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
