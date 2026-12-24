@@ -6,14 +6,14 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** twenty-four components, all in `@djwirzz/components`.
+**Built:** twenty-four components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty are `prototype`, and the two briefs not built yet are `proposed`. None is `stable`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
-| [State pill](state-pill.md)         | `pb-state-pill`     | prototype                 |
-| [Announcer](announcer.md)           | `pb-announcer`      | prototype (option chosen) |
-| [Button](button.md)                 | `pb-button`         | prototype (option chosen) |
-| [Field](field.md)                   | `pb-field`          | prototype (option chosen) |
+| [State pill](state-pill.md)         | `pb-state-pill`     | adopted                   |
+| [Announcer](announcer.md)           | `pb-announcer`      | adopted                   |
+| [Button](button.md)                 | `pb-button`         | adopted                   |
+| [Field](field.md)                   | `pb-field`          | adopted                   |
 | [Confirm button](confirm-button.md) | `pb-confirm-button` | prototype (option chosen) |
 | [Switch](switch.md)                 | `pb-switch`         | prototype (option chosen) |
 | [Sheet](sheet.md)                   | `pb-sheet`          | prototype (option chosen) |
@@ -35,9 +35,20 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | prototype (option chosen) |
 | [Freshness](freshness.md)           | `pb-freshness`      | prototype (option chosen) |
 
+A brief's status changes when its own brief changes. Some `prototype` pieces already run in an app; the table below says where, from each app's own code. It does not change their status.
+
+| Component                           | Runs in                                              |
+| ----------------------------------- | ---------------------------------------------------- |
+| State pill, announcer, button, field | holdfast-web (these four are the `adopted` ones)    |
+| Countdown, live price               | holdfast-web (still `prototype`)                     |
+| Confirm button, switch, sheet       | Crapless, in the players panel (still `prototype`)   |
+| Grid                                | respiratory-view, for the day strips (still `prototype`; ADR 0018 in that repo) |
+
+The consumers pin their own versions of the packages and are not always on the latest.
+
 ## Pieces for the games
 
-Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Chicago euchre (`docs/protocol.md`, `docs/rules.md`). All but the seat ring are built as prototypes, each with its explored look recorded under "Explored". Each says which app consumes it and whether it could work inside Crapless's SVG felt (custom elements do not render inside an SVG tree, spec §9).
+Fourteen briefs written on 2026-12-20 from a read of Crapless (`web/src`) and Chicago euchre (`docs/protocol.md`, `docs/rules.md`). All are built as prototypes, each with its explored look recorded under "Explored". Each says which app consumes it and whether it could work inside Crapless's SVG felt (custom elements do not render inside an SVG tree, spec §9).
 
 | Component                           | Tag                 | Consumed by                    | Status                    |
 | ----------------------------------- | ------------------- | ------------------------------ | ------------------------- |
