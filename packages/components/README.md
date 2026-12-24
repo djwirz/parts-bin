@@ -52,7 +52,7 @@ Light and dark follow the system setting; set `data-theme="light"` or `"dark"` o
 - **Confirm button:** a button that needs a second press, with no dialog. Fires `pb-arm`, then `pb-confirm`; blur, Escape, a time-out or becoming disabled fire `pb-disarm` with a `reason`. Escape on an armed button only disarms it, so it is safe inside a sheet.
 - **Switch:** an on/off setting, form-associated, with a `pending` state for while the app waits for an answer. Fires `change` with `detail.checked`.
 - **Sheet:** a panel over the page, a native modal dialog. Set `open`; it fires `pb-open` and `pb-close` (`detail.reason`: `button`, `escape`, `backdrop`, `app`). Call `preventDefault()` on `pb-close` to refuse it.
-- The table-game pieces (join form, invite link, status banner, seat, score row, amount stepper) are described in their briefs. Five more briefs (card, hand, trick, seat ring, score board) are written and not built.
+- The table-game pieces (join form, invite link, status banner, seat, score row, amount stepper) are described in their briefs. The euchre pieces (card, hand, trick, seat ring, score board) and the bid picker are built too; their briefs are in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs).
 
 ## Using it from React
 
@@ -110,6 +110,6 @@ Not tried: `preventDefault()` on `pb-close` through a React prop (the sheet's re
 
 ## Status
 
-All are `prototype`: built and through the gates, running in apps only as far as the Crapless adoption. Each component's brief (states, keyboard behaviour, accessibility, what it will not do) is in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs). Decisions: ADRs 0009 to 0012 in [docs/adr](https://github.com/djwirz/parts-bin/tree/main/docs/adr).
+Four are `adopted` (state pill, announcer, button, field: they run in holdfast-web) and the rest are `prototype`: built and through the gates. Some prototypes already run in an app (countdown and live price in holdfast-web; confirm button, switch and sheet in Crapless; grid in respiratory-view). None is `stable`. The briefs index lists each status and where it runs. Each component's brief (states, keyboard behaviour, accessibility, what it will not do) is in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs). Decisions: the ADRs in [docs/adr](https://github.com/djwirz/parts-bin/tree/main/docs/adr).
 
 Not checked yet: browser autofill and password managers in the field, and what a screen reader says for the announcer. The workshop and how to run the checks: [docs/workshop.md](https://github.com/djwirz/parts-bin/blob/main/docs/workshop.md).
