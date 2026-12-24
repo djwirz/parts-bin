@@ -112,3 +112,45 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Findings show in the job log; commenting would need pull-requests: write.
           GITLEAKS_ENABLE_COMMENTS: 'false'
+
+  # The one check the main ruleset requires. Fails if any job above failed or was cancelled;
+  # skipped is fine.
+  required:
+    name: CI required
+    if: always()
+    needs: [check, interaction, visual, size, gitleaks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: All jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "needed job results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" = failure ] || [ "$r" = cancelled ]; then
+              echo "::error::a needed job ended as $r"
+              exit 1
+            fi
+          done
+      # Ready ping: once per head commit, only for fleet branches (claude/...).
+      - name: Ready ping
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.head_ref }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          sha7="${SHA:0:7}"
+          if gh pr view "$PR" --json comments --jq '.comments[].body' | grep -qF "ready: green on $sha7"; then
+            echo "already pinged for $sha7"
+            exit 0
+          fi
+          files=$(gh pr view "$PR" --json files --jq '.files | length')
+          issue=$(printf '%s' "$HEAD_REF" | sed -n 's|^claude/\([0-9][0-9]*\)-.*|\1|p')
+          gh pr comment "$PR" --body "@djwirz ready: green on $sha7, $files files, slice #${issue:-unknown}"
