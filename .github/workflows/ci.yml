@@ -136,9 +136,14 @@ jobs:
               exit 1
             fi
           done
-      # Ready ping: once per head commit, only for fleet branches (claude/...).
+      # Ready ping: once per head commit, only for fleet branches (claude/...). Never for the
+      # night-shift runner (night/... branches, label via:night-shift).
       - name: Ready ping
-        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/')
+        if: >-
+          github.event_name == 'pull_request'
+          && startsWith(github.head_ref, 'claude/')
+          && !startsWith(github.head_ref, 'night/')
+          && !contains(github.event.pull_request.labels.*.name, 'via:night-shift')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
