@@ -23,3 +23,4 @@ export * from './dial/index.ts';
 export * from './bid-picker/index.ts';
 export * from './freshness/index.ts';
 export * from './chip/index.ts';
+export * from './checkbox/index.ts';

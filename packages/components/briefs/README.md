@@ -117,3 +117,9 @@ Briefed on 2026-12-26 for rack-clock's slice 9, from its queue strip and recent-
 | Component                   | Tag                         | Consumed by | Status   |
 | --------------------------- | --------------------------- | ----------- | -------- |
 | [Chip and strip](chip.md)   | `pb-chip`, `pb-chip-strip`  | rack-clock  | prototype (option chosen) |
+
+## Pieces for rack-clock
+
+| Component | Tag | Consumed by | Status |
+| --- | --- | --- | --- |
+| [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock | prototype (option chosen) |
