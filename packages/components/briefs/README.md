@@ -112,8 +112,8 @@ Build order: freshness, then bid history, then panel. Freshness first because th
 
 ## Chips for rack-clock
 
-Briefed on 2026-12-26 for rack-clock's slice 9, from its queue strip and recent-initials chips. One brief holds two components, built together in `src/chip/`. Explore (a design canvas, Dan picks) and build follow.
+Briefed on 2026-12-26 for rack-clock's slice 9, from its queue strip and recent-initials chips. One brief holds two components, built together in `src/chip/`. Dan picked look A (today's look) on a design canvas the same day, and both are built as prototypes.
 
 | Component                   | Tag                         | Consumed by | Status   |
 | --------------------------- | --------------------------- | ----------- | -------- |
-| [Chip and strip](chip.md)   | `pb-chip`, `pb-chip-strip`  | rack-clock  | proposed |
+| [Chip and strip](chip.md)   | `pb-chip`, `pb-chip-strip`  | rack-clock  | prototype (option chosen) |

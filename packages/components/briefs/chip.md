@@ -1,7 +1,7 @@
 ---
 component: chip
 tag: pb-chip
-status: proposed
+status: prototype
 ---
 
 # Chip and chip strip
@@ -17,7 +17,7 @@ rack-clock (slice 9). The pieces know nothing of games, queues or people: the ap
 
 ## Behaviour
 **`pb-chip`**
-- Form-associated button, like `pb-button` (`ElementInternals`; `disabled`, `type`, `name`, `value`).
+- A real `<button type="button">` in its shadow root (focus delegated), so the keyboard and activation are the browser's. Not form-associated: a chip never submits or resets; `disabled` is its only state property.
 - `look`: `filled` (default), `circled`, `add`.
 - Default slot: the text. One line, ellipsis when long, with a maximum width; the full text stays in the accessible name.
 - `circled`: a dashed outline. The accessible name is the text plus ", circled" (so "AV, circled"); `circled-text` lets the app change that word.
@@ -32,7 +32,7 @@ rack-clock (slice 9). The pieces know nothing of games, queues or people: the ap
 - `--pb-chip-strip-max`: the tallest the strip grows when it wraps (the app sets `30dvh`, or more on a first screen).
 - Slots: the default slot holds the chips; the `add` slot is last, and stays in view at the end of a scrolling row.
 - Honours the device's safe-area insets.
-- It fires nothing: events from chips bubble as ordinary `click`s, and the app tells them apart.
+- It fires nothing: events from chips bubble as ordinary `click`s, and the app tells them apart. **Decided 2026-12-26: plain `click`, not named `chip-tap` / `chip-add` events.** The app tells chips apart by the element it put there (its own `data-id`, or the `add` slot), and named events would put a game's words into a generic component. rack-clock maps `click` to its own `chip-tap` and `chip-add` in its adoption.
 
 ## States
 Chip: each look; hover, focus-visible, active, disabled; long text; one or two characters; light, dark and crapless. Strip: empty; one chip; many chips (scrolling along, and wrapping with an inner scroll); with and without the add slot; both orientations.
@@ -59,4 +59,18 @@ Tab moves through the chips and the add chip in reading order. Enter and Space a
 Every look; long text and ellipsis; disabled; a strip empty, with one chip, with twelve; both orientations; the add slot; keyboard (Tab, Enter, Space, scrolling); light, dark and crapless.
 
 ## Explored
-Not yet explored. The canvas (rack-clock's current look as option A, plus two alternatives) is next; Dan picks.
+Explored 2026-12-26 on a design canvas, drawn in rack-clock's palette, each option as an upright wrapping strip, a landscape scrolling row and an empty strip. Dan chose option **A** (the recommended one).
+
+**Chosen: A, today's look.** A filled pill (radius full, 48 px), a 3 px dashed outline for circled, a round outlined plus. rack-clock keeps its look, so adoption changes nothing a person sees.
+
+Not chosen:
+- **B, squarer with a labelled add chip:** a solid ring and a dot for circled, a "+ Add" chip. Stronger contrast, but a visible change from today.
+- **C, compact tags:** a 36 px tag inside a 48 px target, a small ring mark for circled. Fits more per row; the mark is small on a phone.
+
+Built as A. Choices made in the build:
+- The chip draws only from tokens (`accent`, `accent-text`, `muted`, `focus`, `radius-pill`, spacing); the rack-clock look comes from its theme, not from the component. Filled uses the accent fill, circled the accent outline, so a theme must keep both at 3:1 against the strip's surface.
+- `--pb-chip-max` (default 11em) and `--pb-chip-font-size` tune the chip; `--pb-chip-strip-bg` and `--pb-chip-strip-max` tune the strip. The add chip is sticky at the end of a scrolling row, over the chips going by, using the strip's background.
+- The strip's scroll area takes focus (`tabindex=0`) only while its content overflows.
+- A chip with no text and no `label` warns once, as `pb-button` does.
+- The accessible-name rules are pure and tested (`chipName`, `showsEmpty`) in `test/chip.test.ts`. Scrolling, wrapping and the empty text are checked in the stories.
+- Not confirmed: a real screen reader's reading of the group and the scroll area; iOS Safari's `dvh` and safe-area behaviour on a rail; the look inside the future rack-clock theme.
