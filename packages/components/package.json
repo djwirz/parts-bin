@@ -32,6 +32,10 @@
       "types": "./dist/confirm-button/index.d.ts",
       "default": "./dist/confirm-button/index.js"
     },
+    "./choice-group": {
+      "types": "./dist/choice-group/index.d.ts",
+      "default": "./dist/choice-group/index.js"
+    },
     "./switch": {
       "types": "./dist/switch/index.d.ts",
       "default": "./dist/switch/index.js"

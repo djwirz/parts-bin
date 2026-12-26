@@ -1,7 +1,7 @@
 ---
 component: choice-group
 tag: pb-choice-group
-status: proposed
+status: prototype
 ---
 
 # Choice group
@@ -47,4 +47,15 @@ No.
 No choice, chosen, disabled, long labels (wrapping), keyboard (arrows, wrap, skip disabled), in a form (submits the value, resets), refused by the app.
 
 ## Explored
-Not yet. A design canvas with three looks comes first: a joined segmented bar with a tick, separate pills with the chosen one filled, and stacked radio rows.
+Explored 2026-12-26 on a design canvas, in the holdfast light, holdfast dark and crapless tokens and rack-clock's own palette. Dan took the recommended option.
+
+**Chosen: A, a joined bar with a tick.** Equal cells on a hairline inside one outlined bar, each 44 px high at least; the chosen cell is filled with the accent colour, bold, and carries a tick. Cells wrap into rows of equal width when they do not fit (rack-clock's four labels sit two by two). Disabled cells are muted; forced-colours mode keeps the outline and uses the system highlight for the chosen cell.
+
+Not chosen: **B, separate pills** (reads as a filter row, and the chosen pill is a fill alone); **C, stacked radio rows** (the clearest as a form, but four rows of height).
+
+Built as A. Choices made in the build:
+- **Children, not an `options` property.** The options are `pb-choice` children of the group, so a label can be any inline content and the app's template stays the source of truth; the group reads them and sets their state. The cost is one more tag, `pb-choice`, which is exported too.
+- The host of each `pb-choice` is the radio (`role="radio"` through `ElementInternals`), and the group is the radiogroup, named by the `legend` slot. The roving tab stop is the group's job.
+- Arrows choose as they move, as native radios do; an app that refuses the change with `preventDefault()` keeps the value and the focus where they were.
+- The cells' background is `--pb-color-bg`; on a surface of another colour, set it on the group's page background.
+- Not confirmed: a real screen reader's reading, and the forced-colours drawing.

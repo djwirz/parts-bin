@@ -25,7 +25,7 @@ import '@djwirzz/components/field';
 import '@djwirzz/components/confirm-button';
 import '@djwirzz/components/switch';
 import '@djwirzz/components/sheet';
-// also: join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial
+// also: choice-group, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial
 ```
 
 Light and dark follow the system setting; set `data-theme="light"` or `"dark"` on the root element to choose.
@@ -88,6 +88,12 @@ declare module 'react' {
         'cancel-label'?: string;
         timeout?: number;
       }>;
+      'pb-choice-group': Part<{
+        value?: string;
+        disabled?: boolean;
+        name?: string;
+      }>;
+      'pb-choice': Part<{ value?: string; disabled?: boolean }>;
       'pb-switch': Part<{
         checked?: boolean;
         pending?: boolean;
