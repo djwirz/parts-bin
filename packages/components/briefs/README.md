@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** twenty-four components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty are `prototype`, and the two briefs not built yet are `proposed`. None is `stable`.
+**Built:** twenty-four components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty are `prototype`, and the briefs not built yet are `proposed`: bid history and panel, and six from the [front-end census](../../../docs/census.md). None is `stable`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -78,6 +78,15 @@ The [bid picker](bid-picker.md) was added on 2026-12-21, after the euchre page b
 | [Grid](grid.md) | `pb-grid` | respiratory-view | prototype (option chosen) |
 
 The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view's day strip, explored the same day (Dan picked B, the calendar) and built as a prototype. bid-storm's heatmap is drawn as SVG and does not fit.
+
+## From the front-end census
+
+Briefs written on 2026-12-26 from the [census](../../../docs/census.md) of the front ends. The choice group, checkbox, chip strip and ball from it were built the same week and moved to the tables above. The ones left here are not explored or built; each lists options only.
+
+| Component | Tag | Consumed by | Status |
+| --- | --- | --- | --- |
+| [Match](match.md) | `pb-match` | rack-tournaments, bracket-engine demo | proposed |
+| [Ring](ring.md) | `pb-ring` | rack-clock (may become part of `pb-dial`) | proposed |
 
 Suggested build order for the game pieces, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 
