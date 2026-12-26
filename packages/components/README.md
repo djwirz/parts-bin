@@ -1,6 +1,6 @@
 # @djwirzz/components
 
-Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-four components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the freshness wrapper, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
+Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-four components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the freshness wrapper, the ball, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
 
 ## Use
 
@@ -25,7 +25,7 @@ import '@djwirzz/components/field';
 import '@djwirzz/components/confirm-button';
 import '@djwirzz/components/switch';
 import '@djwirzz/components/sheet';
-// also: choice-group, checkbox, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness
+// also: choice-group, checkbox, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness, ball
 ```
 
 Light and dark follow the system setting; set `data-theme="light"` or `"dark"` on the root element to choose.
@@ -58,60 +58,13 @@ Light and dark follow the system setting; set `data-theme="light"` or `"dark"` o
 
 React 19 sets properties on custom elements and listens for their events, so the elements work as they are. Two things need a note.
 
-**Types.** The sources declare only `HTMLElementTagNameMap`, which does not make `<pb-switch />` type-check in TSX. Copy this into your app as `parts.d.ts` and keep only the elements you use (Crapless does the same). Props are properties, except `confirm-label` and `cancel-label`, which are attributes:
+**Types.** The package ships JSX types for every `pb-*` element, in [`src/react.ts`](https://github.com/djwirz/parts-bin/blob/main/packages/components/src/react.ts). Load them once, in any `.ts`, `.tsx` or `.d.ts` file your app type-checks:
 
 ```ts
-import 'react';
-
-type Part<Props> = import('react').DetailedHTMLProps<
-  import('react').HTMLAttributes<HTMLElement>,
-  HTMLElement
-> &
-  Props;
-
-declare module 'react' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'pb-button': Part<{
-        type?: 'button' | 'submit' | 'reset';
-        variant?: 'primary' | 'secondary' | 'quiet';
-        disabled?: boolean;
-        loading?: boolean;
-        name?: string;
-        value?: string;
-      }>;
-      'pb-confirm-button': Part<{
-        variant?: 'primary' | 'secondary' | 'quiet';
-        disabled?: boolean;
-        loading?: boolean;
-        'confirm-label'?: string;
-        'cancel-label'?: string;
-        timeout?: number;
-      }>;
-      'pb-checkbox': Part<{
-        checked?: boolean;
-        disabled?: boolean;
-        name?: string;
-        value?: string;
-      }>;
-      'pb-choice-group': Part<{
-        value?: string;
-        disabled?: boolean;
-        name?: string;
-      }>;
-      'pb-choice': Part<{ value?: string; disabled?: boolean }>;
-      'pb-switch': Part<{
-        checked?: boolean;
-        pending?: boolean;
-        disabled?: boolean;
-        name?: string;
-        value?: string;
-      }>;
-      'pb-sheet': Part<{ open?: boolean; label?: string; placement?: 'auto' | 'bottom' | 'side' }>;
-    }
-  }
-}
+import type {} from '@djwirzz/components/react';
 ```
+
+They are types only: the line leaves nothing in the build and registers no element, so still import the elements as above. They need React 19's types (`@types/react`, an optional peer). Props are properties (`headingLevel`, `emptyText`), except `confirm-label` and `cancel-label`, which are attributes. If you copied the old `parts.d.ts` snippet from this README, delete it, so the two declarations of an element do not clash.
 
 **Events.** Both ways below were tried with React 19.3.1 in Chromium and work:
 

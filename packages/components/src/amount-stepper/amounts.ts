@@ -34,11 +34,15 @@ export function raise(spot: AmountSpot, chip: number): number | null {
 
 /**
  * The new total after taking a chip off, or null if nothing can be taken. It rounds down to a
- * step. Below `low` it goes to 0, and only when the amount is `removable`.
+ * step. Below `low` it goes to 0 when the amount is `removable`. When it is not, it stops at `low`
+ * and never reaches 0: null once it is there (or when changes are closed).
  */
 export function lower(spot: AmountSpot, chip: number): number | null {
   const { amount, step, low, removable } = spot;
-  if (!removable || !usable(step)) return null;
+  if (!usable(step)) return null;
   const next = Math.floor((amount - chip) / step) * step;
-  return low === null || next < low ? 0 : next;
+  if (removable) return low === null || next < low ? 0 : next;
+  if (low === null) return null;
+  const held = Math.max(next, low);
+  return held < amount ? held : null;
 }

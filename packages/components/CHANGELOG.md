@@ -1,5 +1,24 @@
 # @djwirzz/components
 
+## 0.17.0
+
+### Minor Changes
+
+- 93c5d66: Ship React 19 JSX types for every `pb-*` element at `@djwirzz/components/react` (types only; load with `import type {} from '@djwirzz/components/react';`). `@types/react` is an optional peer dependency. Delete any copy of the old README snippet.
+- 90671e4: `pb-amount-stepper`: an amount that is not `removable` now lowers down to `min` and stops there (minus `aria-disabled` at `min`, never 0); before, it could not be lowered at all. `removable` behaves as before. New `display-min` and `display-max` format the limits in the hint and in "At the limit of ..." the way `display` formats the value. `lower()` follows the same rule.
+
+## 0.16.0
+
+### Minor Changes
+
+- 8ddf7b2: Add `pb-ball`: a ball with a suit (`plain`, `solid` or `stripe`) and a `name` on a patch that shrinks to fit, counted by graphemes (`Intl.Segmenter`) so an emoji or an accent is one character. `role="img"` named "DJW, solid". It draws no ring and knows no game: an unnamed `ring` slot sits over the ball for a ring such as `pb-dial`. Colours come from `--pb-color-ball-*` tokens, falling back to tokens every theme has (the felt-night theme sets them). Exports the pure `graphemes`, `graphemeCount`, `fitName`, `displayName`, `suitOf` and `ballAccessibleName`.
+
+## 0.15.0
+
+### Minor Changes
+
+- 907f099: Add `pb-choice-group` and `pb-choice`: one answer out of two to four short options, chosen by name. Radio-group semantics (one tab stop, arrows move and choose and wrap, Home and End, Space chooses), form associated, cancelable `change` with `detail.value`, 44 px cells in a joined bar with a tick on the chosen one. Exports the pure `targetIndex`, `tabStop` and `countIsOk`.
+
 ## 0.14.0
 
 ### Minor Changes
