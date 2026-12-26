@@ -1,5 +1,12 @@
 # @djwirzz/components
 
+## 0.17.0
+
+### Minor Changes
+
+- 93c5d66: Ship React 19 JSX types for every `pb-*` element at `@djwirzz/components/react` (types only; load with `import type {} from '@djwirzz/components/react';`). `@types/react` is an optional peer dependency. Delete any copy of the old README snippet.
+- 90671e4: `pb-amount-stepper`: an amount that is not `removable` now lowers down to `min` and stops there (minus `aria-disabled` at `min`, never 0); before, it could not be lowered at all. `removable` behaves as before. New `display-min` and `display-max` format the limits in the hint and in "At the limit of ..." the way `display` formats the value. `lower()` follows the same rule.
+
 ## 0.16.0
 
 ### Minor Changes
