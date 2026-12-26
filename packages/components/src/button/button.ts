@@ -68,10 +68,11 @@ export class PbButton extends LitElement {
       min-width: 44px;
       min-height: 44px;
       padding: 0 var(--pb-space-5);
-      border: 2px solid var(--pb-color-accent);
+      /* A theme may set an action pair apart from its accent (felt-night, ADR 0015). */
+      border: 2px solid var(--pb-color-action, var(--pb-color-accent));
       border-radius: var(--pb-radius-md);
-      background: var(--pb-color-accent);
-      color: var(--pb-color-accent-text);
+      background: var(--pb-color-action, var(--pb-color-accent));
+      color: var(--pb-color-action-text, var(--pb-color-accent-text));
       font: 600 var(--pb-font-size-lg) / 1.2 var(--pb-font-family-sans);
       cursor: pointer;
     }

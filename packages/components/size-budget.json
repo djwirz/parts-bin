@@ -156,6 +156,12 @@
       "entry": "src/live-price/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "chip",
+      "entry": "src/chip/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 3500
     }
   ]
 }

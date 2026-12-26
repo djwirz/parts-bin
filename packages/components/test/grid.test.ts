@@ -188,6 +188,7 @@ const themes: [string, string][] = [
   ['holdfast', 'light'],
   ['holdfast', 'dark'],
   ['crapless', 'dark'],
+  ['felt-night', 'dark'],
   ['respiratory', 'light'],
   ['respiratory', 'dark'],
 ];
