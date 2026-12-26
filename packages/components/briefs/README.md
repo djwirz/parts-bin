@@ -123,3 +123,4 @@ Briefed on 2026-12-26 for rack-clock's slice 9, from its queue strip and recent-
 | Component | Tag | Consumed by | Status |
 | --- | --- | --- | --- |
 | [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock | prototype (option chosen) |
+| [Choice group](choice-group.md) | `pb-choice-group` | rack-clock | prototype (option chosen) |
