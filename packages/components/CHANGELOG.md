@@ -1,5 +1,30 @@
 # @djwirzz/components
 
+## 0.15.0
+
+### Minor Changes
+
+- 907f099: Add `pb-choice-group` and `pb-choice`: one answer out of two to four short options, chosen by name. Radio-group semantics (one tab stop, arrows move and choose and wrap, Home and End, Space chooses), form associated, cancelable `change` with `detail.value`, 44 px cells in a joined bar with a tick on the chosen one. Exports the pure `targetIndex`, `tabStop` and `countIsOk`.
+
+## 0.14.0
+
+### Minor Changes
+
+- f4ef3b8: Add `pb-checkbox`: a labelled tick for a form answer, distinct from `pb-switch` (a setting that acts at once). Form associated (submits `name` and `value` when ticked, nothing when not), cancelable `change` with `detail.checked`, Space toggles and Enter does not, a 44 px row with a 26 px box and a tick.
+- 96dd922: `pb-sheet` gains the placements `center`, `top` and `orientation` (bottom sheet upright, centred panel on its side) and a `hide-close` property that leaves out the header close button. `auto`, `bottom` and `side` are unchanged. A sheet the app will not let go (refusing every `pb-close`) now has a story and tests.
+
+## 0.13.0
+
+### Minor Changes
+
+- 4642789: Add `pb-chip` and `pb-chip-strip` (prototype): a thumb-sized button chip with `filled`, `circled` (dashed outline; its accessible name ends ", circled") and `add` looks, 48 px target, ellipsis for long text; and a labelled group that scrolls along in landscape, wraps and scrolls inside itself upright, shows `empty-text`, and keeps a trailing `add` slot. A tap is a plain `click`; the pieces know nothing of games. Exports the pure `chipName`, `lookOf`, `wrapOf` and `showsEmpty`.
+- 5c3996f: Widen the `@djwirzz/tokens` peer range to `^0.5.0`, for the `felt-night` theme. `pb-button` primary now reads `--pb-color-action` and `-action-text` when a theme defines them, and the accent pair when it does not, so no existing theme changes.
+
+### Patch Changes
+
+- Updated dependencies [5c3996f]
+  - @djwirzz/tokens@0.5.0
+
 ## 0.12.0
 
 ### Minor Changes

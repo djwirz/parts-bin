@@ -1,49 +1,60 @@
 ---
 component: checkbox
 tag: pb-checkbox
-status: proposed
+status: prototype
 ---
 
 # Checkbox
 
-A tick box with its label: an answer that counts when the form or question is sent.
+A labelled tick for a form answer: a box you tick or untick, then submit.
 
 ## Seen in
-- **rack-clock** (`src/ui/rc-app.ts`, the "Who won?" sheet): "Loser is back in line" and "Winner leaves".
-- **rack-tournaments** (`src/ui/create.ts`, `src/ui/settings.ts`): "Play a third-place match", "Hide my number from other players".
-- **bracket-engine** demo: "Third-place match", "Grand-final reset".
-
-rack-clock's spec (slice 9) asks for it. A setting that takes effect at once is `pb-switch`, not this.
+rack-clock `src/ui/rc-app.ts` (read only): "Loser is back in line" and "Winner leaves" when a match is finished. A native checkbox 26 px square with the accent colour, in a 48 px row, an 18 px label. This is the look to keep.
 
 ## Consumed by
-rack-clock, rack-tournaments. The demo page has no bundler and is not a sure consumer.
+rack-clock (the two finish-match answers), later any form with a yes or no answer.
 
 ## Behaviour
-- Form-associated like a native checkbox: `name`, `value`, `checked`, `disabled`, `required`, form reset.
-- The label is slotted. Pressing anywhere on the row toggles it.
-- Emits `change`.
+- Form-associated (`ElementInternals`): `name` and `value` submit when ticked, nothing when not. Reset goes back to the markup's state; form restore works.
+- Properties: `checked`, `disabled`, `name`, `value` (default `on`); the label is the default slot.
+- Fires a cancelable `change` with `detail.checked` on a user toggle. It takes the new state unless the app calls `preventDefault()`.
+- A real `<button role="checkbox">` inside, like `pb-switch`, so focus and Space are the browser's own.
+
+## How it differs from the switch
+A switch is a setting that takes effect at once and carries words "On" and "Off". A checkbox is an answer on a form that takes effect when the form is sent, and the tick is its state. Use the switch for "Pedantic mode", the checkbox for "Winner leaves".
 
 ## States
-Unticked, ticked, disabled, focus-visible, with a description, a long label; light and dark.
+Unticked, ticked, disabled (both), focus-visible, long label that wraps; light and dark.
 
 ## Keyboard
-Tab focuses; Space toggles.
+Tab focuses. Space toggles, on key up. Enter does not toggle.
 
 ## Accessibility
-- A native checkbox role, named by the label and described by any description.
-- The row is at least 44 px high. Ticked is a shape, not only a colour.
+- Name from the label.
+- The row is 44 px high at least; the box is 26 px at least inside it, and the whole row is the target.
+- Ticked is shown by a tick mark in the box, not colour alone; 3:1 for the box outline, 4.5:1 for text.
+- Forced-colours mode keeps the outline and the tick.
 
-## Options
-- A native `<input type="checkbox">` inside, or a drawn box over one.
-- No element at all: the apps' native inputs with a shared stylesheet or tokens. `field.md` leaves checkbox as a follow-up, so this is still open.
+## Inside Crapless's SVG felt
+No.
 
 ## Won't do
 - A mixed (indeterminate) state.
-- A group with "select all".
-- Be a switch.
+- Group several (a `fieldset` does that).
+- Act at once on toggle (that is `pb-switch`).
+- Persist the answer.
 
 ## Stories
-Each state; in a form; in a fieldset.
+Unticked, ticked, disabled, long label, keyboard, in a form (submits only when ticked, resets), refused by the app, a disabled fieldset.
 
 ## Explored
-Not explored yet. The look is Dan's to pick from the options above.
+Explored 2026-12-26 on a design canvas, in the holdfast light, holdfast dark and crapless tokens and rack-clock's own palette. Dan took the recommended option.
+
+**Chosen: A, rack-clock's own look.** A 26 px box with a 2 px outline and a tick, filled with the accent colour when ticked, in a row 44 px high at least with the label beside it. Disabled is dashed and muted, as the button's and switch's are; forced-colours mode keeps the outline and fills with the system highlight.
+
+Not chosen: **B, a bordered row card with a round tick box** (the whole row shows the answer, but it takes more width and looks like a radio); **C, a plain outline square** (quietest, but the ticked state is a heavier outline and a tick only).
+
+Built as A. Choices made in the build:
+- The label is the default slot; the button is named by it (`aria-labelledby`).
+- The box is `aria-hidden`; `aria-checked` carries the state.
+- Not confirmed: a real screen reader's reading, and the forced-colours drawing (written to the spec, not looked at in a forced-colours browser).

@@ -34,6 +34,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Dial](dial.md)                     | `pb-dial`           | prototype (option chosen) |
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | prototype (option chosen) |
 | [Freshness](freshness.md)           | `pb-freshness`      | prototype (option chosen) |
+| [Ball](ball.md)                     | `pb-ball`           | prototype (option chosen) |
 
 A brief's status changes when its own brief changes. Some `prototype` pieces already run in an app; the table below says where, from each app's own code. It does not change their status.
 
@@ -80,15 +81,11 @@ The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view
 
 ## From the front-end census
 
-Six briefs written on 2026-12-26 from the [census](../../../docs/census.md) of the front ends. None is explored or built; each lists options only.
+Briefs written on 2026-12-26 from the [census](../../../docs/census.md) of the front ends. The choice group, checkbox, chip strip and ball from it were built the same week and moved to the tables above. The ones left here are not explored or built; each lists options only.
 
 | Component | Tag | Consumed by | Status |
 | --- | --- | --- | --- |
-| [Choice group](choice-group.md) | `pb-choice-group` | rack-clock, rack-tournaments | proposed |
-| [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock, rack-tournaments | proposed |
 | [Match](match.md) | `pb-match` | rack-tournaments, bracket-engine demo | proposed |
-| [Chip strip](chip-strip.md) | `pb-chip-strip` | rack-clock | proposed |
-| [Ball](ball.md) | `pb-ball` | rack-clock | proposed |
 | [Ring](ring.md) | `pb-ring` | rack-clock (may become part of `pb-dial`) | proposed |
 
 Suggested build order for the game pieces, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
@@ -119,6 +116,21 @@ Build order: freshness, then bid history, then panel. Freshness first because th
 
 ### Not briefed, on purpose
 
-- **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it.
+- **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it. A chip for rack-clock is briefed in [chip.md](chip.md).
 - **Toast** (a visible notice that fades), **stage** (a design size scaled to the screen) and the **reveal-gate and pause hooks:** named in the research, not asked for yet.
 - **Table client and runtime:** not components; later steps.
+
+## Chips for rack-clock
+
+Briefed on 2026-12-26 for rack-clock's slice 9, from its queue strip and recent-initials chips. One brief holds two components, built together in `src/chip/`. Dan picked look A (today's look) on a design canvas the same day, and both are built as prototypes.
+
+| Component                   | Tag                         | Consumed by | Status   |
+| --------------------------- | --------------------------- | ----------- | -------- |
+| [Chip and strip](chip.md)   | `pb-chip`, `pb-chip-strip`  | rack-clock  | prototype (option chosen) |
+
+## Pieces for rack-clock
+
+| Component | Tag | Consumed by | Status |
+| --- | --- | --- | --- |
+| [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock | prototype (option chosen) |
+| [Choice group](choice-group.md) | `pb-choice-group` | rack-clock | prototype (option chosen) |

@@ -147,3 +147,86 @@ test('a wheel over the sheet does not move the page behind', async ({ page }) =>
   await page.mouse.wheel(0, 3000);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+// What `orientation`, `top` and `center` do in a real viewport of each shape.
+const box = (page: Page): Promise<{ left: number; top: number; right: number; bottom: number }> =>
+  page.locator('pb-sheet dialog').evaluate((d) => {
+    const r = d.getBoundingClientRect();
+    return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+  });
+const openPlacement = async (
+  page: Page,
+  size: { width: number; height: number },
+  placement: string,
+): Promise<void> => {
+  await page.setViewportSize(size);
+  await page.goto('/iframe.html?id=components-sheet--closed&viewMode=story');
+  await expect(page.locator('pb-sheet')).toBeAttached();
+  await page.evaluate((value) => {
+    const sheet = document.querySelector('pb-sheet') as unknown as {
+      open: boolean;
+      placement: string;
+    };
+    sheet.placement = value;
+    sheet.open = true;
+  }, placement);
+  await expect(page.locator('pb-sheet dialog')).toBeVisible();
+  // Wait for the slide to finish so the box is where it will stay.
+  await page
+    .locator('pb-sheet dialog')
+    .evaluate((d) => Promise.all(d.getAnimations().map((a) => a.finished)));
+};
+const upright = { width: 390, height: 844 };
+const onItsSide = { width: 844, height: 390 };
+
+test('orientation: a bottom sheet upright, a centred panel on its side', async ({ page }) => {
+  await openPlacement(page, upright, 'orientation');
+  let b = await box(page);
+  expect(b.bottom).toBeCloseTo(upright.height, 0);
+  expect(b.right - b.left).toBeCloseTo(upright.width, 0);
+  await openPlacement(page, onItsSide, 'orientation');
+  b = await box(page);
+  expect((b.left + b.right) / 2).toBeCloseTo(onItsSide.width / 2, 0);
+  expect((b.top + b.bottom) / 2).toBeCloseTo(onItsSide.height / 2, 0);
+  expect(b.right - b.left).toBeLessThanOrEqual(560);
+});
+
+test('top: full width at the top upright, a centred panel just below the top on its side', async ({
+  page,
+}) => {
+  await openPlacement(page, upright, 'top');
+  let b = await box(page);
+  expect(b.top).toBeCloseTo(0, 0);
+  expect(b.right - b.left).toBeCloseTo(upright.width, 0);
+  expect(b.bottom).toBeLessThanOrEqual(upright.height / 2 + 1);
+  await openPlacement(page, onItsSide, 'top');
+  b = await box(page);
+  expect(b.top).toBeLessThanOrEqual(16);
+  expect((b.left + b.right) / 2).toBeCloseTo(onItsSide.width / 2, 0);
+  expect(b.bottom).toBeLessThanOrEqual(onItsSide.height / 2 + 1);
+});
+
+test('center: in the middle at both shapes', async ({ page }) => {
+  for (const size of [upright, onItsSide]) {
+    await openPlacement(page, size, 'center');
+    const b = await box(page);
+    expect((b.left + b.right) / 2).toBeCloseTo(size.width / 2, 0);
+    expect((b.top + b.bottom) / 2).toBeCloseTo(size.height / 2, 0);
+  }
+});
+
+test('a sheet that cannot be dismissed stays open: Escape three times, then the backdrop', async ({
+  page,
+}) => {
+  await page.goto('/iframe.html?id=components-sheet--cannot-be-dismissed&viewMode=story');
+  await expect(page.locator('pb-sheet')).toBeAttached();
+  await page.evaluate(() => {
+    (document.querySelector('pb-sheet') as unknown as { open: boolean }).open = true;
+  });
+  await expect(page.locator('pb-sheet dialog')).toBeVisible();
+  await expect(page.locator('pb-sheet').getByRole('button', { name: 'Close' })).toHaveCount(0);
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Escape');
+  await page.mouse.click(5, 5);
+  await expect(page.locator('pb-sheet')).toHaveAttribute('open', '');
+  await expect(page.locator('pb-sheet dialog')).toBeVisible();
+});

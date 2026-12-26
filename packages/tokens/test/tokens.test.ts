@@ -1,7 +1,14 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import Color from 'colorjs.io';
 import { describe, expect, it } from 'vitest';
-import { REQUIRED, REQUIRED_CARD, REQUIRED_SEAT, cssName } from '../scripts/schema.ts';
+import {
+  REQUIRED,
+  REQUIRED_ACTION,
+  REQUIRED_BALL,
+  REQUIRED_CARD,
+  REQUIRED_SEAT,
+  cssName,
+} from '../scripts/schema.ts';
 
 type Modes = Partial<Record<'light' | 'dark', Record<string, string>>>;
 const dist = new URL('../dist/', import.meta.url);
@@ -80,6 +87,17 @@ describe.each(Object.entries(themes))('theme %s', (name, modes) => {
         '2000',
       );
       expect(d).toBeGreaterThanOrEqual(30);
+    });
+    it('defines the action pair or neither, and reads 4.5:1 when it does', () => {
+      const has = REQUIRED_ACTION.filter((path) => path in values);
+      expect(has.length === 0 || has.length === REQUIRED_ACTION.length).toBe(true);
+      if (has.length === 0) return;
+      const ratio = Color.contrast(
+        values['color.action'] ?? '',
+        values['color.action-text'] ?? '',
+        'WCAG21',
+      );
+      expect(ratio, `${name} ${mode}`).toBeGreaterThanOrEqual(4.5);
     });
     it('focus ring meets 3:1 on the page', () => {
       const ratio = Color.contrast(values['color.bg'] ?? '', values['color.focus'] ?? '', 'WCAG21');
@@ -207,6 +225,8 @@ describe('package contents', () => {
     expect(readdirSync(dist).sort()).toEqual([
       'crapless.compat.css',
       'crapless.css',
+      'felt-night.compat.css',
+      'felt-night.css',
       'holdfast.compat.css',
       'holdfast.css',
       'respiratory.compat.css',
@@ -241,5 +261,59 @@ describe('respiratory theme', () => {
   });
   it("leaves the app's RGB triplets alone", () => {
     expect(css).not.toMatch(/--(controller|rescue):/);
+  });
+});
+
+describe('felt-night theme (ADR 0015)', () => {
+  const dark = themes['felt-night']?.dark ?? {};
+  const ratio = (a: string, b: string) => Color.contrast(dark[a] ?? '', dark[b] ?? '', 'WCAG21');
+  it("keeps today's primary button: the dark-green fill with light text", () => {
+    expect(dark['color.action']).toBe('#1f5c3a');
+    expect(dark['color.action-text']).toBe(dark['color.text']);
+    expect(ratio('color.action', 'color.action-text')).toBeGreaterThanOrEqual(4.5);
+  });
+  it('keeps the switch and dial accent 3:1 on the page, so action need not', () => {
+    expect(ratio('color.bg', 'color.accent')).toBeGreaterThanOrEqual(3);
+  });
+  it('is dark only', () => {
+    expect(Object.keys(themes['felt-night'] ?? {})).toEqual(['dark']);
+  });
+  it('defines the whole ball group', () => {
+    expect(REQUIRED_BALL.filter((path) => !(path in dark))).toEqual([]);
+  });
+  it('reads the ball name at 4.5:1 on its patch', () => {
+    expect(ratio('color.ball.patch', 'color.ball.ink')).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(['color.ball.solid', 'color.ball.stripe', 'color.ball.edge', 'color.ball.patch'])(
+    '%s reaches 3:1 on the page',
+    (path) => {
+      expect(ratio('color.bg', path)).toBeGreaterThanOrEqual(3);
+    },
+  );
+  it('keeps the stripe band apart from the white body, 3:1', () => {
+    expect(ratio('color.ball.patch', 'color.ball.stripe')).toBeGreaterThanOrEqual(3);
+  });
+  it('reads the alarm and low colours at 3:1 on the page', () => {
+    for (const path of ['color.bad', 'color.warn']) {
+      expect(ratio('color.bg', path)).toBeGreaterThanOrEqual(3);
+    }
+  });
+  it('keeps every rack-clock name defined, pointing at the old value', () => {
+    const css = readFileSync(new URL('felt-night.compat.css', dist), 'utf8');
+    for (const name of [
+      'bg',
+      'panel',
+      'line',
+      'text',
+      'dim',
+      'green-900',
+      'green-800',
+      'green-700',
+      'green-500',
+      'green-300',
+    ])
+      expect(css).toMatch(new RegExp(`--${name}: var\\(--pb-color-[a-z0-9-]+\\);`));
+    expect(dark['color.green.700']).toBe('#1f5c3a');
+    expect(dark['color.bg']).toBe('#0c1310');
   });
 });
