@@ -11,6 +11,7 @@ interface Args {
   placement: string;
   open: boolean;
   headingLevel: number;
+  hideClose?: boolean;
 }
 
 const players = (count: number): TemplateResult =>
@@ -40,7 +41,7 @@ const footer = html`<pb-button
  * size, because an open sheet is drawn over the viewport, not inside the frame.
  */
 const page = (
-  { placement, open, headingLevel }: Args,
+  { placement, open, headingLevel, hideClose }: Args,
   body: TemplateResult,
   withFooter = true,
   refuseClose = false,
@@ -53,6 +54,7 @@ const page = (
       placement=${placement}
       heading-level=${headingLevel}
       ?open=${open}
+      ?hide-close=${hideClose === true}
       @pb-close=${(event: Event) => {
         // The app's side of the contract: it closes the sheet when it has not stopped it.
         if (refuseClose) event.preventDefault();
@@ -68,7 +70,12 @@ const meta: Meta<Args> = {
   component: 'pb-sheet',
   tags: ['status:prototype'],
   args: { placement: 'bottom', open: true, headingLevel: 2 },
-  argTypes: { placement: { control: 'select', options: ['auto', 'bottom', 'side'] } },
+  argTypes: {
+    placement: {
+      control: 'select',
+      options: ['auto', 'bottom', 'side', 'center', 'top', 'orientation'],
+    },
+  },
   render: (args) => page(args, players(5)),
 };
 
@@ -134,6 +141,17 @@ const closed: Args = { placement: 'bottom', open: false, headingLevel: 2 };
 export const Closed: Story = { args: { open: false } };
 export const OpenBottom: Story = {};
 export const OpenSide: Story = { args: { placement: 'side' } };
+export const OpenCenter: Story = { args: { placement: 'center' } };
+export const OpenTop: Story = {
+  args: { placement: 'top' },
+  render: (args) => page(args, html`<pb-field label="Name" value="AV"></pb-field>`, true),
+};
+export const HiddenClose: Story = { args: { placement: 'center', hideClose: true } };
+// A sheet the app will not let go: no close button, and the app refuses every `pb-close`.
+export const CannotBeDismissed: Story = {
+  args: { placement: 'center', hideClose: true },
+  render: (args) => page(args, players(3), true, true),
+};
 export const ShortBody: Story = {
   render: (args) => page(args, html`<p style="margin:0">Nobody else is here yet.</p>`),
 };
@@ -420,5 +438,59 @@ export const AutoIsBottomOnAPhoneAndSideWhenWide: Story = {
       await expect(box.bottom).toBeCloseTo(window.innerHeight, 0);
       await expect(box.width).toBeCloseTo(window.innerWidth, 0);
     }
+  },
+};
+
+export const CenterIsInTheMiddle: Story = {
+  tags: ['no-visual'],
+  args: { placement: 'center' },
+  play: async ({ canvasElement }) => {
+    await settled(canvasElement);
+    const box = dialogOf(canvasElement).getBoundingClientRect();
+    await expect(box.left + box.width / 2).toBeCloseTo(window.innerWidth / 2, 0);
+    await expect(box.top + box.height / 2).toBeCloseTo(window.innerHeight / 2, 0);
+    await expect(box.width).toBeLessThanOrEqual(560);
+  },
+};
+
+export const TopIsAgainstTheTopEdge: Story = {
+  tags: ['no-visual'],
+  args: { placement: 'top' },
+  play: async ({ canvasElement }) => {
+    await settled(canvasElement);
+    const box = dialogOf(canvasElement).getBoundingClientRect();
+    await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight / 2 + 1);
+    await expect(box.top).toBeLessThanOrEqual(16);
+  },
+};
+
+export const HideCloseLeavesOutTheButton: Story = {
+  tags: ['no-visual'],
+  args: { hideClose: true },
+  play: async ({ canvasElement }) => {
+    await expect(sheet(canvasElement).shadowRoot?.querySelector('.close')).toBeNull();
+    // The title is still there, and focus still lands in the sheet.
+    await expect(part(canvasElement, '.title').textContent.trim()).toBe('Players');
+  },
+};
+
+export const ASheetThatCannotBeDismissedStaysOpen: Story = {
+  tags: ['no-visual'],
+  args: closed,
+  render: (args) => page({ ...args, hideClose: true }, players(3), true, true),
+  play: async ({ canvasElement }) => {
+    const seen = listen(canvasElement);
+    await openIt(canvasElement);
+    const dialog = dialogOf(canvasElement);
+    // Escape twice, then a press on the backdrop: each asks the app, and each is refused.
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: dialog },
+      { keys: '[/MouseLeft]', target: dialog },
+    ]);
+    await expect(seen.closed.mock.calls).toEqual([['escape'], ['escape'], ['backdrop']]);
+    await expect(sheet(canvasElement).open).toBe(true);
+    await expect(dialog.open).toBe(true);
   },
 };
