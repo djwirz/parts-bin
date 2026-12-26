@@ -1,7 +1,9 @@
 import { LitElement, css, html, type TemplateResult } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 
 export type ButtonType = 'button' | 'submit' | 'reset';
 export type ButtonVariant = 'primary' | 'secondary' | 'quiet';
+export type ButtonSize = 'default' | 'large';
 
 /**
  * A button that works inside a form: `type="submit"` submits it (with `name` and `value`, as a
@@ -19,6 +21,8 @@ export class PbButton extends LitElement {
   static override properties = {
     type: { type: String, reflect: true },
     variant: { type: String, reflect: true },
+    size: { type: String, reflect: true },
+    label: { type: String },
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
     name: { type: String },
@@ -27,6 +31,13 @@ export class PbButton extends LitElement {
 
   declare type: string;
   declare variant: string;
+  /**
+   * `default` is 44 px, `large` 48 px. Taller ones (56, 72) are the app's call, through
+   * `--pb-button-min-height` and `--pb-button-font-size`; the height never goes below 44 px.
+   */
+  declare size: string;
+  /** The accessible name of an icon-only button. A button with text takes its name from the text. */
+  declare label: string;
   declare disabled: boolean;
   /** Keeps its width, says it is busy, and ignores activation. */
   declare loading: boolean;
@@ -35,6 +46,7 @@ export class PbButton extends LitElement {
 
   readonly #internals = this.attachInternals();
   #warned = false;
+  #iconOnly = false;
   #formDisabled = false;
   /**
    * What the last render showed. Reflecting `disabled` back to false removes the host attribute
@@ -48,6 +60,8 @@ export class PbButton extends LitElement {
     super();
     this.type = 'button';
     this.variant = 'primary';
+    this.size = 'default';
+    this.label = '';
     this.disabled = false;
     this.loading = false;
     this.name = '';
@@ -65,16 +79,26 @@ export class PbButton extends LitElement {
       justify-content: center;
       gap: var(--pb-space-2);
       box-sizing: border-box;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 var(--pb-space-5);
+      /* The hooks are floored at 44 px, so no app can shrink the touch target. */
+      --pb-button-height: max(44px, var(--pb-button-min-height, 44px));
+      min-width: var(--pb-button-height);
+      min-height: var(--pb-button-height);
+      padding: 0 var(--pb-button-padding-x, var(--pb-space-5));
       /* A theme may set an action pair apart from its accent (felt-night, ADR 0015). */
       border: 2px solid var(--pb-color-action, var(--pb-color-accent));
       border-radius: var(--pb-radius-md);
       background: var(--pb-color-action, var(--pb-color-accent));
       color: var(--pb-color-action-text, var(--pb-color-accent-text));
-      font: 600 var(--pb-font-size-lg) / 1.2 var(--pb-font-family-sans);
+      font: 600 var(--pb-button-font-size, var(--pb-font-size-lg)) / 1.2 var(--pb-font-family-sans);
       cursor: pointer;
+    }
+    :host([size='large']) button {
+      --pb-button-height: max(44px, var(--pb-button-min-height, 48px));
+    }
+    /* No text, only an icon: a square at the button's height. */
+    button[data-icon-only] {
+      width: var(--pb-button-height);
+      padding: 0;
     }
     :host([variant='secondary']) button {
       border-color: var(--pb-color-text);
@@ -142,6 +166,8 @@ export class PbButton extends LitElement {
       type="button"
       ?disabled=${this.disabled || this.#formDisabled}
       aria-busy=${this.loading ? 'true' : 'false'}
+      aria-label=${ifDefined(this.label || undefined)}
+      ?data-icon-only=${this.#iconOnly}
       @click=${this.#onClick}
     >
       ${
@@ -190,17 +216,20 @@ export class PbButton extends LitElement {
     this.requestUpdate();
   }
 
-  /** A button with no text and no label has no accessible name; say so once while developing. */
+  /**
+   * With no text, the button is icon-only: drawn square, and it needs `label`. A `label` is the
+   * only name that reaches the inner `<button>`; an `aria-label` on the host does not, so it does
+   * not count. A button with neither says so once while developing.
+   */
   #checkName(): void {
-    if (this.#warned) return;
-    const named = this.textContent.trim() !== '' || this.hasAttribute('aria-label');
-    if (!named) {
-      this.#warned = true;
-      console.warn(
-        '<pb-button> has no text and no aria-label, so it has no accessible name.',
-        this,
-      );
+    const iconOnly = this.textContent.trim() === '';
+    if (iconOnly !== this.#iconOnly) {
+      this.#iconOnly = iconOnly;
+      this.requestUpdate();
     }
+    if (this.#warned || !iconOnly || this.label !== '') return;
+    this.#warned = true;
+    console.warn('<pb-button> has no text and no label, so it has no accessible name.', this);
   }
 }
 
