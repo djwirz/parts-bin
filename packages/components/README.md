@@ -1,6 +1,6 @@
 # @djwirzz/components
 
-Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-four components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the freshness wrapper, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
+Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-four components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the freshness wrapper, the ball, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
 
 ## Use
 
@@ -25,7 +25,7 @@ import '@djwirzz/components/field';
 import '@djwirzz/components/confirm-button';
 import '@djwirzz/components/switch';
 import '@djwirzz/components/sheet';
-// also: choice-group, checkbox, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness
+// also: choice-group, checkbox, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness, ball
 ```
 
 Light and dark follow the system setting; set `data-theme="light"` or `"dark"` on the root element to choose.

@@ -34,6 +34,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Dial](dial.md)                     | `pb-dial`           | prototype (option chosen) |
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | prototype (option chosen) |
 | [Freshness](freshness.md)           | `pb-freshness`      | prototype (option chosen) |
+| [Ball](ball.md)                     | `pb-ball`           | prototype (option chosen) |
 
 A brief's status changes when its own brief changes. Some `prototype` pieces already run in an app; the table below says where, from each app's own code. It does not change their status.
 

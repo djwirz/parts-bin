@@ -168,6 +168,12 @@
       "entry": "src/chip/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 3500
+    },
+    {
+      "name": "ball",
+      "entry": "src/ball/index.ts",
+      "external": ["lit"],
+      "maxGzipBytes": 2500
     }
   ]
 }
