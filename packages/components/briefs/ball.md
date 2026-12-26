@@ -54,7 +54,7 @@ All from tokens, none free. Tokens, as the felt-night theme defines them (this b
 Where a theme has not set them, each falls back to a token every theme has: `ok` for the solid and the stripe band, `text` mixed 14% into `surface` for the plain disc with `muted` as its outline (the theme's token is `edge`), and the card tokens `card-surface` and `card-ink` for the patch and its ink. The holdfast and crapless themes draw a usable ball with no new token.
 
 ## Won't do
-- Draw the shot-clock ring, a track, a low colour or a red glow, or take `ring` or `alarm` properties. The ring is `pb-dial`'s job, laid over the ball in the `ring` slot; whether the dial can do it is a separate spike.
+- Draw the shot-clock ring, a track, a low colour or a red glow, or take `ring` or `alarm` properties. The ring is `pb-ring`'s job, laid over the ball in the `ring` slot (the spike of 2026-12-26 found `pb-dial` cannot be it; see `ring.md`).
 - Know a game: whose turn it is, who has which group, which ball is on, a score. The app maps its state to `suit` and `name`.
 - Show a number, a pocket, a rack or a table.
 - Be pressed, dragged or focused.

@@ -30,6 +30,7 @@ import type { PbHand } from './hand/hand.ts';
 import type { PbInviteLink } from './invite-link/invite-link.ts';
 import type { PbJoinForm } from './join-form/join-form.ts';
 import type { PbLivePrice } from './live-price/live-price.ts';
+import type { PbRing } from './ring/ring.ts';
 import type { PbScoreBoard } from './score-board/score-board.ts';
 import type { PbScoreRow } from './score-row/score-row.ts';
 import type { PbSeatRing } from './seat-ring/seat-ring.ts';
@@ -186,6 +187,7 @@ declare module 'react' {
           | 'announcement'
         >
       >;
+      'pb-ring': Part<Props<PbRing, 'remaining' | 'tone' | 'lowAt' | 'eased' | 'summary'>>;
       'pb-score-board': Part<
         Props<PbScoreBoard, 'rows' | 'target' | 'you' | 'winner' | 'heading' | 'lastHand'>
       >;

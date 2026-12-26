@@ -35,6 +35,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | prototype (option chosen) |
 | [Freshness](freshness.md)           | `pb-freshness`      | prototype (option chosen) |
 | [Ball](ball.md)                     | `pb-ball`           | prototype (option chosen) |
+| [Ring](ring.md)                     | `pb-ring`           | prototype (option chosen) |
 
 A brief's status changes when its own brief changes. Some `prototype` pieces already run in an app; the table below says where, from each app's own code. It does not change their status.
 
@@ -81,12 +82,11 @@ The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view
 
 ## From the front-end census
 
-Briefs written on 2026-12-26 from the [census](../../../docs/census.md) of the front ends. The choice group, checkbox, chip strip and ball from it were built the same week and moved to the tables above. The ones left here are not explored or built; each lists options only.
+Briefs written on 2026-12-26 from the [census](../../../docs/census.md) of the front ends. The choice group, checkbox, chip strip, ball and ring from it were built the same week and moved to the tables above. The ones left here are not explored or built; each lists options only.
 
 | Component | Tag | Consumed by | Status |
 | --- | --- | --- | --- |
 | [Match](match.md) | `pb-match` | rack-tournaments, bracket-engine demo | proposed |
-| [Ring](ring.md) | `pb-ring` | rack-clock (may become part of `pb-dial`) | proposed |
 
 Suggested build order for the game pieces, the small parts with a real consumer first: confirm button, switch, sheet, join form, status banner, invite link, seat and score row, amount stepper; then, built from the protocol before the euchre page exists, card, hand, trick, seat ring and score board.
 
