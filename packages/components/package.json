@@ -116,6 +116,10 @@
       "types": "./dist/ball/index.d.ts",
       "default": "./dist/ball/index.js"
     },
+    "./ring": {
+      "types": "./dist/ring/index.d.ts",
+      "default": "./dist/ring/index.js"
+    },
     "./grid": {
       "types": "./dist/grid/index.d.ts",
       "default": "./dist/grid/index.js"
