@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** twenty-four components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty are `prototype`, and the two briefs not built yet are `proposed`. None is `stable`.
+**Built:** twenty-five components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty-one are `prototype`, and the two briefs not built yet are `proposed`. None is `stable`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -34,6 +34,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Dial](dial.md)                     | `pb-dial`           | prototype (option chosen) |
 | [Bid picker](bid-picker.md)         | `pb-bid-picker`     | prototype (option chosen) |
 | [Freshness](freshness.md)           | `pb-freshness`      | prototype (option chosen) |
+| [Ball](ball.md)                     | `pb-ball`           | prototype (option chosen) |
 
 A brief's status changes when its own brief changes. Some `prototype` pieces already run in an app; the table below says where, from each app's own code. It does not change their status.
 

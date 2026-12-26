@@ -100,6 +100,10 @@
       "types": "./dist/freshness/index.d.ts",
       "default": "./dist/freshness/index.js"
     },
+    "./ball": {
+      "types": "./dist/ball/index.d.ts",
+      "default": "./dist/ball/index.js"
+    },
     "./grid": {
       "types": "./dist/grid/index.d.ts",
       "default": "./dist/grid/index.js"
