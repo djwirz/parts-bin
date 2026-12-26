@@ -1,5 +1,17 @@
 # @djwirzz/components
 
+## 0.13.0
+
+### Minor Changes
+
+- 4642789: Add `pb-chip` and `pb-chip-strip` (prototype): a thumb-sized button chip with `filled`, `circled` (dashed outline; its accessible name ends ", circled") and `add` looks, 48 px target, ellipsis for long text; and a labelled group that scrolls along in landscape, wraps and scrolls inside itself upright, shows `empty-text`, and keeps a trailing `add` slot. A tap is a plain `click`; the pieces know nothing of games. Exports the pure `chipName`, `lookOf`, `wrapOf` and `showsEmpty`.
+- 5c3996f: Widen the `@djwirzz/tokens` peer range to `^0.5.0`, for the `felt-night` theme. `pb-button` primary now reads `--pb-color-action` and `-action-text` when a theme defines them, and the accent pair when it does not, so no existing theme changes.
+
+### Patch Changes
+
+- Updated dependencies [5c3996f]
+  - @djwirzz/tokens@0.5.0
+
 ## 0.12.0
 
 ### Minor Changes
