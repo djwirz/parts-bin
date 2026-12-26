@@ -48,6 +48,7 @@ export class PbSheet extends LitElement {
     placement: { type: String, reflect: true },
     headingLevel: { type: Number, attribute: 'heading-level' },
     closeLabel: { type: String, attribute: 'close-label' },
+    hideClose: { type: Boolean, attribute: 'hide-close' },
     _hasFooter: { state: true },
     _scrolls: { state: true },
   };
@@ -55,12 +56,18 @@ export class PbSheet extends LitElement {
   declare open: boolean;
   /** The dialog's name, shown as its title. */
   declare label: string;
-  /** `bottom`, `side`, or `auto` (the default): a bottom sheet on a phone, a side panel on a wide screen. */
+  /**
+   * `auto` (the default): a bottom sheet on a phone, a side panel on a wide screen. Or force one:
+   * `bottom`, `side`, `center` (a centred panel), `top` (docked to the top, clear of the keyboard)
+   * or `orientation` (the bottom sheet upright, a centred panel on its side).
+   */
   declare placement: string;
   /** The level of the title as a heading, for the app to set. */
   declare headingLevel: number;
   /** The close button's name. */
   declare closeLabel: string;
+  /** Leaves out the header's close button, for a sheet whose body has its own way back. */
+  declare hideClose: boolean;
   declare _hasFooter: boolean;
   declare _scrolls: boolean;
 
@@ -76,6 +83,7 @@ export class PbSheet extends LitElement {
     this.placement = 'auto';
     this.headingLevel = 2;
     this.closeLabel = 'Close';
+    this.hideClose = false;
     this._hasFooter = false;
     this._scrolls = false;
   }
@@ -125,7 +133,15 @@ export class PbSheet extends LitElement {
       border-right: 0;
     }
     @media (min-width: 640px) {
-      :host(:not([placement='bottom'])) dialog {
+      :host(
+          :not(
+            [placement='bottom'],
+            [placement='center'],
+            [placement='top'],
+            [placement='orientation']
+          )
+        )
+        dialog {
         inset: 0 0 0 auto;
         width: min(26rem, 100%);
         max-height: none;
@@ -134,12 +150,76 @@ export class PbSheet extends LitElement {
         border-bottom: 1px solid var(--pb-color-line);
         border-right: 0;
       }
-      :host(:not([placement='bottom'])) .grab {
+      :host(
+          :not(
+            [placement='bottom'],
+            [placement='center'],
+            [placement='top'],
+            [placement='orientation']
+          )
+        )
+        .grab {
         display: none;
       }
     }
     :host([placement='side']) .grab {
       display: none;
+    }
+    /* Centred: a panel in the middle at every width. */
+    :host([placement='center']) dialog {
+      inset: 0;
+      margin: auto;
+      width: min(35rem, 94vw);
+      height: fit-content;
+      max-height: min(92dvh, 40rem);
+      border-radius: var(--pb-radius-md);
+      border-bottom: 1px solid var(--pb-color-line);
+    }
+    :host([placement='center']) .grab {
+      display: none;
+    }
+    /* Top: docked to the top edge, short enough to stay clear of an on-screen keyboard. Upright, it
+       is the full width; on its side, a centred panel just below the top edge. */
+    :host([placement='top']) dialog {
+      inset: 0 0 auto 0;
+      width: 100%;
+      max-height: 50dvh;
+      border-radius: 0 0 var(--pb-radius-md) var(--pb-radius-md);
+      border-top: 0;
+      padding-top: env(safe-area-inset-top);
+    }
+    :host([placement='top']) .grab {
+      display: none;
+    }
+    @media (orientation: landscape) {
+      :host([placement='top']) dialog {
+        inset: var(--pb-space-3) 0 auto 0;
+        margin: 0 auto;
+        width: min(35rem, 94vw);
+        max-height: calc(50dvh - var(--pb-space-3));
+        border-radius: var(--pb-radius-md);
+        border-top: 1px solid var(--pb-color-line);
+        padding-top: 0;
+      }
+      /* Orientation: the bottom sheet upright (the base rules), the centred panel on its side. */
+      :host([placement='orientation']) dialog {
+        inset: 0;
+        margin: auto;
+        width: min(35rem, 94vw);
+        height: fit-content;
+        max-height: min(92dvh, 40rem);
+        border-radius: var(--pb-radius-md);
+        border-bottom: 1px solid var(--pb-color-line);
+      }
+      :host([placement='orientation']) .grab {
+        display: none;
+      }
+    }
+    :host(:is([placement='center'], [placement='top'])) footer:not(.empty) {
+      padding-bottom: var(--pb-space-3);
+    }
+    :host(:is([placement='center'], [placement='top'])) .body:last-child {
+      padding-bottom: var(--pb-space-4);
     }
     .grab {
       flex: none;
@@ -216,12 +296,43 @@ export class PbSheet extends LitElement {
         animation: slide-up 0.18s ease-out;
       }
       @media (min-width: 640px) {
-        :host(:not([placement='bottom'])) dialog[open] {
+        :host(
+            :not(
+              [placement='bottom'],
+              [placement='center'],
+              [placement='top'],
+              [placement='orientation']
+            )
+          )
+          dialog[open] {
           animation-name: slide-in;
         }
       }
       :host([placement='side']) dialog[open] {
         animation-name: slide-in;
+      }
+      :host([placement='center']) dialog[open] {
+        animation-name: fade-in;
+      }
+      :host([placement='top']) dialog[open] {
+        animation-name: slide-down;
+      }
+      @media (orientation: landscape) {
+        :host([placement='orientation']) dialog[open] {
+          animation-name: fade-in;
+        }
+      }
+    }
+    @keyframes slide-down {
+      from {
+        transform: translateY(-24px);
+        opacity: 0;
+      }
+    }
+    @keyframes fade-in {
+      from {
+        transform: scale(0.97);
+        opacity: 0;
       }
     }
     @keyframes slide-up {
@@ -261,24 +372,28 @@ export class PbSheet extends LitElement {
         <div class="title" id="title" role="heading" aria-level=${this.headingLevel} tabindex="-1">
           ${this.label}
         </div>
-        <button
-          class="close"
-          type="button"
-          aria-label=${this.closeLabel}
-          @click=${() => {
-            this.#requestClose('button');
-          }}
-        >
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path
-              d="M3 3l10 10M13 3 3 13"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
+        ${
+          this.hideClose
+            ? nothing
+            : html`<button
+                class="close"
+                type="button"
+                aria-label=${this.closeLabel}
+                @click=${() => {
+                  this.#requestClose('button');
+                }}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M3 3l10 10M13 3 3 13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>`
+        }
       </header>
       <div class="body" tabindex=${this._scrolls ? '0' : nothing}>
         <slot @slotchange=${this.#measure}></slot>

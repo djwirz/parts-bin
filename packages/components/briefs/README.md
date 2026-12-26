@@ -6,7 +6,7 @@ Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopt
 
 Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
 
-**Built:** twenty-five components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty-one are `prototype`, and the two briefs not built yet are `proposed`. None is `stable`.
+**Built:** twenty-four components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty are `prototype`, and the two briefs not built yet are `proposed`. None is `stable`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -107,6 +107,21 @@ Build order: freshness, then bid history, then panel. Freshness first because th
 
 ### Not briefed, on purpose
 
-- **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it.
+- **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it. A chip for rack-clock is briefed in [chip.md](chip.md).
 - **Toast** (a visible notice that fades), **stage** (a design size scaled to the screen) and the **reveal-gate and pause hooks:** named in the research, not asked for yet.
 - **Table client and runtime:** not components; later steps.
+
+## Chips for rack-clock
+
+Briefed on 2026-12-26 for rack-clock's slice 9, from its queue strip and recent-initials chips. One brief holds two components, built together in `src/chip/`. Dan picked look A (today's look) on a design canvas the same day, and both are built as prototypes.
+
+| Component                   | Tag                         | Consumed by | Status   |
+| --------------------------- | --------------------------- | ----------- | -------- |
+| [Chip and strip](chip.md)   | `pb-chip`, `pb-chip-strip`  | rack-clock  | prototype (option chosen) |
+
+## Pieces for rack-clock
+
+| Component | Tag | Consumed by | Status |
+| --- | --- | --- | --- |
+| [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock | prototype (option chosen) |
+| [Choice group](choice-group.md) | `pb-choice-group` | rack-clock | prototype (option chosen) |
