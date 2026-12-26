@@ -37,13 +37,14 @@ export class PbBall extends LitElement {
   static override styles = css`
     :host {
       --_solid: var(--pb-color-ball-solid, var(--pb-color-ok));
-      --_shade: var(--pb-color-ball-solid-shade, color-mix(in srgb, var(--pb-color-ok) 60%, #000));
+      --_lit: color-mix(in srgb, var(--_solid) 78%, #fff);
+      --_shade: color-mix(in srgb, var(--_solid) 70%, #000);
       --_stripe: var(--pb-color-ball-stripe, var(--pb-color-ok));
       --_plain: var(
         --pb-color-ball-plain,
         color-mix(in srgb, var(--pb-color-text) 14%, var(--pb-color-surface))
       );
-      --_plain-line: var(--pb-color-ball-plain-line, var(--pb-color-muted));
+      --_edge: var(--pb-color-ball-edge, var(--pb-color-muted));
       --_patch: var(--pb-color-ball-patch, var(--pb-color-card-surface));
       --_ink: var(--pb-color-ball-ink, var(--pb-color-card-ink));
       position: relative;
@@ -58,7 +59,7 @@ export class PbBall extends LitElement {
       height: 100%;
     }
     .lit {
-      stop-color: var(--_solid);
+      stop-color: var(--_lit);
     }
     .dark {
       stop-color: var(--_shade);
@@ -68,7 +69,7 @@ export class PbBall extends LitElement {
       fill: var(--_patch);
     }
     .ground {
-      stroke: var(--_plain-line);
+      stroke: var(--_edge);
       stroke-width: 2;
     }
     .band {
@@ -76,7 +77,7 @@ export class PbBall extends LitElement {
     }
     .plain {
       fill: var(--_plain);
-      stroke: var(--_plain-line);
+      stroke: var(--_edge);
       stroke-width: 2;
     }
     text {

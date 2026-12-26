@@ -40,19 +40,18 @@ None. It is not interactive and takes no focus. An app that makes a ball a butto
 There is no motion, so nothing for `prefers-reduced-motion` to switch off.
 
 ## Colours
-All from tokens, none free. New tokens the felt-night theme is asked for (names only; this brief does not edit `@djwirzz/tokens`):
+All from tokens, none free. Tokens, as the felt-night theme defines them (this brief does not edit `@djwirzz/tokens`):
 
 | Token | Used for |
 | --- | --- |
-| `color.ball.solid` | the lit end of the solid's shading |
-| `color.ball.solid-shade` | the dark end of the solid's shading |
+| `color.ball.solid` | the solid; its shading is this colour mixed toward white and toward black |
 | `color.ball.stripe` | the stripe band |
 | `color.ball.plain` | the plain disc |
-| `color.ball.plain-line` | the plain disc's outline |
+| `color.ball.edge` | the plain disc's outline |
 | `color.ball.patch` | the patch (and the stripe's white ground) |
 | `color.ball.ink` | the name |
 
-Until they exist, each falls back to a token every theme has: `ok` for the solid's lit end and the stripe band (the dark end is `ok` mixed 40% toward black), `text` mixed 14% into `surface` for the plain disc with `muted` as its outline, and the card tokens `card-surface` and `card-ink` for the patch and its ink. The holdfast and crapless themes draw a usable ball with no new token.
+Where a theme has not set them, each falls back to a token every theme has: `ok` for the solid and the stripe band, `text` mixed 14% into `surface` for the plain disc with `muted` as its outline (the theme's token is `edge`), and the card tokens `card-surface` and `card-ink` for the patch and its ink. The holdfast and crapless themes draw a usable ball with no new token.
 
 ## Won't do
 - Draw the shot-clock ring, a track, a low colour or a red glow, or take `ring` or `alarm` properties. The ring is `pb-dial`'s job, laid over the ball in the `ring` slot; whether the dial can do it is a separate spike.
@@ -78,4 +77,4 @@ Built as A. Choices made in the build:
 - rack-clock's text rule is not steady: three characters get size 22, four get 29 and five get 23 (`70 / (n * 0.6)` with no cap). Here the size is 28 up to two characters, at most 22 from three, and it never grows with the name. A four-character name is drawn smaller than in rack-clock; adoption should expect that.
 - The patch is 56 wide up to two characters, then 64, 72 and 88 from five on (rack-clock's grows by a formula that is not steady either, and reaches 92). Past twelve characters the text is squeezed to the patch.
 - Graphemes are counted with `Intl.Segmenter` by `graphemeCount`; where it is missing, by code points.
-- Not confirmed: a real screen reader's reading of the image label; the felt-night theme's `color.ball.*` tokens, which are not in `@djwirzz/tokens` yet; `pb-dial` laid over the ball (the ring spike), which the `ring` slot only makes room for. `pb-dial` draws its ring at radius 38 of its box, not at the edge, so laid straight over a ball it would sit on the patch: the spike has to decide how the two line up (a size or inset on the dial, or a ring of its own).
+- Not confirmed: a real screen reader's reading of the image label; the ball drawn in the felt-night theme, whose `color.ball.*` tokens landed after this was built; `pb-dial` laid over the ball (the ring spike), which the `ring` slot only makes room for. `pb-dial` draws its ring at radius 38 of its box, not at the edge, so laid straight over a ball it would sit on the patch: the spike has to decide how the two line up (a size or inset on the dial, or a ring of its own).
