@@ -58,60 +58,13 @@ Light and dark follow the system setting; set `data-theme="light"` or `"dark"` o
 
 React 19 sets properties on custom elements and listens for their events, so the elements work as they are. Two things need a note.
 
-**Types.** The sources declare only `HTMLElementTagNameMap`, which does not make `<pb-switch />` type-check in TSX. Copy this into your app as `parts.d.ts` and keep only the elements you use (Crapless does the same). Props are properties, except `confirm-label` and `cancel-label`, which are attributes:
+**Types.** The package ships JSX types for every `pb-*` element, in [`src/react.ts`](https://github.com/djwirz/parts-bin/blob/main/packages/components/src/react.ts). Load them once, in any `.ts`, `.tsx` or `.d.ts` file your app type-checks:
 
 ```ts
-import 'react';
-
-type Part<Props> = import('react').DetailedHTMLProps<
-  import('react').HTMLAttributes<HTMLElement>,
-  HTMLElement
-> &
-  Props;
-
-declare module 'react' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'pb-button': Part<{
-        type?: 'button' | 'submit' | 'reset';
-        variant?: 'primary' | 'secondary' | 'quiet';
-        disabled?: boolean;
-        loading?: boolean;
-        name?: string;
-        value?: string;
-      }>;
-      'pb-confirm-button': Part<{
-        variant?: 'primary' | 'secondary' | 'quiet';
-        disabled?: boolean;
-        loading?: boolean;
-        'confirm-label'?: string;
-        'cancel-label'?: string;
-        timeout?: number;
-      }>;
-      'pb-checkbox': Part<{
-        checked?: boolean;
-        disabled?: boolean;
-        name?: string;
-        value?: string;
-      }>;
-      'pb-choice-group': Part<{
-        value?: string;
-        disabled?: boolean;
-        name?: string;
-      }>;
-      'pb-choice': Part<{ value?: string; disabled?: boolean }>;
-      'pb-switch': Part<{
-        checked?: boolean;
-        pending?: boolean;
-        disabled?: boolean;
-        name?: string;
-        value?: string;
-      }>;
-      'pb-sheet': Part<{ open?: boolean; label?: string; placement?: 'auto' | 'bottom' | 'side' }>;
-    }
-  }
-}
+import type {} from '@djwirzz/components/react';
 ```
+
+They are types only: the line leaves nothing in the build and registers no element, so still import the elements as above. They need React 19's types (`@types/react`, an optional peer). Props are properties (`headingLevel`, `emptyText`), except `confirm-label` and `cancel-label`, which are attributes. If you copied the old `parts.d.ts` snippet from this README, delete it, so the two declarations of an element do not clash.
 
 **Events.** Both ways below were tried with React 19.3.1 in Chromium and work:
 

@@ -42,7 +42,41 @@ describe('the + and − buttons', () => {
   it('take a bet down when what is left would be too small', () => {
     expect(lower(spot({ amount: 30, removable: true }), 5)).toBe(24);
     expect(lower(spot({ amount: 6, removable: true }), 1)).toBe(0);
-    expect(lower(spot({ amount: 30 }), 5)).toBeNull();
+  });
+});
+
+// Added when a non-removable amount learned to go down (the shot clock: 30 s to 5 min).
+describe('an amount that is not removable', () => {
+  const clock = spot({ step: 15, low: 30, high: 300, amount: 60 });
+
+  it('goes down to the minimum and stops there, never to 0', () => {
+    expect(lower(clock, 15)).toBe(45);
+    expect(lower({ ...clock, amount: 45 }, 15)).toBe(30);
+    expect(lower({ ...clock, amount: 30 }, 15)).toBeNull();
+  });
+
+  it('holds a big chip at the minimum', () => {
+    expect(lower(clock, 100)).toBe(30);
+    expect(lower(spot({ amount: 30 }), 5)).toBe(24);
+  });
+
+  it('answers null when changes are closed or it already sits below the minimum', () => {
+    expect(lower({ ...clock, low: null, high: null }, 15)).toBeNull();
+    expect(lower({ ...clock, amount: 0 }, 15)).toBeNull();
+  });
+
+  it('still raises to the maximum and stops', () => {
+    expect(raise({ ...clock, amount: 285 }, 15)).toBe(300);
+    expect(raise({ ...clock, amount: 300 }, 15)).toBeNull();
+  });
+});
+
+describe('an amount that is removable (unchanged)', () => {
+  it('goes to 0 below the minimum', () => {
+    const clock = spot({ step: 15, low: 30, high: 300, removable: true });
+    expect(lower({ ...clock, amount: 30 }, 15)).toBe(0);
+    expect(lower({ ...clock, amount: 60 }, 15)).toBe(45);
+    expect(lower({ ...clock, amount: 0 }, 15)).toBe(0);
   });
 });
 

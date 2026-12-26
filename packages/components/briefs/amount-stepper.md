@@ -19,7 +19,7 @@ Crapless (the chips on the felt are SVG and stay; the stepper is for the HTML si
 - Properties: `value`, `step`, `min`, `max`, `removable`, `chips` (a list of increments the app offers, for example 1, 5, 25), `label`, `disabled`.
 - Rules, from `amounts.ts` and kept as exported pure functions in the package (`raise`, `lower`), with the same tests:
   - raising by a chip rounds up to the next step, then is clamped between `min` and `max`; it returns nothing if that is not above the current value;
-  - lowering rounds down to a step; below `min` it goes to 0 only when `removable`, otherwise nothing.
+  - lowering rounds down to a step; below `min` it goes to 0 when `removable`; when not, it stops at `min` (see the amendment below).
 - Buttons for minus and plus, one per chip when `chips` is set. A button that would do nothing is disabled, with the reason as its description ("At the limit of 500").
 - Fires `change` with `{ value, delta }` on a user action. The value shown is the app's: a refusal by the server leaves it where it was.
 - The value is formatted by the app (`display`), not by the element.
@@ -64,3 +64,9 @@ Built as A. Choices made in the build:
 - `pending` is the app waiting for the server: every button is blocked with the reason "Waiting for the table", and the group is `aria-busy`.
 - `removable` is read as Crapless reads it: when false, nothing can be lowered at all, not only below the minimum.
 - Not confirmed: Crapless's HTML bet controls (no consumer exists yet; the felt stays SVG); Holdfast's bid form; a real screen reader's reading of the spinbutton inside a group; the crapless theme.
+
+## Amendment, 2026-12-26: a non-removable amount lowers to `min`
+Found by rack-clock's menu adoption: a shot clock from 30 s to 5 min in 15 s steps, never 0. This replaces the build choice above that `removable` false means nothing can be lowered (as Crapless reads it); no app used that reading yet.
+- `removable` false: lowering rounds down to a step and stops at `min` (a big chip is held at `min`), never 0. The minus is `aria-disabled` at `min` with "At the limit of {min}"; the plus is blocked at `max`. `removable` true is unchanged. Closed changes (no `min` or `max`) still lower nothing.
+- New `display-min` and `display-max`, formatted by the app like `display`, used only in the hint ("Between 30 s and 5 min") and the limit reasons. Unset, the raw numbers show as before.
+- Look: no change by design. Not removable amounts above `min` now show enabled minus buttons (a state, not a style), so the `WithChips` baselines change.
