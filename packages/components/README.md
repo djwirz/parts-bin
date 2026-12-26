@@ -1,6 +1,6 @@
 # @djwirzz/components
 
-Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-one components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the grid, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
+Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-four components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the freshness wrapper, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
 
 ## Use
 
@@ -25,7 +25,7 @@ import '@djwirzz/components/field';
 import '@djwirzz/components/confirm-button';
 import '@djwirzz/components/switch';
 import '@djwirzz/components/sheet';
-// also: choice-group, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial
+// also: choice-group, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness
 ```
 
 Light and dark follow the system setting; set `data-theme="light"` or `"dark"` on the root element to choose.
@@ -52,7 +52,7 @@ Light and dark follow the system setting; set `data-theme="light"` or `"dark"` o
 - **Confirm button:** a button that needs a second press, with no dialog. Fires `pb-arm`, then `pb-confirm`; blur, Escape, a time-out or becoming disabled fire `pb-disarm` with a `reason`. Escape on an armed button only disarms it, so it is safe inside a sheet.
 - **Switch:** an on/off setting, form-associated, with a `pending` state for while the app waits for an answer. Fires `change` with `detail.checked`.
 - **Sheet:** a panel over the page, a native modal dialog. Set `open`; it fires `pb-open` and `pb-close` (`detail.reason`: `button`, `escape`, `backdrop`, `app`). Call `preventDefault()` on `pb-close` to refuse it.
-- The table-game pieces (join form, invite link, status banner, seat, score row, amount stepper) are described in their briefs. Five more briefs (card, hand, trick, seat ring, score board) are written and not built.
+- The table-game pieces (join form, invite link, status banner, seat, score row, amount stepper) are described in their briefs. The euchre pieces (card, hand, trick, seat ring, score board) and the bid picker are built too; their briefs are in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs).
 
 ## Using it from React
 
@@ -109,13 +109,13 @@ declare module 'react' {
 
 **Events.** Both ways below were tried with React 19.3.1 in Chromium and work:
 
-- *Props.* For events with a hyphen, the prop is `on` plus the exact event name: `<pb-sheet onpb-close={(e: CustomEvent<{ reason: string }>) => …}>`, `onpb-confirm`, `onpb-arm`, `onpb-disarm`. TypeScript accepts any hyphenated attribute, so these need no typings. For `change` (the switch) use `onChange`: React passes its own synthetic event, so the value is on `event.nativeEvent`: `(e.nativeEvent as CustomEvent<{ checked: boolean }>).detail.checked`. `e.detail` is `undefined`.
-- *A ref and `addEventListener`* (what Crapless does, in a small `useEvent` hook) gets the raw `CustomEvent` for every event, `change` included, so it is the more uniform choice.
+- _Props._ For events with a hyphen, the prop is `on` plus the exact event name: `<pb-sheet onpb-close={(e: CustomEvent<{ reason: string }>) => …}>`, `onpb-confirm`, `onpb-arm`, `onpb-disarm`. TypeScript accepts any hyphenated attribute, so these need no typings. For `change` (the switch) use `onChange`: React passes its own synthetic event, so the value is on `event.nativeEvent`: `(e.nativeEvent as CustomEvent<{ checked: boolean }>).detail.checked`. `e.detail` is `undefined`.
+- _A ref and `addEventListener`_ (what Crapless does, in a small `useEvent` hook) gets the raw `CustomEvent` for every event, `change` included, so it is the more uniform choice.
 
 Not tried: `preventDefault()` on `pb-close` through a React prop (the sheet's refuse-the-close contract), server rendering, and React versions before 19.
 
 ## Status
 
-All are `prototype`: built and through the gates, running in apps only as far as the Crapless adoption. Each component's brief (states, keyboard behaviour, accessibility, what it will not do) is in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs). Decisions: ADRs 0009 to 0012 in [docs/adr](https://github.com/djwirz/parts-bin/tree/main/docs/adr).
+Four are `adopted` (state pill, announcer, button, field: they run in holdfast-web) and the rest are `prototype`: built and through the gates. Some prototypes already run in an app (countdown and live price in holdfast-web; confirm button, switch and sheet in Crapless; grid in respiratory-view). None is `stable`. The briefs index lists each status and where it runs. Each component's brief (states, keyboard behaviour, accessibility, what it will not do) is in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs). Decisions: the ADRs in [docs/adr](https://github.com/djwirz/parts-bin/tree/main/docs/adr).
 
 Not checked yet: browser autofill and password managers in the field, and what a screen reader says for the announcer. The workshop and how to run the checks: [docs/workshop.md](https://github.com/djwirz/parts-bin/blob/main/docs/workshop.md).

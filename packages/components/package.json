@@ -1,6 +1,6 @@
 {
   "name": "@djwirzz/components",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Web components (Lit) for Dan's public projects, themed by @djwirzz/tokens.",
   "license": "MIT",
   "type": "module",
@@ -99,6 +99,10 @@
     "./trick": {
       "types": "./dist/trick/index.d.ts",
       "default": "./dist/trick/index.js"
+    },
+    "./freshness": {
+      "types": "./dist/freshness/index.d.ts",
+      "default": "./dist/freshness/index.js"
     },
     "./grid": {
       "types": "./dist/grid/index.d.ts",
