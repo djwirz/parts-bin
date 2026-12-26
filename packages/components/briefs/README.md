@@ -102,4 +102,4 @@ Build order: freshness, then bid history, then panel. Freshness first because th
 
 | Component | Tag | Consumed by | Status |
 | --- | --- | --- | --- |
-| [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock | proposed |
+| [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock | prototype (option chosen) |

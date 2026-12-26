@@ -1,7 +1,7 @@
 ---
 component: checkbox
 tag: pb-checkbox
-status: proposed
+status: prototype
 ---
 
 # Checkbox
@@ -48,4 +48,13 @@ No.
 Unticked, ticked, disabled, long label, keyboard, in a form (submits only when ticked, resets), refused by the app, a disabled fieldset.
 
 ## Explored
-Not yet. A design canvas with three looks comes first: rack-clock's own (a large accent-filled box with a tick), a bordered row card, and a plain square.
+Explored 2026-12-26 on a design canvas, in the holdfast light, holdfast dark and crapless tokens and rack-clock's own palette. Dan took the recommended option.
+
+**Chosen: A, rack-clock's own look.** A 26 px box with a 2 px outline and a tick, filled with the accent colour when ticked, in a row 44 px high at least with the label beside it. Disabled is dashed and muted, as the button's and switch's are; forced-colours mode keeps the outline and fills with the system highlight.
+
+Not chosen: **B, a bordered row card with a round tick box** (the whole row shows the answer, but it takes more width and looks like a radio); **C, a plain outline square** (quietest, but the ticked state is a heavier outline and a tick only).
+
+Built as A. Choices made in the build:
+- The label is the default slot; the button is named by it (`aria-labelledby`).
+- The box is `aria-hidden`; `aria-checked` carries the state.
+- Not confirmed: a real screen reader's reading, and the forced-colours drawing (written to the spec, not looked at in a forced-colours browser).
