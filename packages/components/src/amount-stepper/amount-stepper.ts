@@ -50,6 +50,8 @@ export class PbAmountStepper extends LitElement {
     disabled: { type: Boolean, reflect: true },
     pending: { type: Boolean, reflect: true },
     display: { type: String },
+    displayMin: { type: String, attribute: 'display-min' },
+    displayMax: { type: String, attribute: 'display-max' },
   };
 
   /** What the amount is now. The app owns it. */
@@ -60,7 +62,7 @@ export class PbAmountStepper extends LitElement {
   declare min: number | null;
   /** The most it may be. None means changes are closed. */
   declare max: number | null;
-  /** Whether it may be taken down to 0. */
+  /** Whether it may be taken down to 0. When not, it lowers to `min` and stops there. */
   declare removable: boolean;
   /** The increments offered besides the step, for example [1, 5, 25]. */
   declare chips: number[];
@@ -70,6 +72,10 @@ export class PbAmountStepper extends LitElement {
   declare pending: boolean;
   /** The amount as the app formats it ("$24"). Used for what is shown and said. */
   declare display: string;
+  /** `min` as the app formats it ("30 s"). Used in the hint and the limit reasons; none shows `min`. */
+  declare displayMin: string;
+  /** `max` as the app formats it ("5 min"). Used the same way. */
+  declare displayMax: string;
 
   readonly #speaker = new Speaker(this);
   #drawn = false;
@@ -86,6 +92,8 @@ export class PbAmountStepper extends LitElement {
     this.disabled = false;
     this.pending = false;
     this.display = '';
+    this.displayMin = '';
+    this.displayMax = '';
   }
 
   static override styles = css`
@@ -203,10 +211,21 @@ export class PbAmountStepper extends LitElement {
     if (this.pending) return 'Waiting for the table';
     if (direction === 1) {
       if (this.min === null || this.max === null) return 'Not available now';
-      return `At the limit of ${String(this.max)}`;
+      return `At the limit of ${this.#shown(this.displayMax, this.max)}`;
     }
-    if (!this.removable) return 'This amount cannot be lowered';
-    return this.value <= 0 ? 'Nothing to take down' : 'Cannot go lower';
+    if (this.value <= 0) return 'Nothing to take down';
+    if (!this.removable) {
+      if (this.min === null || this.max === null) return 'Not available now';
+      return this.value <= this.min
+        ? `At the limit of ${this.#shown(this.displayMin, this.min)}`
+        : 'Cannot go lower';
+    }
+    return 'Cannot go lower';
+  }
+
+  /** A limit as the app formats it, or as a plain number. */
+  #shown(formatted: string, raw: number): string {
+    return formatted.trim() === '' ? String(raw) : formatted.trim();
   }
 
   protected override willUpdate(changed: Map<PropertyKey, unknown>): void {
@@ -231,7 +250,7 @@ export class PbAmountStepper extends LitElement {
     const hint = this.pending
       ? 'Waiting for the table\u2026'
       : this.min !== null && this.max !== null
-        ? `Between ${String(this.min)} and ${String(this.max)}`
+        ? `Between ${this.#shown(this.displayMin, this.min)} and ${this.#shown(this.displayMax, this.max)}`
         : '';
     return html`<div
         class="stepper"
