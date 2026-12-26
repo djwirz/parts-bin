@@ -1,0 +1,13 @@
+{
+  "$description": "rack-clock's own variable names (src/ui/styles.ts), kept so its stylesheet needs no edit while components move over one at a time.",
+  "--bg": "color.bg",
+  "--panel": "color.surface",
+  "--line": "color.line",
+  "--text": "color.text",
+  "--dim": "color.muted",
+  "--green-900": "color.green.900",
+  "--green-800": "color.green.800",
+  "--green-700": "color.green.700",
+  "--green-500": "color.green.500",
+  "--green-300": "color.green.300"
+}
