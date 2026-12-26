@@ -97,3 +97,9 @@ Build order: freshness, then bid history, then panel. Freshness first because th
 - **Chip, die, puck:** drawn inside Crapless's SVG felt, where custom elements do not render. A Lit chip for HTML use (Holdfast's bid-increment chips) would be a second drawing, not a move; it can have a brief if Holdfast needs it.
 - **Toast** (a visible notice that fades), **stage** (a design size scaled to the screen) and the **reveal-gate and pause hooks:** named in the research, not asked for yet.
 - **Table client and runtime:** not components; later steps.
+
+## Pieces for rack-clock
+
+| Component | Tag | Consumed by | Status |
+| --- | --- | --- | --- |
+| [Choice group](choice-group.md) | `pb-choice-group` | rack-clock | proposed |
