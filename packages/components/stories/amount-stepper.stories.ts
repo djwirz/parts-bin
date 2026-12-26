@@ -92,7 +92,7 @@ export const AtTheMinimum: Story = {
   args: { value: 6, removable: false },
   play: async ({ canvasElement }) => {
     await expect(button(canvasElement, 'Lower by 6').getAttribute('aria-disabled')).toBe('true');
-    await expect(reason(canvasElement, 'Lower by 6')).toBe('This amount cannot be lowered');
+    await expect(reason(canvasElement, 'Lower by 6')).toBe('At the limit of 6');
   },
 };
 export const AtTheMaximum: Story = {
@@ -136,8 +136,8 @@ export const WithChips: Story = {
   play: async ({ canvasElement }) => {
     await expect(button(canvasElement, 'Raise by 25')).toBeTruthy();
     await expect(button(canvasElement, 'Lower by 5')).toBeTruthy();
-    // 24 − 25 would go under the minimum: the chip is blocked, and says why.
-    await expect(reason(canvasElement, 'Lower by 25')).toBe('This amount cannot be lowered');
+    // 24 − 25 would go under the minimum: a not removable amount stops at 1, not 0.
+    await expect(button(canvasElement, 'Lower by 25').getAttribute('aria-disabled')).toBe('false');
   },
 };
 export const WithChipsRemovable: Story = {
@@ -161,6 +161,18 @@ export const AppFormattedValue: Story = {
     await expect(number(canvasElement).getAttribute('aria-valuetext')).toBe('$24');
   },
 };
+
+const shotClock = (value: number, text: string) =>
+  html`<pb-amount-stepper
+    label="Shot clock"
+    display=${text}
+    display-min="30 s"
+    display-max="5 min"
+    .value=${value}
+    .step=${15}
+    .min=${30}
+    .max=${300}
+  ></pb-amount-stepper>`;
 
 // Behaviour stories drive the stepper, so they have no stable picture to compare.
 
@@ -302,5 +314,60 @@ export const ANewTotalIsSpokenWithoutAnAnnouncer: Story = {
     await waitFor(() =>
       expect(root(canvasElement).querySelector('.spoken')?.textContent.trim()).toBe('Bet on 6, 30'),
     );
+  },
+};
+
+/** Not removable: lowers to the minimum and stops; never 0. The limits read as the app formats them. */
+export const NotRemovableLowersToTheMinimumAndStops: Story = {
+  tags: ['no-visual'],
+  render: () => shotClock(45, '45 s'),
+  play: async ({ canvasElement }) => {
+    const seen = listen(canvasElement);
+    await userEvent.click(button(canvasElement, 'Lower by 15'));
+    await expect(seen).toHaveBeenLastCalledWith({ value: 30, delta: -15 });
+    stepper(canvasElement).value = 30;
+    stepper(canvasElement).display = '30 s';
+    await waitFor(() => expect(number(canvasElement).textContent.trim()).toBe('30 s'));
+    const calls = seen.mock.calls.length;
+    await expect(button(canvasElement, 'Lower by 15').getAttribute('aria-disabled')).toBe('true');
+    await expect(reason(canvasElement, 'Lower by 15')).toBe('At the limit of 30 s');
+    await expect(root(canvasElement).querySelector('.hint')?.textContent).toBe(
+      'Between 30 s and 5 min',
+    );
+    await userEvent.click(button(canvasElement, 'Lower by 15'));
+    number(canvasElement).focus();
+    await userEvent.keyboard('{ArrowDown}{PageDown}');
+    await expect(seen.mock.calls.length).toBe(calls);
+    await expect(button(canvasElement, 'Raise by 15').getAttribute('aria-disabled')).toBe('false');
+  },
+};
+
+export const RaisesToTheMaximumAndStops: Story = {
+  tags: ['no-visual'],
+  render: () => shotClock(285, '4 min 45 s'),
+  play: async ({ canvasElement }) => {
+    const seen = listen(canvasElement);
+    await userEvent.click(button(canvasElement, 'Raise by 15'));
+    await expect(seen).toHaveBeenLastCalledWith({ value: 300, delta: 15 });
+    stepper(canvasElement).value = 300;
+    stepper(canvasElement).display = '5 min';
+    await waitFor(() =>
+      expect(button(canvasElement, 'Raise by 15').getAttribute('aria-disabled')).toBe('true'),
+    );
+    await expect(reason(canvasElement, 'Raise by 15')).toBe('At the limit of 5 min');
+    const calls = seen.mock.calls.length;
+    await userEvent.click(button(canvasElement, 'Raise by 15'));
+    await expect(seen.mock.calls.length).toBe(calls);
+    await expect(button(canvasElement, 'Lower by 15').getAttribute('aria-disabled')).toBe('false');
+  },
+};
+
+export const RemovableStillGoesToZero: Story = {
+  tags: ['no-visual'],
+  args: { value: 6, removable: true },
+  play: async ({ canvasElement }) => {
+    const seen = listen(canvasElement);
+    await userEvent.click(button(canvasElement, 'Lower by 6'));
+    await expect(seen).toHaveBeenLastCalledWith({ value: 0, delta: -6 });
   },
 };
