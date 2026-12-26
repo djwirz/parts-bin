@@ -81,6 +81,41 @@ export const WithLeadingIcon: Story = {
     >`,
 };
 
+const menuIcon = html`<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+  <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" fill="none" />
+</svg>`;
+
+/** The sizes rack-clock uses: 44 (default), 48 (large), then 56 and 72 through the two hooks. */
+export const Sizes: Story = {
+  render: () =>
+    html`<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+      <pb-button>Start</pb-button>
+      <pb-button size="large">Start</pb-button>
+      <pb-button
+        size="large"
+        style="--pb-button-min-height:56px;--pb-button-font-size:18px;--pb-button-padding-x:28px"
+        >Won the rack</pb-button
+      >
+      <pb-button
+        variant="secondary"
+        size="large"
+        style="--pb-button-min-height:72px;--pb-button-font-size:24px;--pb-button-padding-x:32px"
+        >Jordan</pb-button
+      >
+    </div>`,
+};
+
+/** The Menu button: an icon, no text, named by `label`. */
+export const IconOnly: Story = {
+  render: () =>
+    html`<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+      <pb-button variant="quiet" label="Menu">${menuIcon}</pb-button>
+      <pb-button variant="quiet" size="large" label="Menu">${menuIcon}</pb-button>
+      <pb-button size="large" label="Menu">${menuIcon}</pb-button>
+      <pb-button variant="secondary" size="large" label="Menu">${menuIcon}</pb-button>
+    </div>`,
+};
+
 /** Every variant and state together, to compare them as a set. */
 export const AllVariants: Story = {
   render: () =>
@@ -210,5 +245,69 @@ export const TargetIsAtLeast44Pixels: Story = {
     const box = button(canvasElement).getBoundingClientRect();
     await expect(box.height).toBeGreaterThanOrEqual(44);
     await expect(box.width).toBeGreaterThanOrEqual(44);
+  },
+};
+
+const heightOf = (el: HTMLElement): number => el.getBoundingClientRect().height;
+
+export const LargeIsFortyEightPixels: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-button size="large">Start</pb-button><pb-button>Start</pb-button>`,
+  play: async ({ canvasElement }) => {
+    const [large, normal] = Array.from(canvasElement.querySelectorAll('pb-button'));
+    if (!large || !normal) throw new Error('missing buttons');
+    await expect(Math.round(heightOf(large))).toBe(48);
+    await expect(Math.round(heightOf(normal))).toBe(44);
+  },
+};
+
+export const HeightHooksNeverGoBelow44: Story = {
+  tags: ['no-visual'],
+  render: () =>
+    html`<pb-button style="--pb-button-min-height:20px">Tiny</pb-button>
+      <pb-button size="large" style="--pb-button-min-height:72px">Tall</pb-button>`,
+  play: async ({ canvasElement }) => {
+    const [small, tall] = Array.from(canvasElement.querySelectorAll('pb-button'));
+    if (!small || !tall) throw new Error('missing buttons');
+    await expect(Math.round(heightOf(small))).toBe(44);
+    await expect(Math.round(heightOf(tall))).toBe(72);
+  },
+};
+
+export const IconOnlyIsNamedAndSquare: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-button size="large" label="Menu">${menuIcon}</pb-button>`,
+  play: async ({ canvasElement }) => {
+    const host = button(canvasElement);
+    await host.updateComplete;
+    // The name is on the inner button, where a screen reader finds it (a host aria-label is not).
+    await expect(inner(canvasElement).getAttribute('aria-label')).toBe('Menu');
+    const box = host.getBoundingClientRect();
+    await expect(Math.round(box.width)).toBe(48);
+    await expect(Math.round(box.height)).toBe(48);
+  },
+};
+
+export const IconOnlyWithoutALabelWarns: Story = {
+  tags: ['no-visual'],
+  render: () => html`<div></div>`,
+  play: async ({ canvasElement }) => {
+    const warn = console.warn;
+    const seen = fn();
+    console.warn = seen;
+    try {
+      const el = document.createElement('pb-button');
+      el.innerHTML = '<svg viewBox="0 0 4 4" width="4" height="4" aria-hidden="true"></svg>';
+      canvasElement.append(el);
+      await el.updateComplete;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      await expect(seen).toHaveBeenCalledTimes(1);
+      // A host aria-label does not reach the inner button, so it is no name.
+      await expect(el.shadowRoot?.querySelector('button')?.hasAttribute('aria-label')).toBe(false);
+    } finally {
+      // Leave nothing unnamed on the page for the accessibility check that follows.
+      canvasElement.querySelector('pb-button')?.remove();
+      console.warn = warn;
+    }
   },
 };
