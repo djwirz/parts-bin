@@ -42,7 +42,7 @@ Pieces an app already takes from parts-bin are not listed. In "nearest", `pb-*` 
 | rack-clock | Share sheet: QR, share, copy (**stopped**, D3) | `pb-invite-link` | No QR (stays local by its spec) | leave local |
 | rack-clock | Segmented choices (break rule, first breaker) | none | [`choice-group.md`](../packages/components/briefs/choice-group.md) | needs brief |
 | rack-clock | "Who won?" tick boxes | none | [`checkbox.md`](../packages/components/briefs/checkbox.md) | needs brief |
-| rack-clock | Queue and sign-up chip strip | none | [`chip-strip.md`](../packages/components/briefs/chip-strip.md) | needs brief |
+| rack-clock | Queue and sign-up chip strip | none | [`chip.md`](../packages/components/briefs/chip.md) | needs brief |
 | rack-clock | Player ball | none | [`ball.md`](../packages/components/briefs/ball.md) | needs brief |
 | rack-clock | Shot-clock ring | `pb-dial` | May not fit; spike first. [`ring.md`](../packages/components/briefs/ring.md) | needs brief |
 | rack-clock | Table layout, game clock, match scores, audio, wake lock | `pb-score-board` (scores) | Its spec keeps these local | leave local |
