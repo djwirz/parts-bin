@@ -12,7 +12,7 @@ Every app (spec §7).
 ## Behaviour
 - Form-associated (`ElementInternals`), so `type="submit"` and `type="reset"` work inside a `<form>`, and `name`/`value` submit as a native button's do.
 - `type`: `button` (default), `submit`, `reset`.
-- `variant`: `primary`, `secondary`, `quiet`. Primary uses `accent` and `accent-text`.
+- `variant`: `primary`, `secondary`, `quiet`. Primary uses `action` and `action-text` where a theme defines them (felt-night, ADR 0015), else `accent` and `accent-text`.
 - `disabled`: not focusable, not clickable, drawn dimmed with a pattern that is not colour alone (for example a dashed outline).
 - `loading`: keeps its width, sets `aria-busy="true"`, ignores activation, and keeps the same label (the app announces progress through the announcer).
 - Slots: the label (text), and an optional leading slot for an icon the app supplies.

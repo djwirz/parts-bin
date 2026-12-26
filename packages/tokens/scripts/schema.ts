@@ -23,6 +23,19 @@ export const REQUIRED_CARD = [
   'color.card.back',
 ] as const;
 
+/** Optional: a theme whose primary action is not its accent defines both (ADR 0015). */
+export const REQUIRED_ACTION = ['color.action', 'color.action-text'] as const;
+
+/** A theme that defines any `color.ball.*` defines all of them (ADR 0015). */
+export const REQUIRED_BALL = [
+  'color.ball.solid',
+  'color.ball.stripe',
+  'color.ball.plain',
+  'color.ball.patch',
+  'color.ball.ink',
+  'color.ball.edge',
+] as const;
+
 /** Categorical seat colours, in the order a game server numbers its seats (ADR 0013). */
 export const SEATS = 8;
 export const REQUIRED_SEAT = Array.from({ length: SEATS }, (_, i) => `color.seat.${String(i + 1)}`);
