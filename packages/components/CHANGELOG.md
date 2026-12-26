@@ -1,5 +1,13 @@
 # @djwirzz/components
 
+## 0.18.0
+
+### Minor Changes
+
+- 0be7a0f: `pb-button`: add `size="large"` (48 px) and the `--pb-button-min-height`, `--pb-button-font-size` and `--pb-button-padding-x` hooks for taller buttons (the height never goes below 44 px). Add `label`, the accessible name of an icon-only button, set on the inner button; a button with no text is drawn square. The development warning no longer accepts a host `aria-label`, which never named the inner button.
+- 6e63c4b: `pb-field`: add `label-hidden` (the label stays in the page and names the input, but is not drawn), and pass `autocapitalize` and `enterkeyhint` to the input. A field with an empty `label` now warns once in development. `focus()` and Enter-to-submit already worked and now have stories; the field still never sets `maxlength`.
+- 8f11b86: Add `pb-ring`: a ring that shows how much of a span is left, for a shot clock laid over `pb-ball`'s `ring` slot. It fills its box and takes `remaining` (0 to 1, null is not running), `tone` (`auto`, `neutral`, `low`, `out`), `low-at`, `eased` (an eased sweep, off under reduced motion) and `summary` (its accessible name). Mint, amber when low and red with a red glow at zero, from the `accent`, `warn` and `bad` tokens. Exports the pure `clampRemaining`, `toneOf`, `dashOffset` and `LOW_AT`. `pb-dial` is unchanged.
+
 ## 0.17.0
 
 ### Minor Changes
