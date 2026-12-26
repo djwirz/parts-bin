@@ -1,5 +1,12 @@
 # @djwirzz/components
 
+## 0.14.0
+
+### Minor Changes
+
+- f4ef3b8: Add `pb-checkbox`: a labelled tick for a form answer, distinct from `pb-switch` (a setting that acts at once). Form associated (submits `name` and `value` when ticked, nothing when not), cancelable `change` with `detail.checked`, Space toggles and Enter does not, a 44 px row with a 26 px box and a tick.
+- 96dd922: `pb-sheet` gains the placements `center`, `top` and `orientation` (bottom sheet upright, centred panel on its side) and a `hide-close` property that leaves out the header close button. `auto`, `bottom` and `side` are unchanged. A sheet the app will not let go (refusing every `pb-close`) now has a story and tests.
+
 ## 0.13.0
 
 ### Minor Changes
