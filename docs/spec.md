@@ -39,6 +39,8 @@ All but one already define colour variables with light and dark values, but unde
 | The gates and screenshot baselines | [ADR 0011](adr/0011-gates-and-screenshot-baselines.md) |
 | A `warn` colour and shared scales | [ADR 0012](adr/0012-warn-colour-and-shared-scales.md) |
 | The Crapless theme, a seat palette and card tokens | [ADR 0013](adr/0013-crapless-theme-seat-palette-and-card-tokens.md) |
+| The respiratory theme | [ADR 0014](adr/0014-respiratory-theme.md) |
+| The felt-night theme and an optional action colour | [ADR 0015](adr/0015-felt-night-theme.md) |
 
 ## 4. Non-goals
 
