@@ -123,6 +123,9 @@
     "./seat-ring": {
       "types": "./dist/seat-ring/index.d.ts",
       "default": "./dist/seat-ring/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts"
     }
   },
   "sideEffects": [
@@ -142,7 +145,13 @@
     "lit": "3.3.3"
   },
   "peerDependencies": {
-    "@djwirzz/tokens": "^0.5.0"
+    "@djwirzz/tokens": "^0.5.0",
+    "@types/react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@djwirzz/tokens": "workspace:*",
@@ -150,6 +159,7 @@
     "@storybook/addon-a11y": "11.0.6",
     "@storybook/addon-vitest": "11.0.6",
     "@storybook/web-components-vite": "11.0.6",
+    "@types/react": "19.3.4",
     "@vitest/browser-playwright": "5.1.2",
     "playwright": "1.66.0",
     "storybook": "11.0.6",
