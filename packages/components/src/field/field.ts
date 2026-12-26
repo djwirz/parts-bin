@@ -2,6 +2,8 @@ import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 const types: readonly string[] = ['text', 'email', 'number', 'search', 'password', 'tel', 'url'];
+const capitalizes: readonly string[] = ['none', 'sentences', 'words', 'characters'];
+const enterKeys: readonly string[] = ['enter', 'done', 'go', 'next', 'previous', 'search', 'send'];
 
 /**
  * A single-line text field with its label, hint and error (briefs/field.md). It is form-associated:
@@ -21,6 +23,7 @@ export class PbField extends LitElement {
 
   static override properties = {
     label: { type: String },
+    labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
     hint: { type: String },
     error: { type: String },
     type: { type: String },
@@ -32,6 +35,8 @@ export class PbField extends LitElement {
     readonly: { type: Boolean, reflect: true },
     inputmode: { type: String },
     autocomplete: { type: String },
+    autocapitalize: { type: String },
+    enterkeyhint: { type: String },
     pattern: { type: String },
     minlength: { type: String },
     maxlength: { type: String },
@@ -41,6 +46,8 @@ export class PbField extends LitElement {
   };
 
   declare label: string;
+  /** Hides the label visually. It stays in the page, tied to the input, and still names it. */
+  declare labelHidden: boolean;
   declare hint: string;
   /** The app's own error. Shown at once, and it blocks the form until it is cleared. */
   declare error: string;
@@ -54,6 +61,10 @@ export class PbField extends LitElement {
   declare readonly: boolean;
   declare inputmode: string;
   declare autocomplete: string;
+  /** What the phone keyboard capitalises: `none`, `sentences`, `words` or `characters`. */
+  declare autocapitalize: string;
+  /** The label of the keyboard's Enter key: `enter`, `done`, `go`, `next`, `previous`, `search` or `send`. */
+  declare enterkeyhint: string;
   declare pattern: string;
   declare minlength: string;
   declare maxlength: string;
@@ -76,6 +87,7 @@ export class PbField extends LitElement {
   constructor() {
     super();
     this.label = '';
+    this.labelHidden = false;
     this.hint = '';
     this.error = '';
     this.type = 'text';
@@ -87,6 +99,8 @@ export class PbField extends LitElement {
     this.readonly = false;
     this.inputmode = '';
     this.autocomplete = '';
+    this.autocapitalize = '';
+    this.enterkeyhint = '';
     this.pattern = '';
     this.minlength = '';
     this.maxlength = '';
@@ -107,6 +121,7 @@ export class PbField extends LitElement {
       color: var(--pb-color-text);
     }
     .field {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: var(--pb-space-2);
@@ -114,6 +129,16 @@ export class PbField extends LitElement {
     label {
       font-weight: 600;
       font-size: var(--pb-font-size-md);
+    }
+    /* Out of sight, not out of the page: still the input's label, so it still names it. */
+    label[data-hidden] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .line {
       display: flex;
@@ -203,7 +228,7 @@ export class PbField extends LitElement {
       .filter(Boolean)
       .join(' ');
     return html`<div class="field">
-      <label for="input"
+      <label for="input" ?data-hidden=${this.labelHidden}
         >${this.label}${this.required ? html`<span aria-hidden="true"> *</span>` : nothing}</label
       >
       <div class="line">
@@ -222,6 +247,12 @@ export class PbField extends LitElement {
             ?readonly=${this.readonly}
             inputmode=${ifDefined(this.inputmode || undefined)}
             autocomplete=${ifDefined(this.autocomplete || undefined)}
+            autocapitalize=${ifDefined(
+              capitalizes.includes(this.autocapitalize) ? this.autocapitalize : undefined,
+            )}
+            enterkeyhint=${ifDefined(
+              enterKeys.includes(this.enterkeyhint) ? this.enterkeyhint : undefined,
+            )}
             pattern=${ifDefined(this.pattern || undefined)}
             minlength=${ifDefined(this.minlength || undefined)}
             maxlength=${ifDefined(this.maxlength || undefined)}
@@ -275,7 +306,13 @@ export class PbField extends LitElement {
     return input && !input.validity.valid ? input.validationMessage : '';
   }
 
+  #warned = false;
+
   override updated(): void {
+    if (this.label.trim() === '' && !this.#warned) {
+      this.#warned = true;
+      console.warn('<pb-field> has no label, so its input has no accessible name.', this);
+    }
     if (this.#renderedDisabled !== (this.disabled || this.#formDisabled)) this.requestUpdate();
     const input = this.#input;
     if (!input) return;

@@ -350,3 +350,66 @@ export const NoDescriptionNoLink: Story = {
     await expect(input?.getAttribute('aria-describedby')).toBeNull();
   },
 };
+
+export const HiddenLabelStillNamesTheInput: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-field label="Name" label-hidden placeholder="Name"></pb-field>`,
+  play: async ({ canvasElement }) => {
+    const label = field(canvasElement).shadowRoot?.querySelector('label');
+    if (!label) throw new Error('no label');
+    // Present and tied to the input, so it names it; one pixel and clipped, so it is not seen.
+    await expect(input(canvasElement).labels?.[0]).toBe(label);
+    await expect(label.textContent.trim()).toBe('Name');
+    await expect(Math.round(label.getBoundingClientRect().width)).toBe(1);
+    // It takes no room: the field is just the box.
+    await expect(Math.round(field(canvasElement).getBoundingClientRect().height)).toBe(44);
+  },
+};
+
+/** A hidden label in the look rack-clock uses it: a name box with its Enter key set to "done". */
+export const HiddenLabelNameField: Story = {
+  render: () =>
+    html`<pb-field
+      label="Player name"
+      label-hidden
+      placeholder="Name"
+      autocapitalize="characters"
+      enterkeyhint="done"
+    ></pb-field>`,
+};
+
+export const PhoneKeyboardAttributesReachTheInput: Story = {
+  tags: ['no-visual'],
+  render: () =>
+    html`<pb-field label="Name" autocapitalize="characters" enterkeyhint="done"></pb-field
+      ><pb-field label="Other" autocapitalize="shouting" enterkeyhint="launch"></pb-field>`,
+  play: async ({ canvasElement }) => {
+    const [first, second] = Array.from(canvasElement.querySelectorAll('pb-field'));
+    const a = first?.shadowRoot?.querySelector('input');
+    const b = second?.shadowRoot?.querySelector('input');
+    if (!a || !b) throw new Error('no inputs');
+    await expect(a.getAttribute('autocapitalize')).toBe('characters');
+    await expect(a.enterKeyHint).toBe('done');
+    // A value the browser does not know is dropped, not passed on.
+    await expect(b.hasAttribute('autocapitalize')).toBe(false);
+    await expect(b.hasAttribute('enterkeyhint')).toBe(false);
+  },
+};
+
+export const FocusFocusesTheInput: Story = {
+  tags: ['no-visual'],
+  play: async ({ canvasElement }) => {
+    field(canvasElement).focus();
+    await expect(field(canvasElement).shadowRoot?.activeElement).toBe(input(canvasElement));
+  },
+};
+
+export const SetsNoMaxlengthOfItsOwn: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-field label="Name" value="${'x'.repeat(40)}"></pb-field>`,
+  play: async ({ canvasElement }) => {
+    // An app that cuts length itself (rack-clock's cleanName) must not find the field cutting first.
+    await expect(input(canvasElement).hasAttribute('maxlength')).toBe(false);
+    await expect(input(canvasElement).value.length).toBe(40);
+  },
+};
