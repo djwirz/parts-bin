@@ -4,9 +4,9 @@ One file per component, written before anything is built (spec §6, step 1). A b
 
 Each brief starts with a `status` of `proposed`, `prototype`, `stable` or `adopted` (spec §6). The workshop will show it.
 
-Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the second table below lists the game pieces.
+Briefs were approved and options explored on 2026-12-16; each brief records the choice under "Explored". The workshop, the gates and the builds have followed; the table under "Pieces for the games" lists the game pieces.
 
-**Built:** twenty-four components, all in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: four are `adopted`, twenty are `prototype`, and the briefs not built yet are `proposed`: bid history and panel, and six from the [front-end census](../../../docs/census.md). None is `stable`.
+**Built:** the components are in `@djwirzz/components`. The status in each table is the `status` in the brief's own front matter: the state pill, announcer, button and field are `adopted`; bid history, match and panel are `proposed`; every other brief is `prototype`. None is `stable`.
 
 | Component                           | Tag                 | Status                    |
 | ----------------------------------- | ------------------- | ------------------------- |
@@ -45,6 +45,7 @@ A brief's status changes when its own brief changes. Some `prototype` pieces alr
 | Countdown, live price               | holdfast-web (still `prototype`)                     |
 | Confirm button, switch, sheet       | Crapless, in the players panel (still `prototype`)   |
 | Grid                                | respiratory-view, for the day strips (still `prototype`; ADR 0018 in that repo) |
+| Not listed here                     | rack-clock (adopting; see its own repo)              |
 
 The consumers pin their own versions of the packages and are not always on the latest.
 
@@ -82,7 +83,7 @@ The [grid](grid.md) was briefed on 2026-12-21 for slice 5, from respiratory-view
 
 ## From the front-end census
 
-Briefs written on 2026-12-26 from the [census](../../../docs/census.md) of the front ends. The choice group, checkbox, chip strip, ball and ring from it were built the same week and moved to the tables above. The ones left here are not explored or built; each lists options only.
+Briefs written on 2026-12-26 from the [census](../../../docs/census.md) of the front ends. The choice group, checkbox, chip strip, ball and ring from it were built the same week and are listed in other tables here. The one left, match, is `proposed`: not explored or built, its brief lists options only.
 
 | Component | Tag | Consumed by | Status |
 | --- | --- | --- | --- |
