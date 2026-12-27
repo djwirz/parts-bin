@@ -1,6 +1,6 @@
 # @djwirzz/components
 
-Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). Twenty-five components so far: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the freshness wrapper, the ball, the ring, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
+Web components (Lit) for the apps in the parts-bin system, themed by [`@djwirzz/tokens`](https://www.npmjs.com/package/@djwirzz/tokens). The components: the state pill, announcer, button, field, confirm button, switch, sheet, the countdown, the live price, the dial, the grid, the bid picker, the checkbox, the choice group, the chip and chip strip, the freshness wrapper, the ball, the ring, and the table-game pieces (join form, invite link, status banner, seat, score row, amount stepper, and the euchre card, hand, trick, seat ring and score board). They work in any framework, and in none. The workshop (every component in every state, with its status) is at https://djwirz.github.io/parts-bin/.
 
 ## Use
 
@@ -25,7 +25,7 @@ import '@djwirzz/components/field';
 import '@djwirzz/components/confirm-button';
 import '@djwirzz/components/switch';
 import '@djwirzz/components/sheet';
-// also: choice-group, checkbox, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness, ball, ring
+// also: choice-group, checkbox, chip, trick, hand, card, seat-ring, score-board, join-form, invite-link, status-banner, seat, score-row, amount-stepper, countdown, live-price, grid, dial, bid-picker, freshness, ball, ring
 ```
 
 Light and dark follow the system setting; set `data-theme="light"` or `"dark"` on the root element to choose.
@@ -75,6 +75,6 @@ Not tried: `preventDefault()` on `pb-close` through a React prop (the sheet's re
 
 ## Status
 
-Four are `adopted` (state pill, announcer, button, field: they run in holdfast-web) and the rest are `prototype`: built and through the gates. Some prototypes already run in an app (countdown and live price in holdfast-web; confirm button, switch and sheet in Crapless; grid in respiratory-view). None is `stable`. The briefs index lists each status and where it runs. Each component's brief (states, keyboard behaviour, accessibility, what it will not do) is in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs). Decisions: the ADRs in [docs/adr](https://github.com/djwirz/parts-bin/tree/main/docs/adr).
+The state pill, announcer, button and field are `adopted` and run in holdfast-web. The rest are `prototype`: built and through the gates. Some prototypes already run in an app: the countdown and live price in holdfast-web; the confirm button, switch and sheet in Crapless, in the players panel; the grid in respiratory-view, for the day strips. rack-clock is adopting the package; see its own repo. None is `stable`. The briefs index lists each status and where it runs. Each component's brief (states, keyboard behaviour, accessibility, what it will not do) is in [briefs/](https://github.com/djwirz/parts-bin/tree/main/packages/components/briefs). Decisions: the ADRs in [docs/adr](https://github.com/djwirz/parts-bin/tree/main/docs/adr).
 
 Not checked yet: browser autofill and password managers in the field, and what a screen reader says for the announcer. The workshop and how to run the checks: [docs/workshop.md](https://github.com/djwirz/parts-bin/blob/main/docs/workshop.md).
