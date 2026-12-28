@@ -27,3 +27,4 @@ export * from './checkbox/index.ts';
 export * from './choice-group/index.ts';
 export * from './ball/index.ts';
 export * from './ring/index.ts';
+export * from './match-table/index.ts';

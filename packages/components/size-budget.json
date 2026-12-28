@@ -180,6 +180,12 @@
       "entry": "src/ring/index.ts",
       "external": ["lit"],
       "maxGzipBytes": 2000
+    },
+    {
+      "name": "match-table (pb-ball and pb-button left out)",
+      "entry": "src/match-table/index.ts",
+      "external": ["lit", "../ball/index.ts", "../button/index.ts"],
+      "maxGzipBytes": 4000
     }
   ]
 }

@@ -30,6 +30,8 @@ import type { PbHand } from './hand/hand.ts';
 import type { PbInviteLink } from './invite-link/invite-link.ts';
 import type { PbJoinForm } from './join-form/join-form.ts';
 import type { PbLivePrice } from './live-price/live-price.ts';
+import type { PbMatchTable } from './match-table/match-table.ts';
+import type { MatchLayout, MatchStatus } from './match-table/rules.ts';
 import type { PbRing } from './ring/ring.ts';
 import type { PbScoreBoard } from './score-board/score-board.ts';
 import type { PbScoreRow } from './score-row/score-row.ts';
@@ -186,6 +188,33 @@ declare module 'react' {
           | 'announce'
           | 'announcement'
         >
+      >;
+      'pb-match-table': Part<
+        Props<
+          PbMatchTable,
+          | 'sides'
+          | 'score'
+          | 'raceTo'
+          | 'winner'
+          | 'breaker'
+          | 'canScore'
+          | 'canUndo'
+          | 'canConfirm'
+          | 'canDispute'
+          | 'busy'
+          | 'label'
+        > & {
+          status?: MatchStatus;
+          layout?: MatchLayout;
+          'race-to'?: number;
+          'can-undo'?: boolean;
+          'can-confirm'?: boolean;
+          'can-dispute'?: boolean;
+          'onpb-rack-won'?: (event: CustomEvent<{ side: string }>) => void;
+          'onpb-undo'?: (event: Event) => void;
+          'onpb-confirm'?: (event: Event) => void;
+          'onpb-dispute'?: (event: Event) => void;
+        }
       >;
       'pb-ring': Part<Props<PbRing, 'remaining' | 'tone' | 'lowAt' | 'eased' | 'summary'>>;
       'pb-score-board': Part<
