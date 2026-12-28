@@ -36,6 +36,7 @@ Briefs were approved and options explored on 2026-12-16; each brief records the 
 | [Freshness](freshness.md)           | `pb-freshness`      | prototype (option chosen) |
 | [Ball](ball.md)                     | `pb-ball`           | prototype (option chosen) |
 | [Ring](ring.md)                     | `pb-ring`           | prototype (option chosen) |
+| [Match table](match-table.md)       | `pb-match-table`    | prototype                 |
 
 A brief's status changes when its own brief changes. Some `prototype` pieces already run in an app; the table below says where, from each app's own code. It does not change their status.
 
@@ -135,3 +136,13 @@ Briefed on 2026-12-26 for rack-clock's slice 9, from its queue strip and recent-
 | --- | --- | --- | --- |
 | [Checkbox](checkbox.md) | `pb-checkbox` | rack-clock | prototype (option chosen) |
 | [Choice group](choice-group.md) | `pb-choice-group` | rack-clock | prototype (option chosen) |
+
+## Pieces for the one-look match table
+
+Briefed and built on 2026-12-28 for rack-clock and rack-tournaments, which decided to share one look and one table (rack-tournaments ADR 0011).
+
+| Component | Tag | Consumed by | Status |
+| --- | --- | --- | --- |
+| [Match table](match-table.md) | `pb-match-table` | rack-clock (slice 9f), rack-tournaments | prototype |
+
+It is not [match](match.md), the read-only bracket card. Its look is rack-clock's own (no canvas: there was nothing to choose between), and the tournament accent and band are tokens (ADR 0017), still for Dan to confirm.
