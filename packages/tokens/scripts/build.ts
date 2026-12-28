@@ -71,6 +71,11 @@ ${declarations(light, '  ')}
   return `${header}:root {\n  color-scheme: ${light ? 'light' : 'dark'};\n${declarations(only, '  ')}\n}\n`;
 }
 
+/** The overrides a theme applies under `data-mode='tournament'`, after the theme's own block. */
+function modeCss(mode: string, values: Resolved): string {
+  return `\n:root[data-mode='${mode}'] {\n${declarations(values, '  ')}\n}\n`;
+}
+
 function compatCss(map: Record<string, string>): string {
   const lines = Object.entries(map)
     .filter(([name]) => name.startsWith('--'))
@@ -85,6 +90,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
 const all: Record<string, Partial<Record<Mode, Resolved>>> = {};
+const modeOverrides: Record<string, Record<string, Resolved>> = {};
 for (const theme of readdirSync(themesDir, { withFileTypes: true })) {
   if (!theme.isDirectory()) continue;
   const modes: Partial<Record<Mode, Resolved>> = {};
@@ -93,7 +99,14 @@ for (const theme of readdirSync(themesDir, { withFileTypes: true })) {
     if (existsSync(file)) modes[mode] = await resolveMode(file);
   }
   all[theme.name] = modes;
-  await writeFile(join(dist, `${theme.name}.css`), themeCss(modes, shared));
+  let css = themeCss(modes, shared);
+  const tournament = join(themesDir, theme.name, 'tournament.tokens.json');
+  if (existsSync(tournament)) {
+    const values = await resolveMode(tournament);
+    modeOverrides[theme.name] = { tournament: values };
+    css += modeCss('tournament', values);
+  }
+  await writeFile(join(dist, `${theme.name}.css`), css);
   const compat = join(themesDir, theme.name, 'compat.json');
   if (existsSync(compat)) {
     const map = JSON.parse(readFileSync(compat, 'utf8')) as Record<string, string>;
@@ -102,6 +115,6 @@ for (const theme of readdirSync(themesDir, { withFileTypes: true })) {
 }
 await writeFile(
   join(dist, 'tokens.json'),
-  `${JSON.stringify({ ...all, $shared: shared }, null, 2)}\n`,
+  `${JSON.stringify({ ...all, $shared: shared, $modes: modeOverrides }, null, 2)}\n`,
 );
 console.log(`built ${Object.keys(all).join(', ')}`);

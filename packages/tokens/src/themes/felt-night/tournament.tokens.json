@@ -1,0 +1,42 @@
+{
+  "color": {
+    "$type": "color",
+    "mode": {
+      "accent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6235, 0.7216, 1],
+          "hex": "#9fb8ff"
+        }
+      },
+      "accent-text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0471, 0.0745, 0.0627],
+          "hex": "#0c1310"
+        }
+      },
+      "band": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1059, 0.1529, 0.2667],
+          "hex": "#1b2744"
+        }
+      },
+      "band-text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9059, 0.9373, 0.9137],
+          "hex": "#e7efe9"
+        }
+      },
+      "band-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6235, 0.7216, 1],
+          "hex": "#9fb8ff"
+        }
+      }
+    }
+  }
+}

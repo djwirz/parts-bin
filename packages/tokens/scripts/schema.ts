@@ -36,6 +36,19 @@ export const REQUIRED_BALL = [
   'color.ball.edge',
 ] as const;
 
+/**
+ * A theme that defines any `color.mode.*` defines all of them in its dark file: the defaults a
+ * component reads when no `data-mode` is set. An optional `tournament.tokens.json` overrides the
+ * same five under `data-mode='tournament'` (ADR 0017).
+ */
+export const REQUIRED_MODE = [
+  'color.mode.accent',
+  'color.mode.accent-text',
+  'color.mode.band',
+  'color.mode.band-text',
+  'color.mode.band-edge',
+] as const;
+
 /** Categorical seat colours, in the order a game server numbers its seats (ADR 0013). */
 export const SEATS = 8;
 export const REQUIRED_SEAT = Array.from({ length: SEATS }, (_, i) => `color.seat.${String(i + 1)}`);
