@@ -172,6 +172,43 @@
         "components": [0.9059, 0.9373, 0.9137],
         "hex": "#e7efe9"
       }
+    },
+    "mode": {
+      "accent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4353, 0.8902, 0.6275],
+          "hex": "#6fe3a0"
+        }
+      },
+      "accent-text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0471, 0.0745, 0.0627],
+          "hex": "#0c1310"
+        }
+      },
+      "band": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0706, 0.1098, 0.0902],
+          "hex": "#121c17"
+        }
+      },
+      "band-text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9059, 0.9373, 0.9137],
+          "hex": "#e7efe9"
+        }
+      },
+      "band-edge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.102, 0.1647, 0.1294],
+          "hex": "#1a2a21"
+        }
+      }
     }
   }
 }

@@ -6,6 +6,7 @@ import {
   REQUIRED_ACTION,
   REQUIRED_BALL,
   REQUIRED_CARD,
+  REQUIRED_MODE,
   REQUIRED_SEAT,
   cssName,
 } from '../scripts/schema.ts';
@@ -15,8 +16,11 @@ const dist = new URL('../dist/', import.meta.url);
 const built = JSON.parse(readFileSync(new URL('tokens.json', dist), 'utf8')) as Record<
   string,
   Modes
-> & { $shared: Record<string, string> };
-const { $shared: shared, ...themes } = built;
+> & {
+  $shared: Record<string, string>;
+  $modes: Record<string, Record<string, Record<string, string>>>;
+};
+const { $shared: shared, $modes: modes, ...themes } = built;
 
 describe.each(Object.entries(themes))('theme %s', (name, modes) => {
   it('has at least one mode', () => {
@@ -315,5 +319,59 @@ describe('felt-night theme (ADR 0015)', () => {
       expect(css).toMatch(new RegExp(`--${name}: var\\(--pb-color-[a-z0-9-]+\\);`));
     expect(dark['color.green.700']).toBe('#1f5c3a');
     expect(dark['color.bg']).toBe('#0c1310');
+  });
+});
+
+describe('tournament mode on felt-night (ADR 0017)', () => {
+  const dark = themes['felt-night']?.dark ?? {};
+  const tournament = modes['felt-night']?.['tournament'] ?? {};
+  const ratio = (values: Record<string, string>, a: string, b: string) =>
+    Color.contrast(values[a] ?? '', values[b] ?? '', 'WCAG21');
+
+  it('defaults every mode token in the dark file, so a component never needs a fallback', () => {
+    expect(REQUIRED_MODE.filter((path) => !(path in dark))).toEqual([]);
+  });
+  it('overrides exactly the same names under data-mode="tournament", and nothing else', () => {
+    expect(Object.keys(tournament).sort()).toEqual([...REQUIRED_MODE].sort());
+    const css = readFileSync(new URL('felt-night.css', dist), 'utf8');
+    expect(css).toContain(":root[data-mode='tournament']");
+    const block = css.slice(css.indexOf(":root[data-mode='tournament']"));
+    expect(block.match(/--pb-[a-z0-9-]+:/g)?.sort()).toEqual(
+      REQUIRED_MODE.map((p) => `--pb-${p.replaceAll('.', '-')}:`).sort(),
+    );
+  });
+  it("is no other theme's business", () => {
+    expect(Object.keys(modes)).toEqual(['felt-night']);
+  });
+  it.each([
+    ['page', 'color.bg'],
+    ['surface', 'color.surface'],
+  ])('reads the tournament accent at 4.5:1 on the %s', (_name, ground) => {
+    expect(
+      Color.contrast(dark[ground] ?? '', tournament['color.mode.accent'] ?? '', 'WCAG21'),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+  it('reads text on the accent, and the band text on the band, at 4.5:1', () => {
+    expect(ratio(tournament, 'color.mode.accent', 'color.mode.accent-text')).toBeGreaterThanOrEqual(
+      4.5,
+    );
+    expect(ratio(tournament, 'color.mode.band', 'color.mode.band-text')).toBeGreaterThanOrEqual(
+      4.5,
+    );
+  });
+  it('reads the accent on the band at 4.5:1 and lifts the band edge 3:1 off the page', () => {
+    expect(ratio(tournament, 'color.mode.band', 'color.mode.accent')).toBeGreaterThanOrEqual(4.5);
+    expect(
+      Color.contrast(dark['color.bg'] ?? '', tournament['color.mode.band-edge'] ?? '', 'WCAG21'),
+    ).toBeGreaterThanOrEqual(3);
+  });
+  it('keeps the accent apart from the green, the warning and the alarm colours', () => {
+    for (const other of ['color.accent', 'color.warn', 'color.bad']) {
+      const d = Color.deltaE(tournament['color.mode.accent'] ?? '', dark[other] ?? '', '2000');
+      expect(d, other).toBeGreaterThanOrEqual(30);
+    }
+  });
+  it('keeps the green accent as the default outside the mode', () => {
+    expect(dark['color.mode.accent']).toBe(dark['color.accent']);
   });
 });
