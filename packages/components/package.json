@@ -1,6 +1,6 @@
 {
   "name": "@djwirzz/components",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "Web components (Lit) for Dan's public projects, themed by @djwirzz/tokens.",
   "license": "MIT",
   "type": "module",
@@ -153,7 +153,7 @@
     "lit": "3.3.3"
   },
   "peerDependencies": {
-    "@djwirzz/tokens": "^0.5.0 || ^0.6.0",
+    "@djwirzz/tokens": "^0.6.0",
     "@types/react": "^19.0.0"
   },
   "peerDependenciesMeta": {
