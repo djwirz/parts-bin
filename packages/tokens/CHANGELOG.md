@@ -1,5 +1,11 @@
 # @djwirzz/tokens
 
+## 0.6.0
+
+### Minor Changes
+
+- c77b24f: felt-night gains a tournament mode: `data-mode="tournament"` on the root switches five `--pb-color-mode-*` tokens (an accent, its text, and a header band with its text and edge) from the mint and the surface to a periwinkle accent and a navy band. Contrast is tested on the page and the surface. ADR 0017.
+
 ## 0.5.0
 
 ### Minor Changes
