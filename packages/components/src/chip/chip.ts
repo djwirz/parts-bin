@@ -29,6 +29,7 @@ export class PbChip extends LitElement {
   declare text: string;
 
   #warned = false;
+  #observer: MutationObserver | undefined;
 
   constructor() {
     super();
@@ -143,12 +144,36 @@ export class PbChip extends LitElement {
     if (this.disabled) event.stopPropagation();
   }
 
-  #onSlot(event: Event): void {
-    const slot = event.target as HTMLSlotElement;
-    this.text = slot
-      .assignedNodes({ flatten: true })
-      .map((node) => node.textContent ?? '')
-      .join('');
+  override connectedCallback(): void {
+    super.connectedCallback();
+    // `slotchange` fires when nodes come and go, not when a text node's data changes. An app that
+    // rerenders a list into the same chips only edits that data, so the name would go stale.
+    this.#observer = new MutationObserver(() => {
+      this.#readText();
+    });
+    this.#observer.observe(this, { childList: true, characterData: true, subtree: true });
+    this.#readText();
+  }
+
+  override disconnectedCallback(): void {
+    this.#observer?.disconnect();
+    this.#observer = undefined;
+    super.disconnectedCallback();
+  }
+
+  #onSlot(): void {
+    this.#readText();
+  }
+
+  /** The words the chip shows, read live from the default slot. */
+  #readText(): void {
+    const slot = this.renderRoot.querySelector('slot');
+    const nodes = slot
+      ? slot.assignedNodes({ flatten: true })
+      : [...this.childNodes].filter((n) => !(n instanceof Element && n.hasAttribute('slot')));
+    const text = nodes.map((node) => node.textContent ?? '').join('');
+    if (text === this.text) return;
+    this.text = text;
     this.#checkName();
   }
 

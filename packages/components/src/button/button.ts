@@ -47,6 +47,7 @@ export class PbButton extends LitElement {
   readonly #internals = this.attachInternals();
   #warned = false;
   #iconOnly = false;
+  #observer: MutationObserver | undefined;
   #formDisabled = false;
   /**
    * What the last render showed. Reflecting `disabled` back to false removes the host attribute
@@ -186,6 +187,21 @@ export class PbButton extends LitElement {
       <slot name="leading"></slot>
       <slot @slotchange=${this.#checkName}></slot>
     </button>`;
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    // `slotchange` does not fire when a text node's data is edited in place, so watch the text.
+    this.#observer = new MutationObserver(() => {
+      this.#checkName();
+    });
+    this.#observer.observe(this, { childList: true, characterData: true, subtree: true });
+  }
+
+  override disconnectedCallback(): void {
+    this.#observer?.disconnect();
+    this.#observer = undefined;
+    super.disconnectedCallback();
   }
 
   override updated(): void {
