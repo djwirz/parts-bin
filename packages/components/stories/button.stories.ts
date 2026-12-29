@@ -311,3 +311,25 @@ export const IconOnlyWithoutALabelWarns: Story = {
     }
   },
 };
+
+/** Text edited in place (a list reusing its buttons) still turns the icon-only look on and off. */
+export const IconOnlyFollowsTextEditedInPlace: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-button label="Menu">Save</pb-button>`,
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector('pb-button');
+    if (!button) throw new Error('no button');
+    const inner = (): Element | null | undefined => button.shadowRoot?.querySelector('button');
+    await new Promise((done) => setTimeout(done, 50));
+    await expect(inner()?.hasAttribute('data-icon-only')).toBe(false);
+    textOf(button).textContent = '';
+    await new Promise((done) => setTimeout(done, 50));
+    await expect(inner()?.hasAttribute('data-icon-only')).toBe(true);
+  },
+};
+
+const textOf = (el: Element): Node => {
+  const node = el.firstChild;
+  if (!node) throw new Error('no text');
+  return node;
+};

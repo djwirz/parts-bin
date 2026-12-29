@@ -23,6 +23,7 @@ rack-clock (slice 9). The pieces know nothing of games, queues or people: the ap
 - `circled`: a dashed outline. The accessible name is the text plus ", circled" (so "AV, circled"); `circled-text` lets the app change that word.
 - `add`: a plus shape and no text. It needs `label` (its accessible name, such as "Add a name to the line"); without one it warns once in development, as `pb-button` does.
 - `label` on any chip replaces the accessible name.
+- The name follows the live text: a chip whose text is edited in place (a list rerendered into the same chips) updates its name without being replaced (fixed in 0.19.1; before that only adding or removing nodes did).
 - It fires nothing of its own: a tap is a native `click`, which the app handles.
 
 **`pb-chip-strip`**

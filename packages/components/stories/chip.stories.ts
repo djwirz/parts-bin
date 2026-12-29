@@ -130,3 +130,95 @@ export const StripWrapsAndScrollsInside: Story = {
     await expect(group.scrollWidth).toBeLessThanOrEqual(group.clientWidth);
   },
 };
+
+const nameOf = (chip: Element | null | undefined): string | null =>
+  chip?.shadowRoot?.querySelector('button')?.getAttribute('aria-label') ?? null;
+
+const textOf = (el: Element): Node => {
+  const node = el.firstChild;
+  if (!node) throw new Error('no text');
+  return node;
+};
+
+/** The same element, new words: a list that reuses its chips changes the text in place. */
+const settle = (): Promise<void> => new Promise((done) => setTimeout(done, 50));
+
+export const NameFollowsTextChangedInPlace: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-chip>AV</pb-chip>`,
+  play: async ({ canvasElement }) => {
+    const chip = canvasElement.querySelector('pb-chip');
+    if (!chip) throw new Error('no chip');
+    await settle();
+    await expect(nameOf(chip)).toBe('AV');
+    // Edit the text node itself: no slotchange fires for this.
+    const node = chip.firstChild;
+    if (!node) throw new Error('no text');
+    node.textContent = 'Scott';
+    await settle();
+    await expect(nameOf(chip)).toBe('Scott');
+    // Replace the children, and clear them.
+    chip.textContent = 'Jo';
+    await settle();
+    await expect(nameOf(chip)).toBe('Jo');
+    chip.append(document.createElement('b'));
+    const b = chip.lastElementChild;
+    if (!b) throw new Error('no child');
+    b.textContent = 'ny';
+    await settle();
+    await expect(nameOf(chip)).toBe('Jony');
+  },
+};
+
+export const NameFollowsCircledChipReused: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-chip look="circled">AV</pb-chip>`,
+  play: async ({ canvasElement }) => {
+    const chip = canvasElement.querySelector('pb-chip');
+    if (!chip) throw new Error('no chip');
+    await settle();
+    await expect(nameOf(chip)).toBe('AV, circled');
+    textOf(chip).textContent = 'Scott';
+    await settle();
+    await expect(nameOf(chip)).toBe('Scott, circled');
+  },
+};
+
+export const LabelBeatsChangedText: Story = {
+  tags: ['no-visual'],
+  render: () => html`<pb-chip label="Pick Scott">AV</pb-chip>`,
+  play: async ({ canvasElement }) => {
+    const chip = canvasElement.querySelector('pb-chip');
+    if (!chip) throw new Error('no chip');
+    textOf(chip).textContent = 'Scott';
+    await settle();
+    await expect(nameOf(chip)).toBe('Pick Scott');
+  },
+};
+
+/** What rack-clock does: a list rerenders into the same chips, with new words. */
+export const StripChipsReusedWithNewText: Story = {
+  tags: ['no-visual'],
+  render: () => {
+    const rows = ['AV', 'Marcus'];
+    return html`<pb-chip-strip label="NEXT">
+      ${rows.map((n) => html`<pb-chip>${n}</pb-chip>`)}
+    </pb-chip-strip>`;
+  },
+  play: async ({ canvasElement }) => {
+    const chips = [...canvasElement.querySelectorAll('pb-chip')];
+    await settle();
+    await expect(chips.map(nameOf)).toEqual(['AV', 'Marcus']);
+    // Lit reuses each chip and sets the text node's data: the shape of a keyed-less list rerender.
+    const [a, b] = chips;
+    const texts = [...(a?.childNodes ?? []), ...(b?.childNodes ?? [])].filter(
+      (n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim() !== '',
+    );
+    const [t0, t1] = texts;
+    if (!t0 || !t1) throw new Error('no text');
+    t0.textContent = 'Scott';
+    t1.textContent = 'Priya';
+    await settle();
+    await expect(chips.map(nameOf)).toEqual(['Scott', 'Priya']);
+  },
+};
